@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>物体検索</title>
+    <meta charset="utf-8">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/brython/3.8.8/brython.js" integrity="sha256-rA89wPrTJJQFWJaZveKW8jpdmC3t5F9rRkPyBjz8G04=" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/brython/3.8.8/brython_stdlib.js" integrity="sha256-Gnrw9tIjrsXcZSCh/wos5Jrpn0bNVNFJuNJI9d71TDs=" crossorigin="anonymous"></script>
+    <script src="https://docs.opencv.org/3.4.0/opencv.js"></script>
+  </head>
+
+  <body onload="brython()">
+    <script type="text/python">
+      from browser import document
+      import time
+      import pandas
+      import os
+      import glob
+
+      list_of_files = glob.glob('runs/detect/*')
+      latest_file = max(list_of_files, key=os.path.getctime)
+      cap = cv2.VideoCapture(f'/Users/haruhiro/yolov5/{latest_file}/0.mp4')
+
+      if cap.isOpened()== False:
+          print("File Open Error")
+
+      fps = int(cap.get(cv2.CAP_PROP_FPS))
+
+      FPS = 1/(fps*1)
+
+      csvfile_path='result.csv'
+      df = pandas.read_csv(filepath_or_buffer=csvfile_path,encoding="cp932")
+  </script>
+    <h1>物体検索システム</h1>
+      検索したい物体名を入力<input type="text" id="object"><br>
+      動画の開始フレームを選択<input type="text" id="frame"><button id="execute">検索</button>
+      <div id="result"></div>
+    <video controls src="/Users/haruhiro/yolov5/runs/detect/exp4/1.mp4" autoplay></video>
+  </body>
+</html>
+
+<style>
+body{
+  margin padding: 0 ;
+  background-color:yellow;
+}
+</style>
