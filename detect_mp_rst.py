@@ -212,7 +212,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         rst = ('%g ' * len(line)).rstrip() % line + '\n'
                         rstlist = rst.split()
                         obj = rstlist[0]
-                        print(obj)
+                        # print(obj)
                         hval = im0.shape[0]
                         wval = im0.shape[1]
                         if obj == '67': #cell phone
