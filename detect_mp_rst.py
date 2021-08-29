@@ -33,6 +33,10 @@ import os
 
 mp_drawing = mp.solutions.drawing_utils
 mp_holistic =  mp.solutions.holistic
+
+class Person:
+    def __init__(self, interaction):
+        self.interaction = interaction
 #hrcode
 
 @torch.no_grad()
@@ -241,6 +245,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
 
             #hrcode
             with mp_holistic.Holistic(min_detection_confidence=0.5, min_tracking_confidence=0.5) as holistic:
+                interaction = "None"
                 if view_img:
                     im0 =cv2.cvtColor(im0, cv2.COLOR_BGR2RGB)
                     results = holistic.process(im0)
@@ -270,12 +275,16 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         # debug
                         if (float(x) < landmarks[mp_holistic.PoseLandmark.RIGHT_INDEX.value].x) and (landmarks[mp_holistic.PoseLandmark.RIGHT_INDEX.value].x< float(x)+float(w)) and (float(y) < landmarks[mp_holistic.PoseLandmark.RIGHT_INDEX.value].y) and (landmarks[mp_holistic.PoseLandmark.RIGHT_INDEX.value].y< float(y)+float(h)):
                             os.system("osascript -e 'display notification \"Using Cell Phone\"'")
+                            interaction = "Using Cell Phone"
                         if (float(x2) < landmarks[mp_holistic.PoseLandmark.RIGHT_INDEX.value].x) and (landmarks[mp_holistic.PoseLandmark.RIGHT_INDEX.value].x< float(x2)+float(w2)) and (float(y2) < landmarks[mp_holistic.PoseLandmark.RIGHT_INDEX.value].y) and (landmarks[mp_holistic.PoseLandmark.RIGHT_INDEX.value].y< float(y2)+float(h2)):
                             os.system("osascript -e 'display notification \"Reading Book\"'")
+                            interaction = "Reading Book"
                     except:
                         pass
                     cv2.imshow('mpYolo', im0)
                     cv2.waitKey(1)  # 1 millisecond
+                    person1 = Person(interaction)
+                    print(person1.interaction)
             #hrcode
 
             # Save results (image with detections)
