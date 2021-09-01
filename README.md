@@ -17,6 +17,8 @@ search.py：runs/detect/*における最新のフォルダの0.mp4に対して�
 
 index.html：(search.pyをhtmlで表示させたい)/(現在)：mp4ファイルを指定して、再生しただけ(mp4をh.264に変換する必要あり)
 
+※以下mediapipeの仕様変更に基づくコード修正版(ub付きファイル)
+
 **骨格情報と物体認識の紐付け**
 
 detect_mp.py dataset_mp.py
@@ -32,3 +34,4 @@ pointing.py dataset_mp.py：物体認識のバウンディングボックスとH
 **以上の認識情報の統合及びインスタンス化**
 
 detect_itg.py dataset_mp.py body_language.pkl：Personクラスの属性値として，hand_gesture(手の上げ下げ)，expression(happy/sad),pointing(指差し対象)を指定，インスタンス化
+(detect_itg_ub.py dataset_mp.py body_language_ub.pkl)
