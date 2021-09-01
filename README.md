@@ -1,7 +1,8 @@
 # mpYolo
 Method of using mediapipe in conjunction with yolov5 / Some application for intelligent Space
 
-ソースファイル詳細
+【ソースファイル詳細】
+
 **物体認識の出力情報を扱える状態にする(検索、通知など)**
 detect_rst.py：
 ・コンソールの出力結果をCSV形式で保存
