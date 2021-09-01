@@ -267,7 +267,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                 model2 = pickle.load(f)
 
             with mp_holistic.Holistic(min_detection_confidence=0.5, min_tracking_confidence=0.5) as holistic:
-                # hand_gesture = "None"
+                hand_gesture = "Up"
                 body_language_class = None
                 pointing= None
 
