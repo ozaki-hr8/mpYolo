@@ -372,17 +372,17 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         pass
                     hval = im0.shape[0]
                     wval = im0.shape[1]
-                    cv2.rectangle(im0,(400,0),(600,73),(245,117.16),-1)
+                    cv2.rectangle(im0,(wval-200,0),(wval,73),(245,117.16),-1)
                     # cv2.putText(im0,'REPS',(15,12),
                     #             cv2.FONT_HERSHEY_SIMPLEX,0.5,(0,0,0),1,cv2.LINE_AA)
                     # cv2.putText(im0,str(counter),
                     #             (10,60),
                     #             cv2.FONT_HERSHEY_SIMPLEX,2,(255,255,255),2,cv2.LINE_AA)
 
-                    cv2.putText(im0,'hand_gesture',(465,12),
+                    cv2.putText(im0,'hand_gesture',(wval-135,12),
                                 cv2.FONT_HERSHEY_SIMPLEX,0.5,(0,0,0),1,cv2.LINE_AA)
                     cv2.putText(im0,hand_gesture,
-                                (410,60),
+                                (wval-190,60),
                                 cv2.FONT_HERSHEY_SIMPLEX,2,(255,255,255),2,cv2.LINE_AA)
                     mp_drawing.draw_landmarks(im0, results.pose_landmarks, mp_holistic.POSE_CONNECTIONS,
                                             mp_drawing.DrawingSpec(color=(245,117,66), thickness=2, circle_radius=2),
