@@ -72,7 +72,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
     os.remove('result.csv')
     with open('result.csv', 'a') as f:
         writer = csv.writer(f)
-        writer.writerow(['0','frame','count2','name1','count2','name2','count3','name3','count4','name4','count5','name5','count6','name6'])
+        writer.writerow(['0','frame','count2','name1','count2','name2','count3','name3','count4','name4','count5','name5','count6','name6','count7','name7','count8','name8','count9','name9','count10','name10'])
     # hrcode
 
     # Initialize
@@ -274,7 +274,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                             h = int(vid_cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
                         else:  # stream
                         #hrcode 30 to 10 7/28
-                            fps, w, h = 5, im0.shape[1], im0.shape[0]
+                            fps, w, h = 10, im0.shape[1], im0.shape[0]
                             save_path += '.mp4'
                         vid_writer[i] = cv2.VideoWriter(save_path, cv2.VideoWriter_fourcc(*'mp4v'), fps, (w, h))
                     vid_writer[i].write(im0)

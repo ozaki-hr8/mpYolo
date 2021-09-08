@@ -399,7 +399,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     ligg = f"person1 {person1.hand_gesture} {person1.expression} {person1.pointing}"
                     ligg2 =ligg.split(' ')
                     print(person1.hand_gesture,person1.expression,person1.pointing)
-                    with open('itg_result.csv', 'a') as f:
+                    with open('result_itg.csv', 'a') as f:
                         writer = csv.writer(f)
                         writer.writerow(ligg2)
             #hrcode
