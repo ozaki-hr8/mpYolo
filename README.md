@@ -7,7 +7,7 @@ Method of using mediapipe in conjunction with yolov5 / Some application for inte
 
 detect_rst.py：
 
-・コンソールの出力結果をCSV形式で保存
+・コンソールの出力結果をCSV形式で保存（result.csv）
 
 ・CSVのセル1つに結果を表示できるようにモデルのラベルを変更
 
@@ -33,5 +33,8 @@ pointing.py dataset_mp.py：物体認識のバウンディングボックスとH
 
 **以上の認識情報の統合及びインスタンス化**
 
-detect_itg.py dataset_mp.py body_language.pkl (detect_itg_ub.py dataset_mp.py body_language_ub.pkl)：Personクラスの属性値として，hand_gesture(手の上げ下げ)，expression(happy/sad),pointing(指差し対象)を指定，インスタンス化
+detect_itg.py dataset_mp.py body_language.pkl (detect_itg_ub.py dataset_mp.py body_language_ub2.pkl)：Personクラスの属性値として，hand_gesture(手の上げ下げ)，expression(happy/sad),pointing(指差し対象)を指定，インスタンス化
 
+**人間の認識情報及びを物体とのインタラクション認識の検索**
+
+detect_itg_rst_ub.py　result_itg.csv search_itg.py
