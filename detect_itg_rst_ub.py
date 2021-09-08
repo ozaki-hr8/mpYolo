@@ -94,8 +94,8 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
     (save_dir / 'labels' if save_txt else save_dir).mkdir(parents=True, exist_ok=True)  # make dir
 
     # hrcode
-    os.remove('itg_result.csv')
-    with open('itg_result.csv', 'a') as f:
+    os.remove('result_itg.csv')
+    with open('result_itg.csv', 'a') as f:
         writer = csv.writer(f)
         writer.writerow(['Person','hand_gesture','expression','pointing'])
     # hrcode
@@ -270,13 +270,13 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
             # Stream results
 
             #hrcode
-            with open('body_language_ub.pkl', 'rb') as f:
+            with open('body_language_ub2.pkl', 'rb') as f:
                 model2 = pickle.load(f)
 
             with mp_holistic.Holistic(min_detection_confidence=0.5, min_tracking_confidence=0.5) as holistic:
-                # hand_gesture = "None"
-                body_language_class = None
-                pointing= None
+                hand_gesture = "Up"
+                body_language_class = "None"
+                pointing= "None"
 
                 if view_img:
                     im0 =cv2.cvtColor(im0, cv2.COLOR_BGR2RGB)
@@ -364,15 +364,15 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         landmarks = results.right_hand_landmarks.landmark
                         index_finger_tip = [landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x,landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y]
                         # debug
-                        print(landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x,landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y)
-                        print(float(x),float(x)+float(w),float(y),float(y)+float(h))
+                        # print(landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x,landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y)
+                        # print(float(x),float(x)+float(w),float(y),float(y)+float(h))
                         # debug
                         if (float(x) < landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x) and (landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x< float(x)+float(w)) and (float(y) < landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y) and (landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y< float(y)+float(h)):
                             # os.system("osascript -e 'display notification \"Pointing Cell Phone\"'")
-                            pointing = "Pointing_Cell_Phone"
+                            pointing = "Cell_Phone"
                         if (float(x2) < landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x) and (landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x< float(x2)+float(w2)) and (float(y2) < landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y) and (landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y< float(y2)+float(h2)):
                             # os.system("osascript -e 'display notification \"Pointing Book\"'")
-                            pointing = "Pointing_Book"
+                            pointing = "Book"
 
                     except:
                         pass
@@ -398,6 +398,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     person1 = Person(hand_gesture,body_language_class,pointing)
                     ligg = f"person1 {person1.hand_gesture} {person1.expression} {person1.pointing}"
                     ligg2 =ligg.split(' ')
+                    print(person1.hand_gesture,person1.expression,person1.pointing)
                     with open('itg_result.csv', 'a') as f:
                         writer = csv.writer(f)
                         writer.writerow(ligg2)
@@ -417,7 +418,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                             w = int(vid_cap.get(cv2.CAP_PROP_FRAME_WIDTH))
                             h = int(vid_cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
                         else:  # stream
-                            fps, w, h = 30, im0.shape[1], im0.shape[0]
+                            fps, w, h = 5, im0.shape[1], im0.shape[0]
                             save_path += '.mp4'
                         vid_writer[i] = cv2.VideoWriter(save_path, cv2.VideoWriter_fourcc(*'mp4v'), fps, (w, h))
                     vid_writer[i].write(im0)
