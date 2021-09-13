@@ -279,16 +279,27 @@ class LoadWebcam:  # for inference
 
 class LoadRealSense2:  # Stream from Intel RealSense D435
 
-    def __init__(self, width, height, fps):
+    def __init__(self,sources='streams.txt',img_size=640,width='640', height='480', fps='30',stride=32, auto=True):
 
         # Variabels for setup
+        self.mode = 'stream'
+        self.img_size = img_size
+        self.stride = stride
+
+        if os.path.isfile(sources):
+            with open(sources, 'r') as f:
+                sources = [x.strip() for x in f.read().strip().splitlines() if len(x.strip())]
+        else:
+            sources = [sources]
+
         self.width = width
         self.height = height
         self.fps = fps
         self.imgs = [None]
         self.depths = [None]
-        self.img_size = 416
+        self.img_size = 640
         self.half = False
+
 
         # Setup
         self.pipe = rs.pipeline()
@@ -378,38 +389,38 @@ class LoadRealSense2:  # Stream from Intel RealSense D435
         self.count = -1
         return self
 
-    # def __next__(self):
-    #     self.count += 1
-    #     self.rect, depth_scale = self.update()
-    #     img0 = self.imgs.copy()
-    #     depth = self.depths.copy()
-    #     distance = self.distance.copy()
-    #     if cv2.waitKey(1) == ord('q'):  # q to quit
-    #         cv2.destroyAllWindows()
-    #         raise StopIteration
-    #
-    #     img_path = 'realsense.jpg'
-    #
-    #     # Letterbox
-    #     img = [letterbox(x, new_shape=self.img_size, auto=self.rect, interp=cv2.INTER_LINEAR)[0] for x in img0]
-    #     #print("ini img letterbox: " + str(np.shape(img)))
-    #
-    #     # Stack
-    #     img = np.stack(img, 0)
-    #     #print("ini img-padding: " + str(np.shape(img)))
-    #
-    #     # Convert Image
-    #     img = img[:, :, :, ::-1].transpose(0, 3, 1, 2)  # BGR to RGB, to 3x416x416, uint8 to float32
-    #     #print("ini img-RGB: " + str(np.shape(depth)))
-    #     img = np.ascontiguousarray(img, dtype=np.float16 if self.half else np.float32)
-    #     img /= 255.0  # 0 - 255 to 0.0 - 1.0
-    #     #print("ini img-final: " + str(np.shape(img)))
-    #
-    #     # Return depth, depth0, img, img0
-    #     return str(img_path), depth, distance, depth_scale, img, img0, None
-    #
-    # def __len__(self):
-    #     return 0  # 1E12 frames = 32 streams at 30 FPS for 30 years
+    def __next__(self):
+        self.count += 1
+        self.rect, depth_scale = self.update()
+        img0 = self.imgs.copy()
+        depth = self.depths.copy()
+        distance = self.distance.copy()
+        if cv2.waitKey(1) == ord('q'):  # q to quit
+            cv2.destroyAllWindows()
+            raise StopIteration
+
+        img_path = 'realsense.jpg'
+
+        # Letterbox
+        img = [letterbox(x, new_shape=self.img_size, auto=self.rect)[0] for x in img0]
+        #print("ini img letterbox: " + str(np.shape(img)))
+
+        # Stack
+        img = np.stack(img, 0)
+        #print("ini img-padding: " + str(np.shape(img)))
+
+        # Convert Image
+        img = img[:, :, :, ::-1].transpose(0, 3, 1, 2)  # BGR to RGB, to 3x416x416, uint8 to float32
+        #print("ini img-RGB: " + str(np.shape(depth)))
+        img = np.ascontiguousarray(img, dtype=np.float16 if self.half else np.float32)
+        img /= 255.0  # 0 - 255 to 0.0 - 1.0
+        #print("ini img-final: " + str(np.shape(img)))
+
+        # Return depth, depth0, img, img0
+        return str(img_path), depth, distance, depth_scale, img, img0, None
+
+    def __len__(self):
+        return 0  # 1E12 frames = 32 streams at 30 FPS for 30 years
 
 class LoadStreams:  # multiple IP or RTSP cameras
     def __init__(self, sources='streams.txt', img_size=640, stride=32, auto=True):
