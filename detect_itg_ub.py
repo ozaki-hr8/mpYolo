@@ -270,6 +270,8 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                 hand_gesture = "Up"
                 body_language_class = "None"
                 pointing= "None"
+                nosex =0
+                nosey =0
 
                 if view_img:
                     im0 =cv2.cvtColor(im0, cv2.COLOR_BGR2RGB)
