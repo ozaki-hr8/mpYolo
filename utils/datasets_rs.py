@@ -279,9 +279,7 @@ class LoadWebcam:  # for inference
 
 class LoadRealSense2:  # Stream from Intel RealSense D435
 
-    def __init__(self,sources='streams.txt',img_size=640,width='640', height='480', fps='30',stride=32, auto=True):
-
-        # Variabels for setup
+    def __init__(self, sources='streams.txt', img_size=640, width='640', height='480', fps='30', stride=32, auto=True):
         self.mode = 'stream'
         self.img_size = img_size
         self.stride = stride
@@ -291,11 +289,12 @@ class LoadRealSense2:  # Stream from Intel RealSense D435
                 sources = [x.strip() for x in f.read().strip().splitlines() if len(x.strip())]
         else:
             sources = [sources]
-
+        n = len(sources)
+        self.imgs, self.fps, self.frames, self.threads = [None] * n, [0] * n, [0] * n, [None] * n
+        self.sources = [clean_str(x) for x in sources]  # clean source names for later
+        self.auto = auto
         self.width = width
         self.height = height
-        self.fps = fps
-        self.imgs = [None]
         self.depths = [None]
         self.img_size = 640
         self.half = False
@@ -310,14 +309,22 @@ class LoadRealSense2:  # Stream from Intel RealSense D435
         # Start streaming
         self.profile = self.pipe.start(self.cfg)
         self.path = rs.pipeline_profile()
-        print(self.path)
 
-        print("streaming at w = " + str(self.width) + " h = " + str(self.height) + " fps = " + str(self.fps))
+        # check for common shapes
+        s = np.stack([letterbox(x, self.img_size, stride=self.stride, auto=self.auto)[0].shape for x in self.imgs], 0)  # shapes
+        self.rect = np.unique(s, axis=0).shape[0] == 1  # rect inference if all shapes equal
+        if not self.rect:
+            print('WARNING: Different stream shapes detected. For optimal performance supply similarly-shaped streams.')
 
-    def update(self):
-
-        while True:
+    #rscode
+    def update(self, i):
+        n, f, read = 0, self.frames[i], 1  # frame number, frame array, inference every 'read' frame
+        while n < f:
+    #rscode
             #Wait for frames and get the data
+            n += 1
+
+            #rscode
             self.frames = self.pipe.wait_for_frames()
             self.depth_frame = self.frames.get_depth_frame()
             self.color_frame = self.frames.get_color_frame()
@@ -347,22 +354,11 @@ class LoadRealSense2:  # Stream from Intel RealSense D435
             #Kalo yang depth gaperlu, karena gaakan dimasukin ke YOLO
             self.depths = depth0
             self.distance = distance0
-            break
+            #rscode
 
-        #print("ini depth awal: " + str(np.shape(self.depths)))
+            time.sleep(1 / self.fps[i])  # wait time
 
-        s = np.stack([letterbox(x, new_shape=self.img_size)[0].shape for x in self.imgs], 0)  # inference shapes
-        #print("ini s: " + str(np.shape(s)))
-
-        self.rect = np.unique(s, axis=0).shape[0] == 1
-        #print("ini rect: " + str(np.shape(self.rect)))
-
-        if not self.rect:
-            print('WARNING: Different stream shapes detected. For optimal performance supply similarly-shaped streams.')
-
-        time.sleep(0.01)  # wait time
-        return self.rect, depth_scale
-
+    #rscode
     def scale(self, profile):
         depth_scale = profile.get_device().first_depth_sensor().get_depth_scale()
         return depth_scale
@@ -384,6 +380,7 @@ class LoadRealSense2:  # Stream from Intel RealSense D435
         self.colorizer = rs.colorizer()
         colorized_depth = np.asanyarray(self.colorizer.colorize(aligned_depth_frame).get_data())
         return(colorized_depth)
+    #rscode
 
     def __iter__(self):
         self.count = -1
@@ -391,36 +388,33 @@ class LoadRealSense2:  # Stream from Intel RealSense D435
 
     def __next__(self):
         self.count += 1
+        #rscode
         self.rect, depth_scale = self.update()
-        img0 = self.imgs.copy()
+
         depth = self.depths.copy()
         distance = self.distance.copy()
-        if cv2.waitKey(1) == ord('q'):  # q to quit
+        #rscode
+
+        if not all(x.is_alive() for x in self.threads) or cv2.waitKey(1) == ord('q'):  # q to quit
             cv2.destroyAllWindows()
             raise StopIteration
 
-        img_path = 'realsense.jpg'
-
         # Letterbox
-        img = [letterbox(x, new_shape=self.img_size, auto=self.rect)[0] for x in img0]
-        #print("ini img letterbox: " + str(np.shape(img)))
+        img0 = self.imgs.copy()
+        img = [letterbox(x, self.img_size, stride=self.stride, auto=self.rect and self.auto)[0] for x in img0]
 
         # Stack
         img = np.stack(img, 0)
-        #print("ini img-padding: " + str(np.shape(img)))
 
-        # Convert Image
-        img = img[:, :, :, ::-1].transpose(0, 3, 1, 2)  # BGR to RGB, to 3x416x416, uint8 to float32
-        #print("ini img-RGB: " + str(np.shape(depth)))
-        img = np.ascontiguousarray(img, dtype=np.float16 if self.half else np.float32)
-        img /= 255.0  # 0 - 255 to 0.0 - 1.0
-        #print("ini img-final: " + str(np.shape(img)))
-
-        # Return depth, depth0, img, img0
-        return str(img_path), depth, distance, depth_scale, img, img0, None
+        # Convert
+        img = img[..., ::-1].transpose((0, 3, 1, 2))  # BGR to RGB, BHWC to BCHW
+        img = np.ascontiguousarray(img)
+        #rscode
+        return self.sources, depth, distance, depth_scale, img, img0, None
+        #rscode
 
     def __len__(self):
-        return 0  # 1E12 frames = 32 streams at 30 FPS for 30 years
+        return len(self.sources)  # 1E12 frames = 32 streams at 30 FPS for 30 years
 
 class LoadStreams:  # multiple IP or RTSP cameras
     def __init__(self, sources='streams.txt', img_size=640, stride=32, auto=True):
