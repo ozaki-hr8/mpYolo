@@ -315,10 +315,10 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         nosez = round(dataset.depth_frame.get_distance(nosex, nosey)*100)
 
                         angle = calculate_angle(shoulder, elbow, wrist)
-                        cv2.putText(im0, str(angle),
-                                       tuple(np.multiply(elbow, [640, 480]).astype(int)),
-                                       cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 2, cv2.LINE_AA
-                                            )
+                        # cv2.putText(im0, str(angle),
+                        #                tuple(np.multiply(elbow, [640, 480]).astype(int)),
+                        #                cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 2, cv2.LINE_AA
+                        #                     )
                         if angle >100:
                             hand_gesture = "Down"
                         if angle <35 and hand_gesture == "Down":
@@ -396,7 +396,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     # cv2.putText(im0, 'PROB', (wval-175,80), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 1, cv2.LINE_AA)
                     # cv2.putText(im0, str(round(body_language_prob[np.argmax(body_language_prob)],2)), (wval-175,120), cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2, cv2.LINE_AA)
 
-                    cv2.putText(im0, 'Pointing', (wval-135,290), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 1, cv2.LINE_AA)
+                    cv2.putText(im0, 'Interaction', (wval-135,290), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 1, cv2.LINE_AA)
                     cv2.putText(im0,pointing,(wval-190,340),cv2.FONT_HERSHEY_SIMPLEX,2,(255,255,255),2,cv2.LINE_AA)
                     # mp_drawing.draw_landmarks(im0, results.pose_landmarks, mp_holistic.POSE_CONNECTIONS,
                     #                         mp_drawing.DrawingSpec(color=(245,117,66), thickness=2, circle_radius=2),
