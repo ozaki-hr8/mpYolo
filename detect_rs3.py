@@ -19,7 +19,8 @@ FILE = Path(__file__).absolute()
 sys.path.append(FILE.parents[0].as_posix())  # add yolov5/ to path
 
 from models.experimental import attempt_load
-from utils.datasets_mp import LoadStreams, LoadImages
+from utils.datasets_rs import LoadImages, LoadRealSense
+# from utils.datasets_mp import LoadStreams, LoadImages
 from utils.general import check_img_size, check_requirements, check_imshow, colorstr, non_max_suppression, \
     apply_classifier, scale_coords, xyxy2xywh, strip_optimizer, set_logging, increment_path, save_one_box
 from utils.plots import colors, plot_one_box
@@ -34,7 +35,6 @@ import csv
 import pickle
 import pandas as pd
 
-import random
 import pyrealsense2 as rs
 
 mp_drawing = mp.solutions.drawing_utils
@@ -147,7 +147,8 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
     if webcam:
         view_img = check_imshow()
         cudnn.benchmark = True  # set True to speed up constant image size inference
-        dataset = LoadStreams(source, img_size=imgsz, stride=stride, auto=pt)
+        # dataset = LoadStreams(source, img_size=imgsz, stride=stride, auto=pt)
+        dataset = LoadRealSense(source, img_size=imgsz, width=640, height=480, fps=30, stride=stride, auto=pt)
         bs = len(dataset)  # batch_size
     else:
         dataset = LoadImages(source, img_size=imgsz, stride=stride, auto=pt)
@@ -158,7 +159,8 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
     if pt and device.type != 'cpu':
         model(torch.zeros(1, 3, *imgsz).to(device).type_as(next(model.parameters())))  # run once
     t0 = time.time()
-    for path, img, im0s, vid_cap in dataset:
+    for path, depth, distance, depth_scale, img, im0s, vid_cap in dataset:
+    # for path, img, im0s, vid_cap in dataset:
         if onnx:
             img = img.astype('float32')
         else:
@@ -275,6 +277,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                 pointing= "None"
                 nosex =0
                 nosey =0
+                nosez =0
 
                 if view_img:
                     im0 =cv2.cvtColor(im0, cv2.COLOR_BGR2RGB)
@@ -297,15 +300,19 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                                             mp_drawing.DrawingSpec(color=(245,66,230),thickness=2,circle_radius=2)
                                             )
                     try:
-
+                        hval = im0.shape[0]
+                        wval = im0.shape[1]
                         landmarks2 = results.pose_landmarks.landmark
 
                         shoulder = [landmarks2[mp_holistic.PoseLandmark.RIGHT_SHOULDER.value].x,landmarks2[mp_holistic.PoseLandmark.RIGHT_SHOULDER.value].y]
                         elbow = [landmarks2[mp_holistic.PoseLandmark.RIGHT_ELBOW.value].x,landmarks2[mp_holistic.PoseLandmark.RIGHT_ELBOW.value].y]
                         wrist = [landmarks2[mp_holistic.PoseLandmark.RIGHT_WRIST.value].x,landmarks2[mp_holistic.PoseLandmark.RIGHT_WRIST.value].y]
 
-                        nosex = landmarks2[mp_holistic.PoseLandmark.NOSE.value].x
-                        nosey = landmarks2[mp_holistic.PoseLandmark.NOSE.value].y
+                        nosex = round(wval*landmarks2[mp_holistic.PoseLandmark.NOSE.value].x)
+                        nosex_cm = round(0.026458333333333*nosex)
+                        nosey = round(hval*landmarks2[mp_holistic.PoseLandmark.NOSE.value].y)
+                        nosey_cm = round(0.026458333333333*nosey)
+                        nosez = round(dataset.depth_frame.get_distance(nosex, nosey)*100)
 
                         angle = calculate_angle(shoulder, elbow, wrist)
                         cv2.putText(im0, str(angle),
@@ -375,8 +382,9 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     #             cv2.FONT_HERSHEY_SIMPLEX,2,(255,255,255),2,cv2.LINE_AA)
 
                     cv2.putText(im0,'Coords',(wval-135,20),cv2.FONT_HERSHEY_SIMPLEX,0.5,(0,0,0),1,cv2.LINE_AA)
-                    cv2.putText(im0,str(nosex),(wval-190,50),cv2.FONT_HERSHEY_SIMPLEX,0.5,(255,255,255),2,cv2.LINE_AA)
-                    cv2.putText(im0,str(nosey),(wval-190,80),cv2.FONT_HERSHEY_SIMPLEX,0.5,(255,255,255),2,cv2.LINE_AA)
+                    cv2.putText(im0,f'({nosex_cm} , {nosey_cm} , {nosez})',(wval-190,50),cv2.FONT_HERSHEY_SIMPLEX,0.9,(255,255,255),2,cv2.LINE_AA)
+                    # cv2.putText(im0,str(nosey_cm),(wval-190,70),cv2.FONT_HERSHEY_SIMPLEX,0.3,(255,255,255),2,cv2.LINE_AA)
+                    # cv2.putText(im0,str(nosez),(wval-190,90),cv2.FONT_HERSHEY_SIMPLEX,0.3,(255,255,255),2,cv2.LINE_AA)
 
                     cv2.putText(im0,'Gesture',(wval-135,110),cv2.FONT_HERSHEY_SIMPLEX,0.5,(0,0,0),1,cv2.LINE_AA)
                     cv2.putText(im0,hand_gesture,(wval-190,160),cv2.FONT_HERSHEY_SIMPLEX,2,(255,255,255),2,cv2.LINE_AA)
@@ -465,77 +473,7 @@ def main(opt):
     check_requirements(exclude=('tensorboard', 'thop'))
     run(**vars(opt))
 
-def get_mid_pos(frame,box,depth_data,randnum):
-#这个函数就是简单的从给出的图片、框、深度数据、可以选择的迭代次数
-    distance_list = []
-    mid_pos = [(box[0] + box[2])//2, (box[1] + box[3])//2] #确定索引深度的中心像素位置左上角和右下角相加在/2
-    min_val = min(abs(box[2] - box[0]), abs(box[3] - box[1])) #确定深度搜索范围
-    #print(box,)
-    for i in range(randnum):
-        bias = random.randint(-min_val//4, min_val//4)
-        dist = depth_data[int(mid_pos[1] + bias), int(mid_pos[0] + bias)]
-        cv2.circle(frame, (int(mid_pos[0] + bias), int(mid_pos[1] + bias)), 4, (255,0,0), -1)
-        #print(int(mid_pos[1] + bias), int(mid_pos[0] + bias))
-        if dist:
-            distance_list.append(dist)
-    distance_list = np.array(distance_list)
-    distance_list = np.sort(distance_list)[randnum//2-randnum//4:randnum//2+randnum//4] #冒泡排序+中值滤波
-    #print(distance_list, np.mean(distance_list))
-    return np.mean(distance_list)
-
-def dectshow(org_img, boxs,depth_data):
-#在原图像上画框和深度信息写在图像上
-    img = org_img.copy()
-    for box in boxs:
-        cv2.rectangle(img, (int(box[0]), int(box[1])), (int(box[2]), int(box[3])), (0, 255, 0), 2)
-        dist = get_mid_pos(org_img, box, depth_data, 24)
-        cv2.putText(img, box[-1] + str(dist / 1000)[:4] + "m",
-                    (int(box[0]), int(box[1])), cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2)
-    cv2.imshow("dec_img", img)
-
-
 
 if __name__ == "__main__":
     opt = parse_opt()
     main(opt)
-    pipeline = rs.pipeline()
-    config = rs.config()
-    config.enable_stream(rs.stream.depth, 640, 480, rs.format.z16, 60)
-    config.enable_stream(rs.stream.color, 640, 480, rs.format.bgr8, 60)
-    # Start streaming
-    pipeline.start(config)
-    print('aaaaaaaa')
-    try:
-        while True:
-            # Wait for a coherent pair of frames: depth and color
-            frames = pipeline.wait_for_frames()
-            depth_frame = frames.get_depth_frame()
-            color_frame = frames.get_color_frame()
-            if not depth_frame or not color_frame:
-                continue
-            # Convert images to numpy arrays
-
-            depth_image = np.asanyarray(depth_frame.get_data())
-
-            color_image = np.asanyarray(color_frame.get_data())
-
-            # results = model2(color_image)
-            # boxs= results.pandas().xyxy[0].values
-            # #boxs = np.load("temp.npy",allow_pickle=True)
-            # dectshow(color_image, boxs, depth_image)
-            #
-            # # Apply colormap on depth image (image must be converted to 8-bit per pixel first)
-            # depth_colormap = cv2.applyColorMap(cv2.convertScaleAbs(depth_image, alpha=0.03), cv2.COLORMAP_JET)
-            # # Stack both images horizontally
-            # images = np.hstack((color_image, depth_colormap))
-            # # Show images
-            # cv2.namedWindow("RealSense", cv2.WINDOW_AUTOSIZE)
-            # cv2.imshow("RealSense", images)
-            # key = cv2.waitKey(1)
-            # # Press esc or "q" to close the image window
-            # if key & 0xFF == ord("q") or key == 27:
-            #     cv2.destroyAllWindows()
-            #     break
-    finally:
-        # Stop streaming
-        pipeline.stop()
