@@ -253,6 +253,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                             y2 = float(xyxy[1]) / hval
                             w2 = float(xyxy[2] - xyxy[0]) / wval
                             h2 = float(xyxy[3] - xyxy[1]) / hval
+                            z2 = dataset.depth_frame.get_distance(round(wval*(x2+w2/2)), round(hval*(y2+h2/2)))
                         #hrcode
 
                     if save_img or save_crop or view_img:  # Add bbox to image
@@ -359,14 +360,16 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         # Display Class
                         landmarks = results.right_hand_landmarks.landmark
                         index_finger_tip = [landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x,landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y]
+                        pointdepth = dataset.depth_frame.get_distance(round(landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x*wval),round(landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y*hval))
                         # debug
                         # print(landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x,landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y)
                         # print(float(x),float(x)+float(w),float(y),float(y)+float(h))
                         # debug
+                        print(float(pointdepth),float(z2))
                         if (float(x) < landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x) and (landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x< float(x)+float(w)) and (float(y) < landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y) and (landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y< float(y)+float(h)):
                             # os.system("osascript -e 'display notification \"Pointing Cell Phone\"'")
                             pointing = "Cell Phone"
-                        if (float(x2) < landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x) and (landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x< float(x2)+float(w2)) and (float(y2) < landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y) and (landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y< float(y2)+float(h2)):
+                        if (float(x2) < landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x) and (landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x< float(x2)+float(w2)) and (float(y2) < landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y) and (landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y< float(y2)+float(h2)) and (float(z2-0.05)<float(pointdepth)) and (float(pointdepth)<float(z2+0.05)):
                             # os.system("osascript -e 'display notification \"Pointing Book\"'")
                             pointing = "Book"
 
