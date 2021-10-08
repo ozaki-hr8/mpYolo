@@ -19,7 +19,8 @@ FILE = Path(__file__).absolute()
 sys.path.append(FILE.parents[0].as_posix())  # add yolov5/ to path
 
 from models.experimental import attempt_load
-from utils.datasets_mp import LoadStreams, LoadImages
+from utils.datasets_rs import LoadImages, LoadRealSense
+# from utils.datasets_mp import LoadStreams, LoadImages
 from utils.general import check_img_size, check_requirements, check_imshow, colorstr, non_max_suppression, \
     apply_classifier, scale_coords, xyxy2xywh, strip_optimizer, set_logging, increment_path, save_one_box
 from utils.plots import colors, plot_one_box
@@ -144,7 +145,8 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
     if webcam:
         view_img = check_imshow()
         cudnn.benchmark = True  # set True to speed up constant image size inference
-        dataset = LoadStreams(source, img_size=imgsz, stride=stride, auto=pt)
+        # dataset = LoadStreams(source, img_size=imgsz, stride=stride, auto=pt)
+        dataset = LoadRealSense(source, img_size=imgsz, width=640, height=480, fps=30, stride=stride, auto=pt)
         bs = len(dataset)  # batch_size
     else:
         dataset = LoadImages(source, img_size=imgsz, stride=stride, auto=pt)
@@ -156,7 +158,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
         model(torch.zeros(1, 3, *imgsz).to(device).type_as(next(model.parameters())))  # run once
     t0 = time.time()
     y=0
-    for path, img, im0s, vid_cap in dataset:
+    for path, depth, distance, depth_scale, img, im0s, vid_cap in dataset:
         if onnx:
             img = img.astype('float32')
         else:
@@ -273,8 +275,10 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                 pointing= "None"
                 nosex =0
                 nosey =0
-                # xrd =0
-                # yrd =0
+                xrd =0
+                yrd =0
+                hval = im0.shape[0]
+                wval = im0.shape[1]
 
                 if view_img:
                     im1 = np.zeros((hval,wval,3), np.uint8)
