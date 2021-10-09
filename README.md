@@ -36,6 +36,7 @@ pointing.py dataset_mp.py：物体認識のバウンディングボックスとH
 detect_itg.py dataset_mp.py body_language.pkl (detect_itg_ub.py dataset_mp.py body_language_ub2.pkl)：Personクラスの属性値として，hand_gesture(手の上げ下げ)，expression(happy/sad),pointing(指差し対象)を指定，インスタンス化
 
 **深度情報との紐付け、3次元インタラクション認識**
+
 detect_itg_rs.py dataset_rs.py body_language_ub2.pkl
 
 **人間の認識情報及びを物体とのインタラクション認識の検索**
