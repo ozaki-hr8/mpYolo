@@ -47,6 +47,7 @@ class Person:
         self.pointing = pointing
 
 hand_gesture =None
+pcolor = (255,0,0)
 
 def calculate_angle(a,b,c):
     a=np.array(a)
@@ -366,7 +367,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         # print(landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x,landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y)
                         # print(float(x),float(x)+float(w),float(y),float(y)+float(h))
                         # debug
-                        print(float(pointdepth),float(z2))
+                        # print(float(pointdepth),float(z2))
                         if (float(x) < landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x) and (landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x< float(x)+float(w)) and (float(y) < landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y) and (landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y< float(y)+float(h)):
                             # os.system("osascript -e 'display notification \"Pointing Cell Phone\"'")
                             pointing = "Cell Phone"
@@ -406,12 +407,25 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     #                         mp_drawing.DrawingSpec(color=(245,66,230), thickness=2, circle_radius=2))
 
                     # print(nosexreal)
-                    cv2.circle(im1,(nosexreal+60,nosez),10,(0,255,0),-1)
+                    person1 = Person(hand_gesture,body_language_class,pointing)
+                    print(person1.hand_gesture,person1.expression,person1.pointing)
+                    cv2.putText(im1, person1.hand_gesture,
+                                   (nosexreal+70,nosez-10),
+                                   cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 2, cv2.LINE_AA
+                                        )
+                    cv2.putText(im1, person1.pointing,
+                                   (nosexreal+70,nosez+10),
+                                   cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 2, cv2.LINE_AA
+                                        )
+                    if(person1.expression=="Sad"):
+                        pcolor=(255,0,0)
+                    else:
+                        pcolor=(0,0,255)
+                    cv2.circle(im1,(nosexreal+60,nosez),10,pcolor,-1)
                     cv2.imshow('drawing',im1)
                     cv2.imshow('mpYolo', im0)
                     # cv2.waitKey(1)  # 1 millisecond
-                    person1 = Person(hand_gesture,body_language_class,pointing)
-                    print(person1.hand_gesture,person1.expression,person1.pointing)
+
             #hrcode
 
             # Save results (image with detections)
