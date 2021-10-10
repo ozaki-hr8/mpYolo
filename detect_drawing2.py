@@ -281,7 +281,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                 nosez =0
 
                 if view_img:
-                    im1 = np.zeros((400,450,3), np.uint8)
+                    im1 = cv2.imread("ispace.png")
                     im0 =cv2.cvtColor(im0, cv2.COLOR_BGR2RGB)
                     results = holistic.process(im0)
                     im0 = cv2.cvtColor(im0, cv2.COLOR_RGB2BGR)
@@ -315,7 +315,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         nosey = round(hval*landmarks2[mp_holistic.PoseLandmark.NOSE.value].y)
                         nosey_cm = round(0.026458333333333*nosey)
                         nosez = round(dataset.depth_frame.get_distance(nosex, nosey)*100)
-                        nosexreal=round(450*nosex/wval)
+                        nosexreal=round(450*(wval-nosex)/wval)
                         angle = calculate_angle(shoulder, elbow, wrist)
                         # cv2.putText(im0, str(angle),
                         #                tuple(np.multiply(elbow, [640, 480]).astype(int)),
@@ -406,7 +406,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     #                         mp_drawing.DrawingSpec(color=(245,66,230), thickness=2, circle_radius=2))
 
                     # print(nosexreal)
-                    cv2.circle(im1,(nosexreal,nosez),10,(0,255,0),-1)
+                    cv2.circle(im1,(nosexreal+60,nosez),10,(0,255,0),-1)
                     cv2.imshow('drawing',im1)
                     cv2.imshow('mpYolo', im0)
                     # cv2.waitKey(1)  # 1 millisecond
