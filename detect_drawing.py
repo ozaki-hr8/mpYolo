@@ -19,8 +19,8 @@ FILE = Path(__file__).absolute()
 sys.path.append(FILE.parents[0].as_posix())  # add yolov5/ to path
 
 from models.experimental import attempt_load
-from utils.datasets_rs import LoadImages, LoadRealSense
-# from utils.datasets_mp import LoadStreams, LoadImages
+# from utils.datasets_rs import LoadImages, LoadRealSense
+from utils.datasets_mp import LoadStreams, LoadImages
 from utils.general import check_img_size, check_requirements, check_imshow, colorstr, non_max_suppression, \
     apply_classifier, scale_coords, xyxy2xywh, strip_optimizer, set_logging, increment_path, save_one_box
 from utils.plots import colors, plot_one_box
@@ -45,6 +45,7 @@ class Person:
         self.pointing = pointing
 
 hand_gesture =None
+pcolor = (255,0,0)
 
 def calculate_angle(a,b,c):
     a=np.array(a)
@@ -145,8 +146,8 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
     if webcam:
         view_img = check_imshow()
         cudnn.benchmark = True  # set True to speed up constant image size inference
-        # dataset = LoadStreams(source, img_size=imgsz, stride=stride, auto=pt)
-        dataset = LoadRealSense(source, img_size=imgsz, width=640, height=480, fps=30, stride=stride, auto=pt)
+        dataset = LoadStreams(source, img_size=imgsz, stride=stride, auto=pt)
+        # dataset = LoadRealSense(source, img_size=imgsz, width=640, height=480, fps=30, stride=stride, auto=pt)
         bs = len(dataset)  # batch_size
     else:
         dataset = LoadImages(source, img_size=imgsz, stride=stride, auto=pt)
@@ -158,7 +159,8 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
         model(torch.zeros(1, 3, *imgsz).to(device).type_as(next(model.parameters())))  # run once
     t0 = time.time()
     y=0
-    for path, depth, distance, depth_scale, img, im0s, vid_cap in dataset:
+    # for path, depth, distance, depth_scale, img, im0s, vid_cap in dataset:
+    for path, img, im0s, vid_cap in dataset:
         if onnx:
             img = img.astype('float32')
         else:
@@ -280,6 +282,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                 hval = im0.shape[0]
                 wval = im0.shape[1]
 
+
                 if view_img:
                     im1 = np.zeros((hval,wval,3), np.uint8)
                     im0 =cv2.cvtColor(im0, cv2.COLOR_BGR2RGB)
@@ -363,6 +366,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         xrd = round(wval*(float(x)+float(w)/2))
                         yrd = round(hval*(float(y)+float(h)/2))
 
+
                         # debug
                         if (float(x) < landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x) and (landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x< float(x)+float(w)) and (float(y) < landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y) and (landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y< float(y)+float(h)):
                             # os.system("osascript -e 'display notification \"Pointing Cell Phone\"'")
@@ -375,6 +379,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         pass
                     hval = im0.shape[0]
                     wval = im0.shape[1]
+
                     cv2.rectangle(im0,(wval-200,0),(wval,400),(245,117,16),-1)
                     # cv2.putText(im0,'REPS',(15,12),
                     #             cv2.FONT_HERSHEY_SIMPLEX,0.5,(0,0,0),1,cv2.LINE_AA)
@@ -401,13 +406,27 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     # mp_drawing.draw_landmarks(im0, results.pose_landmarks, mp_holistic.POSE_CONNECTIONS,
                     #                         mp_drawing.DrawingSpec(color=(245,117,66), thickness=2, circle_radius=2),
                     #                         mp_drawing.DrawingSpec(color=(245,66,230), thickness=2, circle_radius=2))
+                    person1 = Person(hand_gesture,body_language_class,pointing)
+                    print(person1.hand_gesture,person1.expression,person1.pointing)
 
-                    cv2.circle(im1,(xrd,yrd),10,(0,255,0),-1)
+                    cv2.putText(im1, person1.hand_gesture,
+                                   (xrd+10,yrd-10),
+                                   cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 2, cv2.LINE_AA
+                                        )
+                    cv2.putText(im1, person1.pointing,
+                                   (xrd+10,yrd+10),
+                                   cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 2, cv2.LINE_AA
+                                        )
+                    if(person1.expression=="Sad"):
+                        pcolor=(255,0,0)
+                    else:
+                        pcolor=(0,0,255)
+                    cv2.circle(im1,(xrd,yrd),10,pcolor,-1)
                     cv2.imshow('drawing',im1)
                     cv2.imshow('mpYolo', im0)
                     # cv2.waitKey(1)  # 1 millisecond
-                    person1 = Person(hand_gesture,body_language_class,pointing)
-                    print(person1.hand_gesture,person1.expression,person1.pointing)
+
+
             #hrcode
 
             # Save results (image with detections)
