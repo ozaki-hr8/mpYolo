@@ -202,7 +202,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
 
         # NMS
         pred = non_max_suppression(pred, conf_thres, iou_thres, classes, agnostic_nms, max_det=max_det)
-        t2 = time_sync()
+
 
         # Second-stage classifier (optional)
         if classify:
@@ -265,7 +265,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                             save_one_box(xyxy, imc, file=save_dir / 'crops' / names[c] / f'{p.stem}.jpg', BGR=True)
 
             # Print time (inference + NMS)
-            print(f'{s}Done. ({t2 - t1:.3f}s)')
+
 
             # Stream results
 
@@ -427,7 +427,8 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     # cv2.waitKey(1)  # 1 millisecond
 
             #hrcode
-
+            t2 = time_sync()
+            print(f'{s}Done. ({t2 - t1:.3f}s)')
             # Save results (image with detections)
             if save_img:
                 if dataset.mode == 'image':

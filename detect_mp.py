@@ -169,7 +169,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
 
         # NMS
         pred = non_max_suppression(pred, conf_thres, iou_thres, classes, agnostic_nms, max_det=max_det)
-        t2 = time_sync()
+        # t2 = time_sync()
 
         # Second-stage classifier (optional)
         if classify:
@@ -213,7 +213,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                             save_one_box(xyxy, imc, file=save_dir / 'crops' / names[c] / f'{p.stem}.jpg', BGR=True)
 
             # Print time (inference + NMS)
-            print(f'{s}Done. ({t2 - t1:.3f}s)')
+            # print(f'{s}Done. ({t2 - t1:.3f}s)')
 
             # Stream results
 
@@ -223,7 +223,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     im0 =cv2.cvtColor(im0, cv2.COLOR_BGR2RGB)
                     results = holistic.process(im0)
                     im0 = cv2.cvtColor(im0, cv2.COLOR_RGB2BGR)
-                    mp_drawing.draw_landmarks(im0,results.face_landmarks, mp_holistic.FACE_CONNECTIONS,
+                    mp_drawing.draw_landmarks(im0,results.face_landmarks, mp_holistic.FACEMESH_TESSELATION,
                                             mp_drawing.DrawingSpec(color=(80,0,0),thickness=2,circle_radius=1),
                                             mp_drawing.DrawingSpec(color=(80,256,121),thickness=2,circle_radius=1)
                                             )
@@ -242,7 +242,8 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     cv2.imshow('mpYolo', im0)
                     cv2.waitKey(1)  # 1 millisecond
             #hrcode
-
+            t2 = time_sync()
+            print(f'{s}Done. ({t2 - t1:.3f}s)')
             # Save results (image with detections)
             if save_img:
                 if dataset.mode == 'image':
