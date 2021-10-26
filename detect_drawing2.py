@@ -28,7 +28,6 @@ from utils.torch_utils import select_device, load_classifier, time_sync
 
 #hrcode
 import mediapipe as mp
-import numpy as np
 import os
 
 import csv
@@ -46,8 +45,10 @@ class Person:
         self.expression = expression
         self.pointing = pointing
 
+#code check
 hand_gesture =None
 pcolor = (255,0,0)
+#code check
 
 def calculate_angle(a,b,c):
     a=np.array(a)
