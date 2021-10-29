@@ -270,10 +270,8 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
             # Stream results
 
             #hrcode
-            with open('body_language_ub2.pkl', 'rb') as f:
+            with open('body_language_ub2.pkl', 'rb') as f, mp_holistic.Holistic(min_detection_confidence=0.5, min_tracking_confidence=0.5) as holistic:
                 model2 = pickle.load(f)
-
-            with mp_holistic.Holistic(min_detection_confidence=0.5, min_tracking_confidence=0.5) as holistic:
                 hand_gesture = "Up"
                 body_language_class = "None"
                 pointing= "None"
@@ -284,7 +282,9 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                 if view_img:
                     im1 = cv2.imread("ispace.png")
                     im0 =cv2.cvtColor(im0, cv2.COLOR_BGR2RGB)
+                    im0.flags.writeable = False
                     results = holistic.process(im0)
+                    im0.flags.writeable = True
                     im0 = cv2.cvtColor(im0, cv2.COLOR_RGB2BGR)
                     mp_drawing.draw_landmarks(im0,results.face_landmarks, mp_holistic.FACEMESH_TESSELATION,
                                             mp_drawing.DrawingSpec(color=(80,0,0),thickness=2,circle_radius=1),
@@ -305,15 +305,18 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     try:
                         hval = im0.shape[0]
                         wval = im0.shape[1]
-                        landmarks2 = results.pose_landmarks.landmark
+                        pose = results.pose_landmarks.landmark
 
-                        shoulder = [landmarks2[mp_holistic.PoseLandmark.RIGHT_SHOULDER.value].x,landmarks2[mp_holistic.PoseLandmark.RIGHT_SHOULDER.value].y]
-                        elbow = [landmarks2[mp_holistic.PoseLandmark.RIGHT_ELBOW.value].x,landmarks2[mp_holistic.PoseLandmark.RIGHT_ELBOW.value].y]
-                        wrist = [landmarks2[mp_holistic.PoseLandmark.RIGHT_WRIST.value].x,landmarks2[mp_holistic.PoseLandmark.RIGHT_WRIST.value].y]
 
-                        nosex = round(wval*landmarks2[mp_holistic.PoseLandmark.NOSE.value].x)
+
+                        shoulder = [pose[mp_holistic.PoseLandmark.RIGHT_SHOULDER.value].x,pose[mp_holistic.PoseLandmark.RIGHT_SHOULDER.value].y]
+                        elbow = [pose[mp_holistic.PoseLandmark.RIGHT_ELBOW.value].x,pose[mp_holistic.PoseLandmark.RIGHT_ELBOW.value].y]
+                        wrist = [pose[mp_holistic.PoseLandmark.RIGHT_WRIST.value].x,pose[mp_holistic.PoseLandmark.RIGHT_WRIST.value].y]
+
+                        #3d coords of users
+                        nosex = round(wval*pose[mp_holistic.PoseLandmark.NOSE.value].x)
                         nosex_cm = round(0.026458333333333*nosex)
-                        nosey = round(hval*landmarks2[mp_holistic.PoseLandmark.NOSE.value].y)
+                        nosey = round(hval*pose[mp_holistic.PoseLandmark.NOSE.value].y)
                         nosey_cm = round(0.026458333333333*nosey)
                         nosez = round(dataset.depth_frame.get_distance(nosex, nosey)*100)
                         nosexreal=round(450*(wval-nosex)/wval)
@@ -327,11 +330,9 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         if angle <35 and hand_gesture == "Down":
                             hand_gesture = "Up"
 
-                        pose = results.pose_landmarks.landmark
                         pose_row = list(np.array([[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in pose]).flatten())
-
-                        # Extract Face landmarks
                         face = results.face_landmarks.landmark
+
                         face_row = list(np.array([[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in face]).flatten())
 
                         # Concate rows
@@ -341,37 +342,20 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         body_language_class = model2.predict(X)[0]
                         body_language_prob = model2.predict_proba(X)[0]
 
-                        # Grab ear coords
-                        coords = tuple(np.multiply(
-                                        np.array(
-                                            (results.pose_landmarks.landmark[mp_holistic.PoseLandmark.LEFT_EAR].x,
-                                             results.pose_landmarks.landmark[mp_holistic.PoseLandmark.LEFT_EAR].y))
-                                    , [640,480]).astype(int))
 
-                        # cv2.rectangle(im0,
-                        #               (coords[0], coords[1]+5),
-                        #               (coords[0]+len(body_language_class)*20, coords[1]-30),
-                        #               (245, 117, 16), -1)
-                        # cv2.putText(im0, body_language_class, coords,
-                        #             cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2, cv2.LINE_AA)
-
-                        # Get status box
-
-                        # cv2.rectangle(im0, (0,0), (250, 60), (245, 117, 16), -1)
-
-                        # Display Class
-                        landmarks = results.right_hand_landmarks.landmark
-                        index_finger_tip = [landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x,landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y]
-                        pointdepth = dataset.depth_frame.get_distance(round(landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x*wval),round(landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y*hval))
+                        hand = results.right_hand_landmarks.landmark
+                        index_finger_tipx = hand[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x
+                        index_finger_tipy = hand[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y
+                        index_finger_tipz = dataset.depth_frame.get_distance(round(index_finger_tipx*wval),round(index_finger_tipy*hval))
                         # debug
                         # print(landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x,landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y)
                         # print(float(x),float(x)+float(w),float(y),float(y)+float(h))
                         # debug
                         # print(float(pointdepth),float(z2))
-                        if (float(x) < landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x) and (landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x< float(x)+float(w)) and (float(y) < landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y) and (landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y< float(y)+float(h)):
+                        if (float(x) < index_finger_tipx) and (index_finger_tipx< float(x)+float(w)) and (float(y) < index_finger_tipy) and (index_finger_tipy< float(y)+float(h)):
                             # os.system("osascript -e 'display notification \"Pointing Cell Phone\"'")
                             pointing = "Cell Phone"
-                        if (float(x2) < landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x) and (landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x< float(x2)+float(w2)) and (float(y2) < landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y) and (landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y< float(y2)+float(h2)) and (float(z2-0.05)<float(pointdepth)) and (float(pointdepth)<float(z2+0.05)):
+                        if (float(x2) < index_finger_tipx) and (index_finger_tipx< float(x2)+float(w2)) and (float(y2) < index_finger_tipy) and (index_finger_tipy< float(y2)+float(h2)) and (float(z2-0.05)<float(index_finger_tipz)) and (float(index_finger_tipz)<float(z2+0.05)):
                             # os.system("osascript -e 'display notification \"Pointing Book\"'")
                             pointing = "Book"
 
