@@ -27,13 +27,10 @@ from utils.torch_utils import select_device, load_classifier, time_sync
 #hrcode
 from utils.datasets_rs import LoadImages, LoadRealSense
 import mediapipe as mp
-import numpy as np
-import os
-
-import csv
 import pickle
+import os
+import csv
 import pandas as pd
-
 import pyrealsense2 as rs
 
 mp_drawing = mp.solutions.drawing_utils
@@ -157,10 +154,9 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
     if pt and device.type != 'cpu':
         model(torch.zeros(1, 3, *imgsz).to(device).type_as(next(model.parameters())))  # run once
     t0 = time.time()
-    with open('body_language_ub2.pkl', 'rb') as f, mp_holistic.Holistic(min_detection_confidence=0.5, min_tracking_confidence=0.5) as holistic:
-        model2 = pickle.load(f)
+
+    with mp_holistic.Holistic(min_detection_confidence=0.5, min_tracking_confidence=0.5) as holistic:
         for path, depth, distance, depth_scale, img, im0s, vid_cap in dataset:
-        # for path, img, im0s, vid_cap in dataset:
             if onnx:
                 img = img.astype('float32')
             else:
