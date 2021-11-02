@@ -36,6 +36,9 @@ import pyrealsense2 as rs
 mp_drawing = mp.solutions.drawing_utils
 mp_holistic =  mp.solutions.holistic
 
+with open('body_language_ub2.pkl', 'rb') as f:
+    model2 = pickle.load(f)
+
 class Person:
     def __init__(self, hand_gesture,expression,pointing):
         self.hand_gesture = hand_gesture
