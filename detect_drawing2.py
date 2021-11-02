@@ -319,10 +319,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         nosez = round(dataset.depth_frame.get_distance(nosex, nosey)*100)
                         nosexreal=round(450*(wval-nosex)/wval)
                         angle = calculate_angle(shoulder, elbow, wrist)
-                        # cv2.putText(im0, str(angle),
-                        #                tuple(np.multiply(elbow, [640, 480]).astype(int)),
-                        #                cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 2, cv2.LINE_AA
-                        #                     )
+                        
                         if angle >100:
                             hand_gesture = "Down"
                         elif angle <35 and hand_gesture == "Down":
@@ -346,10 +343,9 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         index_finger_tipy = hand[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y
                         index_finger_tipz = dataset.depth_frame.get_distance(round(index_finger_tipx*wval),round(index_finger_tipy*hval))
                         # debug
-                        # print(landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x,landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y)
+                        # print(index_finger_tipx,index_finger_tipy,index_finger_tipz)
                         # print(float(x),float(x)+float(w),float(y),float(y)+float(h))
                         # debug
-                        # print(float(pointdepth),float(z2))
                         if (float(x) < index_finger_tipx) and (index_finger_tipx< float(x)+float(w)) and (float(y) < index_finger_tipy) and (index_finger_tipy< float(y)+float(h)):
                             # os.system("osascript -e 'display notification \"Pointing Cell Phone\"'")
                             pointing = "Cell Phone"
@@ -358,33 +354,15 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                             pointing = "Book"
 
                         cv2.rectangle(im0,(wval-200,0),(wval,400),(245,117,16),-1)
-                        # cv2.putText(im0,'REPS',(15,12),
-                        #             cv2.FONT_HERSHEY_SIMPLEX,0.5,(0,0,0),1,cv2.LINE_AA)
-                        # cv2.putText(im0,str(counter),
-                        #             (10,60),
-                        #             cv2.FONT_HERSHEY_SIMPLEX,2,(255,255,255),2,cv2.LINE_AA)
 
                         cv2.putText(im0,'Coords',(wval-135,20),cv2.FONT_HERSHEY_SIMPLEX,0.5,(0,0,0),1,cv2.LINE_AA)
-                        cv2.putText(im0,f'({nosex_cm} , {nosey_cm} , {nosez})',(wval-190,50),cv2.FONT_HERSHEY_SIMPLEX,0.9,(255,255,255),2,cv2.LINE_AA)
-                        # cv2.putText(im0,str(nosey_cm),(wval-190,70),cv2.FONT_HERSHEY_SIMPLEX,0.3,(255,255,255),2,cv2.LINE_AA)
-                        # cv2.putText(im0,str(nosez),(wval-190,90),cv2.FONT_HERSHEY_SIMPLEX,0.3,(255,255,255),2,cv2.LINE_AA)
+                        cv2.putText(im0,f'({nosex_cm} , {nosey_cm} , {nosez})',(wval-190,50),cv2.FONT_HERSHEY_SIMPLEX,0.9,(255,255,255),2,cv2.LINE_AA)\
                         cv2.putText(im0,'Gesture',(wval-135,110),cv2.FONT_HERSHEY_SIMPLEX,0.5,(0,0,0),1,cv2.LINE_AA)
                         cv2.putText(im0,hand_gesture,(wval-190,160),cv2.FONT_HERSHEY_SIMPLEX,2,(255,255,255),2,cv2.LINE_AA)
                         cv2.putText(im0, 'Expression', (wval-135,200), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 1, cv2.LINE_AA)
-                        cv2.putText(im0, body_language_class, (wval-190,250), cv2.FONT_HERSHEY_SIMPLEX, 2, (255, 255, 255), 2, cv2.LINE_AA)
-
-
-                        # Display Probability
-                        # cv2.putText(im0, 'PROB', (wval-175,80), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 1, cv2.LINE_AA)
-                        # cv2.putText(im0, str(round(body_language_prob[np.argmax(body_language_prob)],2)), (wval-175,120), cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2, cv2.LINE_AA)
-
-                        cv2.putText(im0, 'Interaction', (wval-135,290), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 1, cv2.LINE_AA)
+                        cv2.putText(im0, body_language_class, (wval-190,250), cv2.FONT_HERSHEY_SIMPLEX, 2, (255, 255, 255), 2, cv2.LINE_AA)cv2.putText(im0, 'Interaction', (wval-135,290), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 1, cv2.LINE_AA)
                         cv2.putText(im0,pointing,(wval-190,340),cv2.FONT_HERSHEY_SIMPLEX,2,(255,255,255),2,cv2.LINE_AA)
-                        # mp_drawing.draw_landmarks(im0, results.pose_landmarks, mp_holistic.POSE_CONNECTIONS,
-                        #                         mp_drawing.DrawingSpec(color=(245,117,66), thickness=2, circle_radius=2),
-                        #                         mp_drawing.DrawingSpec(color=(245,66,230), thickness=2, circle_radius=2))
 
-                        # print(nosexreal)
                         person1 = Person(hand_gesture,body_language_class,pointing)
                         print(person1.hand_gesture,person1.expression,person1.pointing)
                         cv2.putText(im1, person1.hand_gesture,
