@@ -161,118 +161,119 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
         model(torch.zeros(1, 3, *imgsz).to(device).type_as(next(model.parameters())))  # run once
     t0 = time.time()
     with open('body_language_ub2.pkl', 'rb') as f, mp_holistic.Holistic(min_detection_confidence=0.5, min_tracking_confidence=0.5) as holistic:
+        model2 = pickle.load(f)
         for path, depth, distance, depth_scale, img, im0s, vid_cap in dataset:
-    # for path, img, im0s, vid_cap in dataset:
-        if onnx:
-            img = img.astype('float32')
-        else:
-            img = torch.from_numpy(img).to(device)
-            img = img.half() if half else img.float()  # uint8 to fp16/32
-        img = img / 255.0  # 0 - 255 to 0.0 - 1.0
-        if len(img.shape) == 3:
-            img = img[None]  # expand for batch dim
-
-        # Inference
-        t1 = time_sync()
-        if pt:
-            visualize = increment_path(save_dir / Path(path).stem, mkdir=True) if visualize else False
-            pred = model(img, augment=augment, visualize=visualize)[0]
-        elif onnx:
-            pred = torch.tensor(session.run([session.get_outputs()[0].name], {session.get_inputs()[0].name: img}))
-        else:  # tensorflow model (tflite, pb, saved_model)
-            imn = img.permute(0, 2, 3, 1).cpu().numpy()  # image in numpy
-            if pb:
-                pred = frozen_func(x=tf.constant(imn)).numpy()
-            elif saved_model:
-                pred = model(imn, training=False).numpy()
-            elif tflite:
-                if tfl_int8:
-                    scale, zero_point = input_details[0]['quantization']
-                    imn = (imn / scale + zero_point).astype(np.uint8)
-                interpreter.set_tensor(input_details[0]['index'], imn)
-                interpreter.invoke()
-                pred = interpreter.get_tensor(output_details[0]['index'])
-                if tfl_int8:
-                    scale, zero_point = output_details[0]['quantization']
-                    pred = (pred.astype(np.float32) - zero_point) * scale
-            pred[..., 0] *= imgsz[1]  # x
-            pred[..., 1] *= imgsz[0]  # y
-            pred[..., 2] *= imgsz[1]  # w
-            pred[..., 3] *= imgsz[0]  # h
-            pred = torch.tensor(pred)
-
-        # NMS
-        pred = non_max_suppression(pred, conf_thres, iou_thres, classes, agnostic_nms, max_det=max_det)
-
-
-        # Second-stage classifier (optional)
-        if classify:
-            pred = apply_classifier(pred, modelc, img, im0s)
-
-        # Process predictions
-        for i, det in enumerate(pred):  # detections per image
-            if webcam:  # batch_size >= 1
-                p, s, im0, frame = path[i], f'{i}: ', im0s[i].copy(), dataset.count
+        # for path, img, im0s, vid_cap in dataset:
+            if onnx:
+                img = img.astype('float32')
             else:
-                p, s, im0, frame = path, '', im0s.copy(), getattr(dataset, 'frame', 0)
+                img = torch.from_numpy(img).to(device)
+                img = img.half() if half else img.float()  # uint8 to fp16/32
+            img = img / 255.0  # 0 - 255 to 0.0 - 1.0
+            if len(img.shape) == 3:
+                img = img[None]  # expand for batch dim
 
-            p = Path(p)  # to Path
-            save_path = str(save_dir / p.name)  # img.jpg
-            txt_path = str(save_dir / 'labels' / p.stem) + ('' if dataset.mode == 'image' else f'_{frame}')  # img.txt
-            s += '%gx%g ' % img.shape[2:]  # print string
-            gn = torch.tensor(im0.shape)[[1, 0, 1, 0]]  # normalization gain whwh
-            imc = im0.copy() if save_crop else im0  # for save_crop
-            if len(det):
-                # Rescale boxes from img_size to im0 size
-                det[:, :4] = scale_coords(img.shape[2:], det[:, :4], im0.shape).round()
+            # Inference
+            t1 = time_sync()
+            if pt:
+                visualize = increment_path(save_dir / Path(path).stem, mkdir=True) if visualize else False
+                pred = model(img, augment=augment, visualize=visualize)[0]
+            elif onnx:
+                pred = torch.tensor(session.run([session.get_outputs()[0].name], {session.get_inputs()[0].name: img}))
+            else:  # tensorflow model (tflite, pb, saved_model)
+                imn = img.permute(0, 2, 3, 1).cpu().numpy()  # image in numpy
+                if pb:
+                    pred = frozen_func(x=tf.constant(imn)).numpy()
+                elif saved_model:
+                    pred = model(imn, training=False).numpy()
+                elif tflite:
+                    if tfl_int8:
+                        scale, zero_point = input_details[0]['quantization']
+                        imn = (imn / scale + zero_point).astype(np.uint8)
+                    interpreter.set_tensor(input_details[0]['index'], imn)
+                    interpreter.invoke()
+                    pred = interpreter.get_tensor(output_details[0]['index'])
+                    if tfl_int8:
+                        scale, zero_point = output_details[0]['quantization']
+                        pred = (pred.astype(np.float32) - zero_point) * scale
+                pred[..., 0] *= imgsz[1]  # x
+                pred[..., 1] *= imgsz[0]  # y
+                pred[..., 2] *= imgsz[1]  # w
+                pred[..., 3] *= imgsz[0]  # h
+                pred = torch.tensor(pred)
 
-                # Print results
-                for c in det[:, -1].unique():
-                    n = (det[:, -1] == c).sum()  # detections per class
-                    s += f"{n} {names[int(c)]}{'s' * (n > 1)}, "  # add to string
-
-                # Write results
-                for *xyxy, conf, cls in reversed(det):
-                    if save_txt:  # Write to file
-                        xywh = (xyxy2xywh(torch.tensor(xyxy).view(1, 4)) / gn).view(-1).tolist()  # normalized xywh
-                        line = (cls, *xywh, conf) if save_conf else (cls, *xywh)  # label format
-                        with open(txt_path + '.txt', 'a') as f:
-                            f.write(('%g ' * len(line)).rstrip() % line + '\n')
-                        #hrcode
-                        rst = ('%g ' * len(line)).rstrip() % line + '\n'
-                        rstlist = rst.split()
-                        obj = rstlist[0]
-                        # print(rstlist)
-                        hval = im0.shape[0]
-                        wval = im0.shape[1]
-                        if obj == '67': #cell phone
-                            x = float(xyxy[0]) / wval
-                            y = float(xyxy[1]) / hval
-                            w = float(xyxy[2] - xyxy[0]) / wval
-                            h = float(xyxy[3] - xyxy[1]) / hval
-                        if obj == '73': #book
-                            x2 = float(xyxy[0]) / wval
-                            y2 = float(xyxy[1]) / hval
-                            w2 = float(xyxy[2] - xyxy[0]) / wval
-                            h2 = float(xyxy[3] - xyxy[1]) / hval
-                            z2 = dataset.depth_frame.get_distance(round(wval*(x2+w2/2)), round(hval*(y2+h2/2)))
-                        #hrcode
-
-                    if save_img or save_crop or view_img:  # Add bbox to image
-                        c = int(cls)  # integer class
-                        label = None if hide_labels else (names[c] if hide_conf else f'{names[c]} {conf:.2f}')
-                        im0 = plot_one_box(xyxy, im0, label=label, color=colors(c, True), line_width=line_thickness)
-                        if save_crop:
-                            save_one_box(xyxy, imc, file=save_dir / 'crops' / names[c] / f'{p.stem}.jpg', BGR=True)
-
-            # Print time (inference + NMS)
+            # NMS
+            pred = non_max_suppression(pred, conf_thres, iou_thres, classes, agnostic_nms, max_det=max_det)
 
 
-            # Stream results
+            # Second-stage classifier (optional)
+            if classify:
+                pred = apply_classifier(pred, modelc, img, im0s)
 
-            #hrcode
+            # Process predictions
+            for i, det in enumerate(pred):  # detections per image
+                if webcam:  # batch_size >= 1
+                    p, s, im0, frame = path[i], f'{i}: ', im0s[i].copy(), dataset.count
+                else:
+                    p, s, im0, frame = path, '', im0s.copy(), getattr(dataset, 'frame', 0)
 
-                model2 = pickle.load(f)
+                p = Path(p)  # to Path
+                save_path = str(save_dir / p.name)  # img.jpg
+                txt_path = str(save_dir / 'labels' / p.stem) + ('' if dataset.mode == 'image' else f'_{frame}')  # img.txt
+                s += '%gx%g ' % img.shape[2:]  # print string
+                gn = torch.tensor(im0.shape)[[1, 0, 1, 0]]  # normalization gain whwh
+                imc = im0.copy() if save_crop else im0  # for save_crop
+                if len(det):
+                    # Rescale boxes from img_size to im0 size
+                    det[:, :4] = scale_coords(img.shape[2:], det[:, :4], im0.shape).round()
+
+                    # Print results
+                    for c in det[:, -1].unique():
+                        n = (det[:, -1] == c).sum()  # detections per class
+                        s += f"{n} {names[int(c)]}{'s' * (n > 1)}, "  # add to string
+
+                    # Write results
+                    for *xyxy, conf, cls in reversed(det):
+                        if save_txt:  # Write to file
+                            xywh = (xyxy2xywh(torch.tensor(xyxy).view(1, 4)) / gn).view(-1).tolist()  # normalized xywh
+                            line = (cls, *xywh, conf) if save_conf else (cls, *xywh)  # label format
+                            with open(txt_path + '.txt', 'a') as f:
+                                f.write(('%g ' * len(line)).rstrip() % line + '\n')
+                            #hrcode
+                            rst = ('%g ' * len(line)).rstrip() % line + '\n'
+                            rstlist = rst.split()
+                            obj = rstlist[0]
+                            # print(rstlist)
+                            hval = im0.shape[0]
+                            wval = im0.shape[1]
+                            if obj == '67': #cell phone
+                                x = float(xyxy[0]) / wval
+                                y = float(xyxy[1]) / hval
+                                w = float(xyxy[2] - xyxy[0]) / wval
+                                h = float(xyxy[3] - xyxy[1]) / hval
+                            if obj == '73': #book
+                                x2 = float(xyxy[0]) / wval
+                                y2 = float(xyxy[1]) / hval
+                                w2 = float(xyxy[2] - xyxy[0]) / wval
+                                h2 = float(xyxy[3] - xyxy[1]) / hval
+                                z2 = dataset.depth_frame.get_distance(round(wval*(x2+w2/2)), round(hval*(y2+h2/2)))
+                            #hrcode
+
+                        if save_img or save_crop or view_img:  # Add bbox to image
+                            c = int(cls)  # integer class
+                            label = None if hide_labels else (names[c] if hide_conf else f'{names[c]} {conf:.2f}')
+                            im0 = plot_one_box(xyxy, im0, label=label, color=colors(c, True), line_width=line_thickness)
+                            if save_crop:
+                                save_one_box(xyxy, imc, file=save_dir / 'crops' / names[c] / f'{p.stem}.jpg', BGR=True)
+
+                # Print time (inference + NMS)
+
+
+                # Stream results
+
+                #hrcode
+
+
                 hand_gesture = "Up"
                 body_language_class = "None"
                 pointing= "None"
@@ -307,6 +308,9 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         hval = im0.shape[0]
                         wval = im0.shape[1]
                         pose = results.pose_landmarks.landmark
+
+
+
                         shoulder = [pose[mp_holistic.PoseLandmark.RIGHT_SHOULDER.value].x,pose[mp_holistic.PoseLandmark.RIGHT_SHOULDER.value].y]
                         elbow = [pose[mp_holistic.PoseLandmark.RIGHT_ELBOW.value].x,pose[mp_holistic.PoseLandmark.RIGHT_ELBOW.value].y]
                         wrist = [pose[mp_holistic.PoseLandmark.RIGHT_WRIST.value].x,pose[mp_holistic.PoseLandmark.RIGHT_WRIST.value].y]
@@ -319,10 +323,13 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         nosez = round(dataset.depth_frame.get_distance(nosex, nosey)*100)
                         nosexreal=round(450*(wval-nosex)/wval)
                         angle = calculate_angle(shoulder, elbow, wrist)
-                        
+                        # cv2.putText(im0, str(angle),
+                        #                tuple(np.multiply(elbow, [640, 480]).astype(int)),
+                        #                cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 2, cv2.LINE_AA
+                        #                     )
                         if angle >100:
                             hand_gesture = "Down"
-                        elif angle <35 and hand_gesture == "Down":
+                        if angle <35 and hand_gesture == "Down":
                             hand_gesture = "Up"
 
                         pose_row = list(np.array([[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in pose]).flatten())
@@ -343,68 +350,89 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         index_finger_tipy = hand[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y
                         index_finger_tipz = dataset.depth_frame.get_distance(round(index_finger_tipx*wval),round(index_finger_tipy*hval))
                         # debug
-                        # print(index_finger_tipx,index_finger_tipy,index_finger_tipz)
+                        # print(landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x,landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y)
                         # print(float(x),float(x)+float(w),float(y),float(y)+float(h))
                         # debug
+                        # print(float(pointdepth),float(z2))
                         if (float(x) < index_finger_tipx) and (index_finger_tipx< float(x)+float(w)) and (float(y) < index_finger_tipy) and (index_finger_tipy< float(y)+float(h)):
                             # os.system("osascript -e 'display notification \"Pointing Cell Phone\"'")
                             pointing = "Cell Phone"
-                        elif (float(x2) < index_finger_tipx) and (index_finger_tipx< float(x2)+float(w2)) and (float(y2) < index_finger_tipy) and (index_finger_tipy< float(y2)+float(h2)) and (float(z2-0.05)<float(index_finger_tipz)) and (float(index_finger_tipz)<float(z2+0.05)):
+                        if (float(x2) < index_finger_tipx) and (index_finger_tipx< float(x2)+float(w2)) and (float(y2) < index_finger_tipy) and (index_finger_tipy< float(y2)+float(h2)) and (float(z2-0.05)<float(index_finger_tipz)) and (float(index_finger_tipz)<float(z2+0.05)):
                             # os.system("osascript -e 'display notification \"Pointing Book\"'")
                             pointing = "Book"
 
-                        cv2.rectangle(im0,(wval-200,0),(wval,400),(245,117,16),-1)
-
-                        cv2.putText(im0,'Coords',(wval-135,20),cv2.FONT_HERSHEY_SIMPLEX,0.5,(0,0,0),1,cv2.LINE_AA)
-                        cv2.putText(im0,f'({nosex_cm} , {nosey_cm} , {nosez})',(wval-190,50),cv2.FONT_HERSHEY_SIMPLEX,0.9,(255,255,255),2,cv2.LINE_AA)\
-                        cv2.putText(im0,'Gesture',(wval-135,110),cv2.FONT_HERSHEY_SIMPLEX,0.5,(0,0,0),1,cv2.LINE_AA)
-                        cv2.putText(im0,hand_gesture,(wval-190,160),cv2.FONT_HERSHEY_SIMPLEX,2,(255,255,255),2,cv2.LINE_AA)
-                        cv2.putText(im0, 'Expression', (wval-135,200), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 1, cv2.LINE_AA)
-                        cv2.putText(im0, body_language_class, (wval-190,250), cv2.FONT_HERSHEY_SIMPLEX, 2, (255, 255, 255), 2, cv2.LINE_AA)cv2.putText(im0, 'Interaction', (wval-135,290), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 1, cv2.LINE_AA)
-                        cv2.putText(im0,pointing,(wval-190,340),cv2.FONT_HERSHEY_SIMPLEX,2,(255,255,255),2,cv2.LINE_AA)
-
-                        person1 = Person(hand_gesture,body_language_class,pointing)
-                        print(person1.hand_gesture,person1.expression,person1.pointing)
-                        cv2.putText(im1, person1.hand_gesture,
-                                       (nosexreal+70,nosez-10),
-                                       cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 2, cv2.LINE_AA
-                                            )
-                        cv2.putText(im1, person1.pointing,
-                                       (nosexreal+70,nosez+10),
-                                       cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 2, cv2.LINE_AA
-                                            )
-                        if(person1.expression=="Sad"):
-                            pcolor=(255,0,0)
-                        else:
-                            pcolor=(0,0,255)
-                        cv2.circle(im1,(nosexreal+60,nosez),10,pcolor,-1)
                     except:
                         pass
+                    hval = im0.shape[0]
+                    wval = im0.shape[1]
+                    cv2.rectangle(im0,(wval-200,0),(wval,400),(245,117,16),-1)
+                    # cv2.putText(im0,'REPS',(15,12),
+                    #             cv2.FONT_HERSHEY_SIMPLEX,0.5,(0,0,0),1,cv2.LINE_AA)
+                    # cv2.putText(im0,str(counter),
+                    #             (10,60),
+                    #             cv2.FONT_HERSHEY_SIMPLEX,2,(255,255,255),2,cv2.LINE_AA)
+
+                    cv2.putText(im0,'Coords',(wval-135,20),cv2.FONT_HERSHEY_SIMPLEX,0.5,(0,0,0),1,cv2.LINE_AA)
+                    cv2.putText(im0,f'({nosex_cm} , {nosey_cm} , {nosez})',(wval-190,50),cv2.FONT_HERSHEY_SIMPLEX,0.9,(255,255,255),2,cv2.LINE_AA)
+                    # cv2.putText(im0,str(nosey_cm),(wval-190,70),cv2.FONT_HERSHEY_SIMPLEX,0.3,(255,255,255),2,cv2.LINE_AA)
+                    # cv2.putText(im0,str(nosez),(wval-190,90),cv2.FONT_HERSHEY_SIMPLEX,0.3,(255,255,255),2,cv2.LINE_AA)
+                    cv2.putText(im0,'Gesture',(wval-135,110),cv2.FONT_HERSHEY_SIMPLEX,0.5,(0,0,0),1,cv2.LINE_AA)
+                    cv2.putText(im0,hand_gesture,(wval-190,160),cv2.FONT_HERSHEY_SIMPLEX,2,(255,255,255),2,cv2.LINE_AA)
+                    cv2.putText(im0, 'Expression', (wval-135,200), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 1, cv2.LINE_AA)
+                    cv2.putText(im0, body_language_class, (wval-190,250), cv2.FONT_HERSHEY_SIMPLEX, 2, (255, 255, 255), 2, cv2.LINE_AA)
+
+
+                    # Display Probability
+                    # cv2.putText(im0, 'PROB', (wval-175,80), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 1, cv2.LINE_AA)
+                    # cv2.putText(im0, str(round(body_language_prob[np.argmax(body_language_prob)],2)), (wval-175,120), cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2, cv2.LINE_AA)
+
+                    cv2.putText(im0, 'Interaction', (wval-135,290), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 1, cv2.LINE_AA)
+                    cv2.putText(im0,pointing,(wval-190,340),cv2.FONT_HERSHEY_SIMPLEX,2,(255,255,255),2,cv2.LINE_AA)
+                    # mp_drawing.draw_landmarks(im0, results.pose_landmarks, mp_holistic.POSE_CONNECTIONS,
+                    #                         mp_drawing.DrawingSpec(color=(245,117,66), thickness=2, circle_radius=2),
+                    #                         mp_drawing.DrawingSpec(color=(245,66,230), thickness=2, circle_radius=2))
+
+                    # print(nosexreal)
+                    person1 = Person(hand_gesture,body_language_class,pointing)
+                    print(person1.hand_gesture,person1.expression,person1.pointing)
+                    cv2.putText(im1, person1.hand_gesture,
+                                   (nosexreal+70,nosez-10),
+                                   cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 2, cv2.LINE_AA
+                                        )
+                    cv2.putText(im1, person1.pointing,
+                                   (nosexreal+70,nosez+10),
+                                   cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 2, cv2.LINE_AA
+                                        )
+                    if(person1.expression=="Sad"):
+                        pcolor=(255,0,0)
+                    else:
+                        pcolor=(0,0,255)
+                    cv2.circle(im1,(nosexreal+60,nosez),10,pcolor,-1)
                     cv2.imshow('drawing',im1)
                     cv2.imshow('mpYolo', im0)
-                    # cv2.waitKey(1)  # 1 millisecond
+                        # cv2.waitKey(1)  # 1 millisecond
 
-            #hrcode
-            t2 = time_sync()
-            print(f'{s}Done. ({t2 - t1:.3f}s)')
-            # Save results (image with detections)
-            if save_img:
-                if dataset.mode == 'image':
-                    cv2.imwrite(save_path, im0)
-                else:  # 'video' or 'stream'
-                    if vid_path[i] != save_path:  # new video
-                        vid_path[i] = save_path
-                        if isinstance(vid_writer[i], cv2.VideoWriter):
-                            vid_writer[i].release()  # release previous video writer
-                        if vid_cap:  # video
-                            fps = vid_cap.get(cv2.CAP_PROP_FPS)
-                            w = int(vid_cap.get(cv2.CAP_PROP_FRAME_WIDTH))
-                            h = int(vid_cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
-                        else:  # stream
-                            fps, w, h = 30, im0.shape[1], im0.shape[0]
-                            save_path += '.mp4'
-                        vid_writer[i] = cv2.VideoWriter(save_path, cv2.VideoWriter_fourcc(*'mp4v'), fps, (w, h))
-                    vid_writer[i].write(im0)
+                #hrcode
+                t2 = time_sync()
+                print(f'{s}Done. ({t2 - t1:.3f}s)')
+                # Save results (image with detections)
+                if save_img:
+                    if dataset.mode == 'image':
+                        cv2.imwrite(save_path, im0)
+                    else:  # 'video' or 'stream'
+                        if vid_path[i] != save_path:  # new video
+                            vid_path[i] = save_path
+                            if isinstance(vid_writer[i], cv2.VideoWriter):
+                                vid_writer[i].release()  # release previous video writer
+                            if vid_cap:  # video
+                                fps = vid_cap.get(cv2.CAP_PROP_FPS)
+                                w = int(vid_cap.get(cv2.CAP_PROP_FRAME_WIDTH))
+                                h = int(vid_cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+                            else:  # stream
+                                fps, w, h = 30, im0.shape[1], im0.shape[0]
+                                save_path += '.mp4'
+                            vid_writer[i] = cv2.VideoWriter(save_path, cv2.VideoWriter_fourcc(*'mp4v'), fps, (w, h))
+                        vid_writer[i].write(im0)
 
     if save_txt or save_img:
         s = f"\n{len(list(save_dir.glob('labels/*.txt')))} labels saved to {save_dir / 'labels'}" if save_txt else ''
