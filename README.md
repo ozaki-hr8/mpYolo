@@ -45,7 +45,7 @@ detect_itg_rst_ub.py　result_itg.csv search_itg.py
 
 **Requirements**
 
-conda install pip
+conda install pip (sudo apt install python3-pip)
 
 pip install -r requirements.txt
 
