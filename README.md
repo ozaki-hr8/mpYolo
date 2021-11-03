@@ -54,3 +54,7 @@ pip3 install mediapipe
 pip3 install sklearn
 
 pip3 install pyrealsense2
+
+**実行**
+
+python3 detect_drawing_rs.py --source 0 --save-txt
