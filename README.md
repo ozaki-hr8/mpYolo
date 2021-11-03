@@ -42,3 +42,15 @@ detect_itg_rs.py dataset_rs.py body_language_ub2.pkl
 **人間の認識情報及びを物体とのインタラクション認識の検索**
 
 detect_itg_rst_ub.py　result_itg.csv search_itg.py
+
+**Requirements**
+
+conda install pip
+
+pip install -r requirements.txt
+
+pip3 install mediapipe
+
+pip3 install sklearn
+
+pip3 install pyrealsense2
