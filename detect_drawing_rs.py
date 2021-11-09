@@ -24,7 +24,7 @@ from utils.general import check_img_size, check_requirements, check_imshow, colo
 from utils.plots import colors, plot_one_box
 from utils.torch_utils import select_device, load_classifier, time_sync
 
-#hrcode
+#hrcode_start
 from utils.datasets_rs import LoadImages, LoadRealSense
 import mediapipe as mp
 import pickle
@@ -56,7 +56,7 @@ def calculate_angle(a,b,c):
     if angle >180.0:
         angle =360-angle
     return angle
-#hrcode
+#hrcode_end
 
 @torch.no_grad()
 def run(weights='yolov5s.pt',  # model.pt path(s)
@@ -106,7 +106,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
     if pt:
         model = attempt_load(weights, map_location=device)  # load FP32 model
         #hrcode debug
-        # print (model.names.index("book"))
+        print (model.names.index("book"))
         #hrcode debug
         stride = int(model.stride.max())  # model stride
         names = model.module.names if hasattr(model, 'module') else model.names  # get class names
@@ -144,9 +144,9 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
     if webcam:
         view_img = check_imshow()
         cudnn.benchmark = True  # set True to speed up constant image size inference
-        #hrcode
+        #hrcode_start
         dataset = LoadRealSense(source, img_size=imgsz, width=640, height=480, fps=30, stride=stride, auto=pt)
-        #hrcode
+        #hrcode_end
         bs = len(dataset)  # batch_size
     else:
         dataset = LoadImages(source, img_size=imgsz, stride=stride, auto=pt)
@@ -235,7 +235,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                             line = (cls, *xywh, conf) if save_conf else (cls, *xywh)  # label format
                             with open(txt_path + '.txt', 'a') as f:
                                 f.write(('%g ' * len(line)).rstrip() % line + '\n')
-                            #hrcode
+                            #hrcode_start
                             rst = ('%g ' * len(line)).rstrip() % line + '\n'
                             rstlist = rst.split()
                             obj = rstlist[0]
@@ -253,7 +253,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                                 w2 = float(xyxy[2] - xyxy[0]) / wval
                                 h2 = float(xyxy[3] - xyxy[1]) / hval
                                 z2 = dataset.depth_frame.get_distance(round(wval*(x2+w2/2)), round(hval*(y2+h2/2)))
-                            #hrcode
+                            #hrcode_end
 
                         if save_img or save_crop or view_img:  # Add bbox to image
                             c = int(cls)  # integer class
@@ -262,14 +262,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                             if save_crop:
                                 save_one_box(xyxy, imc, file=save_dir / 'crops' / names[c] / f'{p.stem}.jpg', BGR=True)
 
-                # Print time (inference + NMS)
-
-
-                # Stream results
-
-                #hrcode
-
-
+                #hrcode_start
                 hand_gesture = "Up"
                 body_language_class = "None"
                 pointing= "None"
@@ -277,7 +270,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                 nosey =0
                 nosez =0
                 pcolor = (255,0,0)
-
+                # Stream results
                 if view_img:
                     im1 = cv2.imread("ispace.png")
                     im0 =cv2.cvtColor(im0, cv2.COLOR_BGR2RGB)
@@ -305,9 +298,6 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         hval = im0.shape[0]
                         wval = im0.shape[1]
                         pose = results.pose_landmarks.landmark
-
-
-
                         shoulder = [pose[mp_holistic.PoseLandmark.RIGHT_SHOULDER.value].x,pose[mp_holistic.PoseLandmark.RIGHT_SHOULDER.value].y]
                         elbow = [pose[mp_holistic.PoseLandmark.RIGHT_ELBOW.value].x,pose[mp_holistic.PoseLandmark.RIGHT_ELBOW.value].y]
                         wrist = [pose[mp_holistic.PoseLandmark.RIGHT_WRIST.value].x,pose[mp_holistic.PoseLandmark.RIGHT_WRIST.value].y]
@@ -320,27 +310,20 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         nosez = round(dataset.depth_frame.get_distance(nosex, nosey)*100)
                         nosexreal=round(450*(wval-nosex)/wval)
                         angle = calculate_angle(shoulder, elbow, wrist)
-                        # cv2.putText(im0, str(angle),
-                        #                tuple(np.multiply(elbow, [640, 480]).astype(int)),
-                        #                cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 2, cv2.LINE_AA
-                        #                     )
                         if angle >100:
                             hand_gesture = "Down"
-                        if angle <35 and hand_gesture == "Down":
+                        elif angle <35 and hand_gesture == "Down":
                             hand_gesture = "Up"
+                        else:
+                            pass
 
                         pose_row = list(np.array([[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in pose]).flatten())
                         face = results.face_landmarks.landmark
-
                         face_row = list(np.array([[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in face]).flatten())
-
-                        # Concate rows
                         row = pose_row+face_row
-                        # Make Detections
                         X = pd.DataFrame([row])
                         body_language_class = model2.predict(X)[0]
                         body_language_prob = model2.predict_proba(X)[0]
-
 
                         hand = results.right_hand_landmarks.landmark
                         index_finger_tipx = hand[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x
@@ -350,48 +333,31 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         # print(landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x,landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y)
                         # print(float(x),float(x)+float(w),float(y),float(y)+float(h))
                         # debug
-                        # print(float(pointdepth),float(z2))
                         if (float(x) < index_finger_tipx) and (index_finger_tipx< float(x)+float(w)) and (float(y) < index_finger_tipy) and (index_finger_tipy< float(y)+float(h)):
                             # os.system("osascript -e 'display notification \"Pointing Cell Phone\"'")
                             pointing = "Cell Phone"
-                        if (float(x2) < index_finger_tipx) and (index_finger_tipx< float(x2)+float(w2)) and (float(y2) < index_finger_tipy) and (index_finger_tipy< float(y2)+float(h2)) and (float(z2-0.05)<float(index_finger_tipz)) and (float(index_finger_tipz)<float(z2+0.05)):
+                        elif (float(x2) < index_finger_tipx) and (index_finger_tipx< float(x2)+float(w2)) and (float(y2) < index_finger_tipy) and (index_finger_tipy< float(y2)+float(h2)) and (float(z2-0.05)<float(index_finger_tipz)) and (float(index_finger_tipz)<float(z2+0.05)):
                             # os.system("osascript -e 'display notification \"Pointing Book\"'")
                             pointing = "Book"
+                        else:
+                            pass
 
                     except:
                         pass
                     hval = im0.shape[0]
                     wval = im0.shape[1]
                     cv2.rectangle(im0,(wval-200,0),(wval,400),(245,117,16),-1)
-                    # cv2.putText(im0,'REPS',(15,12),
-                    #             cv2.FONT_HERSHEY_SIMPLEX,0.5,(0,0,0),1,cv2.LINE_AA)
-                    # cv2.putText(im0,str(counter),
-                    #             (10,60),
-                    #             cv2.FONT_HERSHEY_SIMPLEX,2,(255,255,255),2,cv2.LINE_AA)
-
                     cv2.putText(im0,'Coords',(wval-135,20),cv2.FONT_HERSHEY_SIMPLEX,0.5,(0,0,0),1,cv2.LINE_AA)
                     cv2.putText(im0,f'({nosex_cm} , {nosey_cm} , {nosez})',(wval-190,50),cv2.FONT_HERSHEY_SIMPLEX,0.9,(255,255,255),2,cv2.LINE_AA)
-                    # cv2.putText(im0,str(nosey_cm),(wval-190,70),cv2.FONT_HERSHEY_SIMPLEX,0.3,(255,255,255),2,cv2.LINE_AA)
-                    # cv2.putText(im0,str(nosez),(wval-190,90),cv2.FONT_HERSHEY_SIMPLEX,0.3,(255,255,255),2,cv2.LINE_AA)
                     cv2.putText(im0,'Gesture',(wval-135,110),cv2.FONT_HERSHEY_SIMPLEX,0.5,(0,0,0),1,cv2.LINE_AA)
                     cv2.putText(im0,hand_gesture,(wval-190,160),cv2.FONT_HERSHEY_SIMPLEX,2,(255,255,255),2,cv2.LINE_AA)
                     cv2.putText(im0, 'Expression', (wval-135,200), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 1, cv2.LINE_AA)
                     cv2.putText(im0, body_language_class, (wval-190,250), cv2.FONT_HERSHEY_SIMPLEX, 2, (255, 255, 255), 2, cv2.LINE_AA)
-
-
-                    # Display Probability
-                    # cv2.putText(im0, 'PROB', (wval-175,80), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 1, cv2.LINE_AA)
-                    # cv2.putText(im0, str(round(body_language_prob[np.argmax(body_language_prob)],2)), (wval-175,120), cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2, cv2.LINE_AA)
-
                     cv2.putText(im0, 'Interaction', (wval-135,290), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 1, cv2.LINE_AA)
                     cv2.putText(im0,pointing,(wval-190,340),cv2.FONT_HERSHEY_SIMPLEX,2,(255,255,255),2,cv2.LINE_AA)
-                    # mp_drawing.draw_landmarks(im0, results.pose_landmarks, mp_holistic.POSE_CONNECTIONS,
-                    #                         mp_drawing.DrawingSpec(color=(245,117,66), thickness=2, circle_radius=2),
-                    #                         mp_drawing.DrawingSpec(color=(245,66,230), thickness=2, circle_radius=2))
 
-                    # print(nosexreal)
                     person1 = Person(hand_gesture,body_language_class,pointing)
-                    print(person1.hand_gesture,person1.expression,person1.pointing)
+                    # print(person1.hand_gesture,person1.expression,person1.pointing)
                     cv2.putText(im1, person1.hand_gesture,
                                    (nosexreal+70,nosez-10),
                                    cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 2, cv2.LINE_AA
@@ -409,9 +375,11 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     cv2.imshow('mpYolo', im0)
                         # cv2.waitKey(1)  # 1 millisecond
 
-                #hrcode
                 t2 = time_sync()
+                # Print time (inference + NMS)
                 print(f'{s}Done. ({t2 - t1:.3f}s)')
+                #hrcode_end
+
                 # Save results (image with detections)
                 if save_img:
                     if dataset.mode == 'image':
