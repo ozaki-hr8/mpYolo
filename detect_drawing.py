@@ -58,6 +58,9 @@ def calculate_angle(a,b,c):
     if angle >180.0:
         angle =360-angle
     return angle
+
+with open('body_language_ub2.pkl', 'rb') as f:
+    model2 = pickle.load(f)
 #hrcode
 
 @torch.no_grad()
@@ -201,7 +204,6 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
 
         # NMS
         pred = non_max_suppression(pred, conf_thres, iou_thres, classes, agnostic_nms, max_det=max_det)
-        t2 = time_sync()
 
         # Second-stage classifier (optional)
         if classify:
@@ -262,14 +264,12 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         if save_crop:
                             save_one_box(xyxy, imc, file=save_dir / 'crops' / names[c] / f'{p.stem}.jpg', BGR=True)
 
-            # Print time (inference + NMS)
-            print(f'{s}Done. ({t2 - t1:.3f}s)')
+
 
             # Stream results
 
             #hrcode
-            with open('body_language_ub2.pkl', 'rb') as f:
-                model2 = pickle.load(f)
+
 
             with mp_holistic.Holistic(min_detection_confidence=0.5, min_tracking_confidence=0.5) as holistic:
                 hand_gesture = "Up"
@@ -425,7 +425,10 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     cv2.imshow('drawing',im1)
                     cv2.imshow('mpYolo', im0)
                     # cv2.waitKey(1)  # 1 millisecond
+            t2 = time_sync()
 
+            # Print time (inference + NMS)
+            print(f'{s}Done. ({t2 - t1:.3f}s)')
 
             #hrcode
 

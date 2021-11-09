@@ -106,7 +106,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
     if pt:
         model = attempt_load(weights, map_location=device)  # load FP32 model
         #hrcode debug
-        print (model.names.index("book"))
+        # print (model.names.index("book"))
         #hrcode debug
         stride = int(model.stride.max())  # model stride
         names = model.module.names if hasattr(model, 'module') else model.names  # get class names
