@@ -279,8 +279,8 @@ class LoadWebcam:  # for inference
 
 class LoadRealSense:  # Stream from Intel RealSense D435
 
-    # def __init__(self, sources='streams.txt', img_size=1280, width=1280, height=720, fps=6, stride=32, auto=True):
-    def __init__(self, sources='streams.txt', img_size=640, width=640, height=480, fps=30, stride=32, auto=True):
+    # def __init__(self, width='640', height='480', fps='30'):
+    def __init__(self, sources='streams.txt', img_size=640, width='640', height='480', fps='30', stride=32, auto=True):
         self.mode = 'stream'
         self.img_size = img_size
         self.stride = stride
@@ -301,8 +301,7 @@ class LoadRealSense:  # Stream from Intel RealSense D435
         self.fps = fps
         self.imgs = [None]
         self.depths = [None]
-        self.img_size = 640
-        # self.img_size = 1280
+        self.img_size = 416
         self.half = False
 
         # Setup
