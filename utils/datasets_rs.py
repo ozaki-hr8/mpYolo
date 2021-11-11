@@ -292,7 +292,7 @@ class LoadRealSense:  # Stream from Intel RealSense D435
             sources = [sources]
 
         n = len(sources)
-        self.imgs, self.fps, self.frames, self.threads = [None] * n, [0] * n, [0] * n, [None] * n
+        self.imgs, self.fps, self.frames, self.threads, self.aligned_frames = [None] * n, [0] * n, [0] * n, [None] * n, [None] * n
         self.sources = [clean_str(x) for x in sources]  # clean source names for later
         self.auto = auto
         # Variabels for setup
@@ -306,6 +306,7 @@ class LoadRealSense:  # Stream from Intel RealSense D435
 
         # Setup
         self.pipe = rs.pipeline()
+        self.align = rs.align(rs.stream.color)
         self.cfg = rs.config()
         self.cfg.enable_stream(rs.stream.depth, self.width, self.height, rs.format.z16, self.fps)
         self.cfg.enable_stream(rs.stream.color, self.width, self.height, rs.format.bgr8, self.fps)
@@ -322,8 +323,9 @@ class LoadRealSense:  # Stream from Intel RealSense D435
         while True:
             #Wait for frames and get the data
             self.frames = self.pipe.wait_for_frames()
-            self.depth_frame = self.frames.get_depth_frame()
-            self.color_frame = self.frames.get_color_frame()
+            self.aligned_frames = self.align.process(self.frames)
+            self.depth_frame = self.aligned_frames.get_depth_frame()
+            self.color_frame = self.aligned_frames.get_color_frame()
 
             #Wait until RGB and depth frames are synchronised
             if not self.depth_frame or not self.color_frame:
