@@ -35,7 +35,7 @@ import pyrealsense2 as rs
 import socket
 
 sc = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-sc.bind((socket.gethostname(), 1235))
+sc.bind(("192.168.11.16", 1235))
 sc.listen(5)
 
 mp_drawing = mp.solutions.drawing_utils
@@ -276,7 +276,10 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                 nosey =0
                 nosez =0
                 pcolor = (255,0,0)
-                coords =(0,0,0)
+                nosex_cm = 0
+                nosey_cm = 0
+                nosez = 0
+                coords =(nosex_cm,nosey_cm,nosez)
                 # Stream results
                 if view_img:
                     im1 = cv2.imread("ispace.png")
@@ -316,7 +319,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         nosey_cm = round(0.026458333333333*nosey)
                         nosez = round(dataset.depth_frame.get_distance(nosex, nosey)*100)
                         nosexreal=round(450*(wval-nosex)/wval)
-                        coords =(nosex_cm,nosey_cm,nosexreal)
+                        coords =(nosex_cm,nosey_cm,nosez)
 
                         angle = calculate_angle(shoulder, elbow, wrist)
                         if angle >100:
@@ -365,7 +368,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     cv2.putText(im0, 'Interaction', (wval-135,290), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 1, cv2.LINE_AA)
                     cv2.putText(im0,pointing,(wval-190,340),cv2.FONT_HERSHEY_SIMPLEX,2,(255,255,255),2,cv2.LINE_AA)
 
-                    person1 = Person(hand_gesture,body_language_class,pointing)
+                    person1 = Person(coords,hand_gesture,body_language_class,pointing)
                     # print(person1.hand_gesture,person1.expression,person1.pointing)
                     cv2.putText(im1, person1.hand_gesture,
                                    (nosexreal+70,nosez-10),
