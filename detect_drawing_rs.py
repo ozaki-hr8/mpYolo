@@ -32,6 +32,11 @@ import os
 import csv
 import pandas as pd
 import pyrealsense2 as rs
+import socket
+
+sc = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+sc.bind((socket.gethostname(), 1235))
+sc.listen(5)
 
 mp_drawing = mp.solutions.drawing_utils
 mp_holistic =  mp.solutions.holistic
@@ -40,7 +45,8 @@ with open('body_language_ub2.pkl', 'rb') as f:
     model2 = pickle.load(f)
 
 class Person:
-    def __init__(self, hand_gesture,expression,pointing):
+    def __init__(self,coords,hand_gesture,expression,pointing):
+        self.coords = coords
         self.hand_gesture = hand_gesture
         self.expression = expression
         self.pointing = pointing
@@ -270,6 +276,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                 nosey =0
                 nosez =0
                 pcolor = (255,0,0)
+                coords =(0,0,0)
                 # Stream results
                 if view_img:
                     im1 = cv2.imread("ispace.png")
@@ -309,6 +316,8 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         nosey_cm = round(0.026458333333333*nosey)
                         nosez = round(dataset.depth_frame.get_distance(nosex, nosey)*100)
                         nosexreal=round(450*(wval-nosex)/wval)
+                        coords =(nosex_cm,nosey_cm,nosexreal)
+
                         angle = calculate_angle(shoulder, elbow, wrist)
                         if angle >100:
                             hand_gesture = "Down"
@@ -373,6 +382,8 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     cv2.circle(im1,(nosexreal+60,nosez),10,pcolor,-1)
                     cv2.imshow('drawing',im1)
                     cv2.imshow('mpYolo', im0)
+                    clientsocket, address = sc.accept()
+                    clientsocket.send(bytes(f'{person1.coords},{person1.hand_gesture},{person1.expression},{person1.pointing}', 'utf-8'))
                         # cv2.waitKey(1)  # 1 millisecond
 
                 t2 = time_sync()
