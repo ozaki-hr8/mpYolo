@@ -3,11 +3,16 @@ import socket
 
 while True:
     s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    s.connect(("192.168.11.16", 1235))
+    s.connect(("192.168.101.82", 1235))
     s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    s2 = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    s2.connect(("192.168.101.88", 1235))
+    s2.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
 
     msg = s.recv(1024)
+    msg2 = s2.recv(1024)
     person=msg.decode("utf-8")
+    person2=msg2.decode("utf-8")
     coords, hand_gesture, expression,pointing=person.split(',  ')
     im1 = cv2.imread("ispace.png")
     coords = coords.replace("(", "")
