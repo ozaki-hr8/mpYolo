@@ -164,6 +164,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
         model(torch.zeros(1, 3, *imgsz).to(device).type_as(next(model.parameters())))  # run once
     t0 = time.time()
 
+    face = False
     with mp_holistic.Holistic(min_detection_confidence=0.5, min_tracking_confidence=0.5) as holistic:
         for path, depth, distance, depth_scale, img, im0s, vid_cap in dataset:
             if onnx:
@@ -386,8 +387,9 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     cv2.circle(im1,(nosexreal+60,nosez),10,pcolor,-1)
                     cv2.imshow('drawing',im1)
                     cv2.imshow('mpYolo', im0)
-                    clientsocket, address = sc.accept()
-                    clientsocket.send(bytes(f'{person1.coords},  {person1.hand_gesture},  {person1.expression},  {person1.pointing}', 'utf-8'))
+                    if(person1.expression!="None"):
+                        clientsocket, address = sc.accept()
+                        clientsocket.send(bytes(f'{person1.coords},  {person1.hand_gesture},  {person1.expression},  {person1.pointing}', 'utf-8'))
                         # cv2.waitKey(1)  # 1 millisecond
 
                 t2 = time_sync()
