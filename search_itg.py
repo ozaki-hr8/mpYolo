@@ -7,7 +7,7 @@ import glob
 
 list_of_files = glob.glob('runs/detect/*')
 latest_file = max(list_of_files, key=os.path.getctime)
-cap = cv2.VideoCapture(f'/Users/haruhiro/mpYolo/{latest_file}/0.mp4')
+cap = cv2.VideoCapture(f'/home/ozaki/mpYolo/{latest_file}/0.mp4')
 
 if cap.isOpened()== False:
     print("File Open Error")
