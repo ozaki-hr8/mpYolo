@@ -1,16 +1,11 @@
 import cv2
 import socket
 
-# s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-# s.connect(("192.168.101.82", 1235))
-# s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-
 s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 s.bind(("192.168.101.59",1235))
 s.listen(10)
 while True:
     im1 = cv2.imread("ispace.png")
-
 
     msg = s.recv(1024)
     msg2 = s2.recv(1024)
@@ -59,7 +54,3 @@ while True:
 
     cv2.imshow('drawing',im1)
     cv2.waitKey(1)
-    #
-    #
-    #
-    #

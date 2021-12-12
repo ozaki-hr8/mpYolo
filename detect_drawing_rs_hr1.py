@@ -35,8 +35,7 @@ import pyrealsense2 as rs
 import socket
 
 sc = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-sc.bind(("192.168.101.82", 1235))
-sc.listen(5)
+sc.connect(("192.168.101.82", 1235))
 
 mp_drawing = mp.solutions.drawing_utils
 mp_holistic =  mp.solutions.holistic
@@ -388,8 +387,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     cv2.imshow('drawing',im1)
                     cv2.imshow('mpYolo', im0)
                     if(person1.expression!="None"):
-                        clientsocket, address = sc.accept()
-                        clientsocket.send(bytes(f'{person1.coords},  {person1.hand_gesture},  {person1.expression},  {person1.pointing}', 'utf-8'))
+                        sc.send(bytes(f'{person1.coords},  {person1.hand_gesture},  {person1.expression},  {person1.pointing}', 'utf-8'))
                         # cv2.waitKey(1)  # 1 millisecond
 
                 t2 = time_sync()
