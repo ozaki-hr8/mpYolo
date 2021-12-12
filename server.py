@@ -3,7 +3,7 @@ import socket
 
 while True:
     s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    s.connect(("192.168.11.16", 1235))
+    s.connect(("192.168.101.82", 1235))
     s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
 
     msg = s.recv(1024)
