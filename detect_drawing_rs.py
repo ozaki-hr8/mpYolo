@@ -32,11 +32,6 @@ import os
 import csv
 import pandas as pd
 import pyrealsense2 as rs
-import socket
-
-sc = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-sc.bind(("192.168.11.16", 1235))
-sc.listen(5)
 
 mp_drawing = mp.solutions.drawing_utils
 mp_holistic =  mp.solutions.holistic
@@ -45,8 +40,7 @@ with open('body_language_ub2.pkl', 'rb') as f:
     model2 = pickle.load(f)
 
 class Person:
-    def __init__(self,coords,hand_gesture,expression,pointing):
-        self.coords = coords
+    def __init__(self, hand_gesture,expression,pointing):
         self.hand_gesture = hand_gesture
         self.expression = expression
         self.pointing = pointing
@@ -269,7 +263,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                                 save_one_box(xyxy, imc, file=save_dir / 'crops' / names[c] / f'{p.stem}.jpg', BGR=True)
 
                 #hrcode_start
-                hand_gesture = "Up"
+                hand_gesture = "Down"
                 body_language_class = "None"
                 pointing= "None"
                 nosex =0
@@ -320,16 +314,42 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         nosey_cm = round(0.026458333333333*nosey)
                         nosez = round(dataset.depth_frame.get_distance(nosex, nosey)*100)
                         nosexreal=round(450*(wval-nosex)/wval)
-                        coords =(nosexreal,nosey_cm,nosez)
-
                         angle = calculate_angle(shoulder, elbow, wrist)
+                        index_finger_tipx = pose[mp_holistic.PoseLandmark.RIGHT_INDEX.value].x
+                        index_finger_tipy = pose[mp_holistic.PoseLandmark.RIGHT_INDEX.value].y
+                        index_finger_tipz = dataset.depth_frame.get_distance(round(index_finger_tipx*wval),round(index_finger_tipy*hval))
+
                         if angle >100:
                             hand_gesture = "Down"
-                        elif angle <35 and hand_gesture == "Down":
+                        elif angle <55 and hand_gesture == "Down":
                             hand_gesture = "Up"
                         else:
                             pass
+                    except:
+                        pass
 
+
+
+                        # hand = results.right_hand_landmarks.landmark
+
+                        # debug
+                        # print(landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x,landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y)
+                        # print(float(x),float(x)+float(w),float(y),float(y)+float(h))
+                        # debug
+                    try:
+                        # print(index_finger_tipx,float(x),float(x)+float(w),float(y),float(y)+float(h),index_finger_tipy)
+                        if (float(x) < index_finger_tipx) and (index_finger_tipx< float(x)+float(w)) and (float(y) < index_finger_tipy) and (index_finger_tipy< float(y)+float(h)):
+                            # os.system("osascript -e 'display notification \"Pointing Cell Phone\"'")
+                            pointing = "Cell Phone"
+                        # elif (float(x2) < index_finger_tipx) and (index_finger_tipx< float(x2)+float(w2)) and (float(y2) < index_finger_tipy) and (index_finger_tipy< float(y2)+float(h2)) and (float(z2-0.05)<float(index_finger_tipz)) and (float(index_finger_tipz)<float(z2+0.05)):
+                        #     # os.system("osascript -e 'display notification \"Pointing Book\"'")
+                        #     pointing = "Book"
+                        else:
+                            pass
+                    except:
+                        pass
+
+                    try:
                         pose_row = list(np.array([[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in pose]).flatten())
                         face = results.face_landmarks.landmark
                         face_row = list(np.array([[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in face]).flatten())
@@ -337,23 +357,6 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         X = pd.DataFrame([row])
                         body_language_class = model2.predict(X)[0]
                         body_language_prob = model2.predict_proba(X)[0]
-
-                        hand = results.right_hand_landmarks.landmark
-                        index_finger_tipx = hand[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x
-                        index_finger_tipy = hand[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y
-                        index_finger_tipz = dataset.depth_frame.get_distance(round(index_finger_tipx*wval),round(index_finger_tipy*hval))
-                        # debug
-                        # print(landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x,landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y)
-                        # print(float(x),float(x)+float(w),float(y),float(y)+float(h))
-                        # debug
-                        if (float(x) < index_finger_tipx) and (index_finger_tipx< float(x)+float(w)) and (float(y) < index_finger_tipy) and (index_finger_tipy< float(y)+float(h)):
-                            # os.system("osascript -e 'display notification \"Pointing Cell Phone\"'")
-                            pointing = "Cell Phone"
-                        elif (float(x2) < index_finger_tipx) and (index_finger_tipx< float(x2)+float(w2)) and (float(y2) < index_finger_tipy) and (index_finger_tipy< float(y2)+float(h2)) and (float(z2-0.05)<float(index_finger_tipz)) and (float(index_finger_tipz)<float(z2+0.05)):
-                            # os.system("osascript -e 'display notification \"Pointing Book\"'")
-                            pointing = "Book"
-                        else:
-                            pass
 
                     except:
                         pass
@@ -369,7 +372,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     cv2.putText(im0, 'Interaction', (wval-135,290), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 1, cv2.LINE_AA)
                     cv2.putText(im0,pointing,(wval-190,340),cv2.FONT_HERSHEY_SIMPLEX,2,(255,255,255),2,cv2.LINE_AA)
 
-                    person1 = Person(coords,hand_gesture,body_language_class,pointing)
+                    person1 = Person(hand_gesture,body_language_class,pointing)
                     # print(person1.hand_gesture,person1.expression,person1.pointing)
                     cv2.putText(im1, person1.hand_gesture,
                                    (nosexreal+70,nosez-10),
@@ -386,8 +389,6 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     cv2.circle(im1,(nosexreal+60,nosez),10,pcolor,-1)
                     cv2.imshow('drawing',im1)
                     cv2.imshow('mpYolo', im0)
-                    clientsocket, address = sc.accept()
-                    clientsocket.send(bytes(f'{person1.coords},  {person1.hand_gesture},  {person1.expression},  {person1.pointing}', 'utf-8'))
                         # cv2.waitKey(1)  # 1 millisecond
 
                 t2 = time_sync()
