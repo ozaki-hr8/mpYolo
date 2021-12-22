@@ -1,21 +1,11 @@
 # mpYolo
-Method of using mediapipe in conjunction with yolov5 / Some application for intelligent Space
+Method of using mediapipe in conjunction with yolov5 on RealSense D435 / Some application for intelligent Space
 
 【ソースファイル詳細】
 
-**物体認識の出力情報を扱える状態にする(検索、通知など)**
+**物体認識結果の検索、通知**
 
-detect_rst.py：
-
-・コンソールの出力結果をCSV形式で保存（result.csv）
-
-・CSVのセル1つに結果を表示できるようにモデルのラベルを変更
-
-・特定のものが表示されたら通知する
-
-search.py：runs/detect/*における最新のフォルダの0.mp4に対して検索したい物体が含まれるフレームを表示、指定したフレームから最後までの動画を再生
-
-index.html：(search.pyをhtmlで表示させたい)/(現在)：mp4ファイルを指定して、再生しただけ(mp4をh.264に変換する必要あり)
+detect_rst.py　search.py （index.html)
 
 ※以下mediapipeの仕様変更に基づくコード修正版(ub付きファイル)
 
@@ -23,25 +13,49 @@ index.html：(search.pyをhtmlで表示させたい)/(現在)：mp4ファイル�
 
 detect_mp.py dataset_mp.py
 
-**2次元での物体とのインタラクション認識(触れた、持ち出したなど)**
+**2次元での指差し対象物体の推定**
 
-detect_mp_rst.py dataset_mp.py：物体認識のバウンディングボックスとPoseLandmark.RIGHT_INDEX.valueの座標比較によるインタラクション推定
+detect_mp_pointing.py dataset_mp.py：物体認識のバウンディングボックスとHandLandmark.INDEX_FINGER_TIP.valueの座標比較による指差し対象の推定
 
-**2次元での手のランドマークの情報に基づく指差し対象の推定**
-
-pointing.py dataset_mp.py：物体認識のバウンディングボックスとHandLandmark.INDEX_FINGER_TIP.valueの座標比較による指差し対象の推定
-
-**以上の認識情報の統合及びインスタンス化**
+**mpの認識情報の統合及びインスタンス化**
 
 detect_itg.py dataset_mp.py body_language.pkl (detect_itg_ub.py dataset_mp.py body_language_ub2.pkl)：Personクラスの属性値として，hand_gesture(手の上げ下げ)，expression(happy/sad),pointing(指差し対象)を指定，インスタンス化
 
-**深度情報との紐付け、3次元インタラクション認識**
+**深度情報と物体認識の紐付け**
+
+detect_rs.py dataset_rs.py
+
+**3次元でのインタラクション認識**
 
 detect_itg_rs.py dataset_rs.py body_language_ub2.pkl
 
-**人間の認識情報及びを物体とのインタラクション認識の検索**
+**深度情報と骨格情報と物体認識の紐付け**
 
-detect_itg_rst_ub.py　result_itg.csv search_itg.py
+detect_mp_rs.py dataset_rs.py
+
+**2次元での認識情報の環境地図反映**
+
+detect_drawing.py　dataset_mp.py
+
+**3次元での認識情報の環境地図反映**
+
+detect_drawing_rs.py　dataset_rs.py
+
+**環境地図逆ver**
+
+detect_drawing_rs_reverse.py　dataset_rs.py
+
+**mpの認識情報及び物体とのインタラクション認識の検索，通知**
+
+detect_itg_rst_ub.py detect_drawing_rs_rst.py　result_itg.csv search_itg.py
+
+**学習用クライアント・サーバシステム**
+
+server.py clients.py dataset_rs.py
+
+**テスト用**
+
+test.py
 
 **Requirements**
 
@@ -57,4 +71,5 @@ pip3 install pyrealsense2
 
 **実行**
 
-python3 detect_drawing_rs.py --source 0 --save-txt
+python3 server.py --source 0 --save-txt
+python3 clients.py --source 0 --save-txt
