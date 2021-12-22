@@ -269,8 +269,8 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         landmarks = results.right_hand_landmarks.landmark
                         index_finger_tip = [landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x,landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y]
                         # debug
-                        print(landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x,landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y)
-                        print(float(x),float(x)+float(w),float(y),float(y)+float(h))
+                        # print(landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x,landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y)
+                        # print(float(x),float(x)+float(w),float(y),float(y)+float(h))
                         # debug
                         if (float(x) < landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x) and (landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x< float(x)+float(w)) and (float(y) < landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y) and (landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y< float(y)+float(h)):
                             os.system("osascript -e 'display notification \"Pointing Cell Phone\"'")
