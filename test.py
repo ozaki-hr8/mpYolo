@@ -342,10 +342,14 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         coords1 = tuple(np.multiply(np.array((index_finger_tipx,index_finger_tipy)), [640,480]).astype(int))
                         print(x*wval,y*hval,w,h)
                         # coords2 = tuple(np.multiply(np.array(), [640,480]).astype(int))
-                        cv2.putText(im0, str(index_finger_tipz), coords1,
-                                    cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2, cv2.LINE_AA)
-                        cv2.putText(im0, str(z), (round((float(x)+float(w))*wval/2),round((float(y)+float(h))*hval/2)),
+                        cv2.putText(im0, f'{round(index_finger_tipz*100)}m', coords1,
                                     cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2, cv2.LINE_AA)
+                        cv2.putText(im0, f'{round(z*100)}m', (round((float(x)+float(w)/2)*wval),round((float(y)+float(h)/2)*hval)),
+                                    cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2, cv2.LINE_AA)
+                        cv2.putText(depth, f'{round(index_finger_tipz*100)}m', coords1,
+                                    cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2, cv2.LINE_AA)
+                        cv2.putText(depth, f'{round(z*100)}m', (round((float(x)+float(w)/2)*wval),round((float(y)+float(h)/2)*hval)),
+                                    cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2, cv2.LINE_AA)
 
                         if angle >100:
                             hand_gesture = "Down"
