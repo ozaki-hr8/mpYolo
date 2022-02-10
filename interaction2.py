@@ -47,9 +47,9 @@ with open('book.pkl', 'rb') as f:
     model2 = pickle.load(f)
 with open('cellphone.pkl', 'rb') as f2:
     model3 = pickle.load(f2)
-with open('keyboard.pkl', 'rb') as f3:
+with open('keyboard2.pkl', 'rb') as f3:
     model4 = pickle.load(f3)
-with open('cup.pkl', 'rb') as f4:
+with open('bottle.pkl', 'rb') as f4:
     model5 = pickle.load(f4)
 
 # class Person:
@@ -223,6 +223,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                 x=y=w=h=0
                 x2=y2=w2=h2=0
                 x3=y3=w3=h3=0
+                x4=y4=w4=h4=0
                 if webcam:  # batch_size >= 1
                     p, s, im0, frame = path[i], f'{i}: ', im0s[i].copy(), dataset.count
                 else:
@@ -272,7 +273,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                                 y3 = float(xyxy[1]) / hval
                                 w3 = float(xyxy[2] - xyxy[0]) / wval
                                 h3 = float(xyxy[3] - xyxy[1]) / hval
-                            if obj == '41': #cell phone
+                            if obj == '39': #cup
                                 x4 = float(xyxy[0]) / wval
                                 y4 = float(xyxy[1]) / hval
                                 w4 = float(xyxy[2] - xyxy[0]) / wval
@@ -308,6 +309,9 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                 body_language_prob4 = (0,0,0)
 
                 if view_img:
+                    imm0 = cv2.copyMakeBorder(im0, 150, 0, 0, 0, cv2.BORDER_CONSTANT, value=[245, 117, 16])
+                    im0 = cv2.copyMakeBorder(im0, 600, 0, 0, 0, cv2.BORDER_CONSTANT, value=[245, 117, 16])
+
                     im0 =cv2.cvtColor(im0, cv2.COLOR_BGR2RGB)
                     results = holistic.process(im0)
                     im0 = cv2.cvtColor(im0, cv2.COLOR_RGB2BGR)
@@ -387,40 +391,77 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     proh3=round(body_language_prob3[np.argmax(body_language_prob3)],2)
                     proh4=round(body_language_prob4[np.argmax(body_language_prob4)],2)
                     # Get status box
-                    cv2.rectangle(im0, (0,0), (350, 210), (245, 117, 16), -1)
-
+                    # cv2.rectangle(im0, (0,0), (350, 210), (245, 117, 16), -1)
+                    huhfj=50
                     # Display Class
-                    cv2.putText(im0, 'CLASS'
-                                , (95,12), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 1, cv2.LINE_AA)
+                    cv2.putText(im0, 'Interaction'
+                                , (155,22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
 
 
                     # Display Probability
-                    cv2.putText(im0, 'PROB'
-                                , (15,12), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 1, cv2.LINE_AA)
-                    if((proh>0.5)and(body_language_class!="None")):
-                        cv2.putText(im0, body_language_class
-                                    , (90,40), cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2, cv2.LINE_AA)
+                    cv2.putText(im0, 'Probability'
+                                , (15,22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
+                # if((proh>0.5)and(body_language_class!="None")):
+                    cv2.putText(im0, '[cellphone]'
+                                , (155,30+huhfj), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
+                    cv2.putText(im0, body_language_class
+                                , (150,90+huhfj), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 3, cv2.LINE_AA)
 
-                        cv2.putText(im0, str(round(body_language_prob[np.argmax(body_language_prob)],2))
-                                    , (10,40), cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2, cv2.LINE_AA)
-                    if((proh2>0.5)and(body_language_class2!="None")):
-                        cv2.putText(im0, body_language_class2
-                                    , (90,90), cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2, cv2.LINE_AA)
+                    cv2.putText(im0, str(round(body_language_prob[np.argmax(body_language_prob)],2))
+                                , (10,90+huhfj), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 3, cv2.LINE_AA)
+                # if((proh2>0.5)and(body_language_class2!="None")):
+                    cv2.putText(im0, '[book]'
+                                , (155,140+huhfj), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
+                    cv2.putText(im0, body_language_class2
+                                , (150,200+huhfj), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 3, cv2.LINE_AA)
 
-                        cv2.putText(im0, str(round(body_language_prob2[np.argmax(body_language_prob2)],2))
-                                    , (10,90), cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2, cv2.LINE_AA)
+                    cv2.putText(im0, str(round(body_language_prob2[np.argmax(body_language_prob2)],2))
+                                , (10,200+huhfj), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 3, cv2.LINE_AA)
+                # if((proh3>0.5)and(body_language_class3!="None")):
+                    cv2.putText(im0, '[keyboard]'
+                                , (155,250+huhfj), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
+                    cv2.putText(im0, body_language_class3
+                                , (150,310+huhfj), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 3, cv2.LINE_AA)
+
+                    cv2.putText(im0, str(round(body_language_prob3[np.argmax(body_language_prob3)],2))
+                                , (10,310+huhfj), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 3, cv2.LINE_AA)
+                # if((proh4>0.5)and(body_language_class4!="None")):
+                    cv2.putText(im0, '[bottle]'
+                                , (155,360+huhfj), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
+                    cv2.putText(im0, body_language_class4
+                                , (150,420+huhfj), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 3, cv2.LINE_AA)
+
+                    cv2.putText(im0, str(round(body_language_prob4[np.argmax(body_language_prob4)],2))
+                                , (10,420+huhfj), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 3, cv2.LINE_AA)
+
+
+
+                    #2kome
+                    cv2.putText(imm0, 'Interaction'
+                                , (155,22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
+
+
+                    # Display Probability
+                    cv2.putText(imm0, 'Probability'
+                                , (15,22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
+                    # if((proh>0.5)and(body_language_class!="None")):
+                    #     cv2.putText(imm0, body_language_class
+                    #                 , (150,90), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 3, cv2.LINE_AA)
+                    #
+                    #     cv2.putText(imm0, str(round(body_language_prob[np.argmax(body_language_prob)],2))
+                    #                 , (10,90), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 3, cv2.LINE_AA)
+                    # if((proh2>0.5)and(body_language_class2!="None")):
+                    #     cv2.putText(im0, body_language_class2
+                    #                 , (150,200), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 3, cv2.LINE_AA)
+                    #
+                    #     cv2.putText(im0, str(round(body_language_prob2[np.argmax(body_language_prob2)],2))
+                    #                 , (10,200), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 3, cv2.LINE_AA)
                     if((proh3>0.5)and(body_language_class3!="None")):
-                        cv2.putText(im0, body_language_class3
-                                    , (90,140), cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2, cv2.LINE_AA)
+                        cv2.putText(imm0, body_language_class3
+                                    , (150,90), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 3, cv2.LINE_AA)
 
-                        cv2.putText(im0, str(round(body_language_prob3[np.argmax(body_language_prob3)],2))
-                                    , (10,140), cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2, cv2.LINE_AA)
-                    if((proh4>0.5)and(body_language_class4!="None")):
-                        cv2.putText(im0, body_language_class4
-                                    , (90,190), cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2, cv2.LINE_AA)
-
-                        cv2.putText(im0, str(round(body_language_prob4[np.argmax(body_language_prob4)],2))
-                                    , (10,190), cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2, cv2.LINE_AA)
+                        cv2.putText(imm0, str(round(body_language_prob3[np.argmax(body_language_prob3)],2))
+                                    , (10,90), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 3, cv2.LINE_AA)
 
                     # cv2.putText(im0, 'CLASS'
                     #             , (95,62), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 1, cv2.LINE_AA)
@@ -434,8 +475,9 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     # cv2.putText(im0, str(round(body_language_prob[np.argmax(body_language_prob2)],2))
                     #             , (10,90), cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2, cv2.LINE_AA)
                     #
-                    im0s= cv2.resize(im0, dsize=None, fx=0.5, fy=0.5)
-                    cv2.imshow('mpYolo', im0s)
+                    # im0s= cv2.resize(im0, dsize=None, fx=1.5, fy=1.5)
+                    cv2.imshow('mpYolo', im0)
+                    cv2.imshow('mpYolo2', imm0)
 
                         # cv2.waitKey(1)  # 1 millisecond
                         # person1 = Person(hand_gesture,body_language_class,pointing)

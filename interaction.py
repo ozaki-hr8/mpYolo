@@ -43,7 +43,7 @@ def get_distance(x1, y1, x2, y2):
 mp_drawing = mp.solutions.drawing_utils
 mp_holistic =  mp.solutions.holistic
 
-with open('keyboard.pkl', 'rb') as f:
+with open('keyboard2.pkl', 'rb') as f:
     model2 = pickle.load(f)
 
 # class Person:
@@ -325,23 +325,24 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     except:
                         pass
 
-
+                    im0 = cv2.copyMakeBorder(im0, 150, 0, 0, 0, cv2.BORDER_CONSTANT, value=[245, 117, 16])
                     # Get status box
-                    cv2.rectangle(im0, (0,0), (500, 60), (245, 117, 16), -1)
+                    # cv2.rectangle(im0, (0,0), (500, 60), (245, 117, 16), -1)
 
                     # Display Class
-                    cv2.putText(im0, 'CLASS'
-                                , (95,12), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 1, cv2.LINE_AA)
+                    cv2.putText(im0, 'Interaction'
+                                , (155,22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
                     cv2.putText(im0, body_language_class
-                                , (90,40), cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2, cv2.LINE_AA)
+                                , (150,90), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 3, cv2.LINE_AA)
 
                     # Display Probability
-                    cv2.putText(im0, 'PROB'
-                                , (15,12), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 1, cv2.LINE_AA)
+                    cv2.putText(im0, 'Probability'
+                                , (15,22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
                     cv2.putText(im0, str(round(body_language_prob[np.argmax(body_language_prob)],2))
-                                , (10,40), cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2, cv2.LINE_AA)
-                    im0s= cv2.resize(im0, dsize=None, fx=0.5, fy=0.5)
-                    cv2.imshow('mpYolo', im0s)
+                                , (10,90), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 3, cv2.LINE_AA)
+                    # im0s= cv2.resize(im0, dsize=None, fx=0.5, fy=0.5)
+
+                    cv2.imshow('mpYolo', im0)
                         # cv2.waitKey(1)  # 1 millisecond
                         # person1 = Person(hand_gesture,body_language_class,pointing)
                         # print(person1.hand_gesture,person1.expression,person1.pointing)

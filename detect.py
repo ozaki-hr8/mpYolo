@@ -210,7 +210,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
 
             # Stream results
             if view_img:
-                print(model.names.index("cup"))
+                print(model.names.index("bottle"))
                 cv2.imshow(str(p), im0)
                 cv2.waitKey(1)  # 1 millisecond
 
