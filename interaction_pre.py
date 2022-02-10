@@ -19,7 +19,7 @@ FILE = Path(__file__).absolute()
 sys.path.append(FILE.parents[0].as_posix())  # add yolov5/ to path
 
 from models.experimental import attempt_load
-from utils.datasets_mp import LoadStreams, LoadImages
+from utils.datasets_mp2 import LoadStreams, LoadImages
 from utils.general import check_img_size, check_requirements, check_imshow, colorstr, non_max_suppression, \
     apply_classifier, scale_coords, xyxy2xywh, strip_optimizer, set_logging, increment_path, save_one_box
 from utils.plots import colors, plot_one_box
@@ -34,10 +34,16 @@ import csv
 import pickle
 import pandas as pd
 
+import math
+
+def get_distance(x1, y1, x2, y2):
+    d = math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2)
+    return d
+
 mp_drawing = mp.solutions.drawing_utils
 mp_holistic =  mp.solutions.holistic
 
-class_name ="Having"
+class_name ="None"
 
 # class Person:
 #     def __init__(self, hand_gesture,expression,pointing):
@@ -207,6 +213,8 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
         # Process predictions
         for i, det in enumerate(pred):  # detections per image
             x=y=w=h=0
+            x2=y2=w2=h2=0
+            x3=y3=w3=h3=0
             if webcam:  # batch_size >= 1
                 p, s, im0, frame = path[i], f'{i}: ', im0s[i].copy(), dataset.count
             else:
@@ -251,6 +259,11 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                             y2 = float(xyxy[1]) / hval
                             w2 = float(xyxy[2] - xyxy[0]) / wval
                             h2 = float(xyxy[3] - xyxy[1]) / hval
+                        if obj == '66': #keyboard
+                            x3 = float(xyxy[0]) / wval
+                            y3 = float(xyxy[1]) / hval
+                            w3 = float(xyxy[2] - xyxy[0]) / wval
+                            h3 = float(xyxy[3] - xyxy[1]) / hval
                         #hrcode
 
                     if save_img or save_crop or view_img:  # Add bbox to image
@@ -317,20 +330,26 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         obj_row=list(np.array([x, y, w, h]).flatten())
                         print(obj_row)
                         pose = results.pose_landmarks.landmark
+                        index_finger_tipx = pose[mp_holistic.PoseLandmark.RIGHT_INDEX.value].x
+                        index_finger_tipy = pose[mp_holistic.PoseLandmark.RIGHT_INDEX.value].y
+                        index_finger_tipx2 = pose[mp_holistic.PoseLandmark.LEFT_INDEX.value].x
+                        index_finger_tipy2 = pose[mp_holistic.PoseLandmark.LEFT_INDEX.value].y
                         pose_row = list(np.array([[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in pose]).flatten())
-
+                        d = get_distance(index_finger_tipx, index_finger_tipy,float(x+w/2), float(y+h/2))
+                        d2 = get_distance(index_finger_tipx2, index_finger_tipy2, float(x+w/2), float(y+h/2))
+                        objdist=list(np.array([d, d2]).flatten())
                         # Extract Face landmarks
                         # face = results.face_landmarks.landmark
                         # face_row = list(np.array([[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in face]).flatten())
 
                         # Concate rows
-                        row = pose_row+obj_row
+                        row = pose_row+obj_row+objdist
                         row.insert(0,class_name)
 
-                        with open('interaction.csv',mode='a' ,newline='') as f:
-                            if(x!=0):
-                                csv_writer =csv.writer(f, delimiter=',',quotechar='"',quoting=csv.QUOTE_MINIMAL)
-                                csv_writer.writerow(row)
+                        with open('cellphone_test.csv',mode='a' ,newline='') as f:
+                            # if(x!=0):
+                            csv_writer =csv.writer(f, delimiter=',',quotechar='"',quoting=csv.QUOTE_MINIMAL)
+                            csv_writer.writerow(row)
                         # cv2.rectangle(im0,
                         #               (coords[0], coords[1]+5),
                         #               (coords[0]+len(body_language_class)*20, coords[1]-30),
