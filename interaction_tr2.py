@@ -10,11 +10,11 @@ from sklearn.model_selection import train_test_split
 from sklearn.metrics import accuracy_score # Accuracy metrics
 import pickle
 
-df = pd.read_csv('cellphone.csv')
+df = pd.read_csv('bottle2.csv')
 X_train = df.drop('class', axis=1) # features
 y_train = df['class'] # target value
 
-df2 = pd.read_csv('cellphone_test.csv')
+df2 = pd.read_csv('bottle_training.csv')
 X_test = df2.drop('class', axis=1) # features
 y_test = df2['class'] # target value
 
@@ -32,7 +32,7 @@ for algo, pipeline in pipelines.items():
 
 for algo, model in fit_models.items():
     yhat = model.predict(X_test)
-    print(yhat)
+    # print(yhat)
     print(algo, accuracy_score(y_test, yhat))
 
 # with open('cup.pkl', 'wb') as f:

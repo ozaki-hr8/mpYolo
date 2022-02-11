@@ -213,8 +213,6 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
         # Process predictions
         for i, det in enumerate(pred):  # detections per image
             x=y=w=h=0
-            x2=y2=w2=h2=0
-            x3=y3=w3=h3=0
             if webcam:  # batch_size >= 1
                 p, s, im0, frame = path[i], f'{i}: ', im0s[i].copy(), dataset.count
             else:
@@ -249,7 +247,10 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         # print(rstlist)
                         hval = im0.shape[0]
                         wval = im0.shape[1]
-                        if obj == '39':
+                        # if obj == '67': #cell phone
+                        # if obj == '73': #book
+                        # if obj == '66': #keyboard
+                        if obj == '39': #bottle
                             x = float(xyxy[0]) / wval
                             y = float(xyxy[1]) / hval
                             w = float(xyxy[2] - xyxy[0]) / wval
@@ -298,7 +299,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     row = pose_row+obj_row+objdist
                     row.insert(0,class_name)
 
-                    with open('bottle.csv',mode='a' ,newline='') as f:
+                    with open('bottle_training.csv',mode='a' ,newline='') as f:
                         # if(x!=0):
                         csv_writer =csv.writer(f, delimiter=',',quotechar='"',quoting=csv.QUOTE_MINIMAL)
                         csv_writer.writerow(row)
