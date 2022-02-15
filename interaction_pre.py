@@ -43,7 +43,7 @@ def get_distance(x1, y1, x2, y2):
 mp_drawing = mp.solutions.drawing_utils
 mp_holistic =  mp.solutions.holistic
 
-class_name ="Calling on Phone"
+class_name ="None"
 
 # class Person:
 #     def __init__(self, hand_gesture,expression,pointing):
@@ -250,7 +250,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         # if obj == '67': #cell phone
                         # if obj == '73': #book
                         # if obj == '66': #keyboard
-                        if obj == '73': #bottle
+                        if obj == '67': #bottle
                             x = float(xyxy[0]) / wval
                             y = float(xyxy[1]) / hval
                             w = float(xyxy[2] - xyxy[0]) / wval
@@ -299,10 +299,10 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     row = pose_row+obj_row+objdist
                     row.insert(0,class_name)
 
-                    with open('angle_training.csv',mode='a' ,newline='') as f:
-                        if(x!=0):
-                            csv_writer =csv.writer(f, delimiter=',',quotechar='"',quoting=csv.QUOTE_MINIMAL)
-                            csv_writer.writerow(row)
+                    with open('cellphone_training_angle.csv',mode='a' ,newline='') as f:
+                        # if(x!=0):
+                        csv_writer =csv.writer(f, delimiter=',',quotechar='"',quoting=csv.QUOTE_MINIMAL)
+                        csv_writer.writerow(row)
 
                 except:
                     pass
