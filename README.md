@@ -57,6 +57,18 @@ server.py clients.py dataset_rs.py
 
 test.py
 
+**3次元でのインタラクション認識(22/3/11更新なし)**
+
+detect_mp_rs_itr.py
+
+**2次元でのインタラクション認識**
+
+interaction.py datasets_mp2.py
+
+**2次元でのインタラクション認識(全モデル統合版)**
+
+interaction2.py datasets_mp2.py
+
 **Requirements**
 
 conda install pip (sudo apt install python3-pip)
