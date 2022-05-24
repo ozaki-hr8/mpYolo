@@ -43,7 +43,7 @@ def get_distance(x1, y1, x2, y2):
 mp_drawing = mp.solutions.drawing_utils
 mp_holistic =  mp.solutions.holistic
 
-with open('cellphone2.pkl', 'rb') as f:
+with open('cellphone_related.pkl', 'rb') as f:
     model2 = pickle.load(f)
 
 # class Person:
@@ -307,9 +307,16 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         index_finger_tipx2 = pose[mp_holistic.PoseLandmark.LEFT_INDEX.value].x
                         index_finger_tipy2 = pose[mp_holistic.PoseLandmark.LEFT_INDEX.value].y
                         pose_row = list(np.array([[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in pose]).flatten())
+                        # related pose coords
+                        for rpi in range (4,132):
+                            rpj=0 if rpi%4==0 else 1 if rpi%4==1 else 2 if rpi%4==2 else 3
+                            if rpj!=3:
+                                pose_row[rpi]=pose_row[rpj]-pose_row[rpi]
+                        pose_row[0]=pose_row[1]=pose_row[2]=0
                         d = get_distance(index_finger_tipx, index_finger_tipy,float(x2+w2/2), float(y2+h2/2))
                         d2 = get_distance(index_finger_tipx2, index_finger_tipy2, float(x2+w2/2), float(y2+h2/2))
                         objdist=list(np.array([d, d2]).flatten())
+                        print(pose_row[0])
                         row = pose_row+obj_row+objdist
                         X = pd.DataFrame([row])
 
