@@ -76,6 +76,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
         model = attempt_load(weights, map_location=device)  # load FP32 model
         stride = int(model.stride.max())  # model stride
         names = model.module.names if hasattr(model, 'module') else model.names  # get class names
+        print (model.names.index("bottle"))
         if half:
             model.half()  # to FP16
         if classify:  # second-stage classifier

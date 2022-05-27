@@ -43,7 +43,7 @@ def get_distance(x1, y1, x2, y2):
 mp_drawing = mp.solutions.drawing_utils
 mp_holistic =  mp.solutions.holistic
 
-with open('cellphone_related.pkl', 'rb') as f:
+with open('book_related.pkl', 'rb') as f:
     model2 = pickle.load(f)
 
 # class Person:
@@ -257,7 +257,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                             #     y = float(xyxy[1]) / hval
                             #     w = float(xyxy[2] - xyxy[0]) / wval
                             #     h = float(xyxy[3] - xyxy[1]) / hval
-                            if obj == '67': #book
+                            if obj == '73': #book
                                 x2 = float(xyxy[0]) / wval
                                 y2 = float(xyxy[1]) / hval
                                 w2 = float(xyxy[2] - xyxy[0]) / wval
