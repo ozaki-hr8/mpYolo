@@ -221,10 +221,10 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
 
             # Process predictions
             for i, det in enumerate(pred):  # detections per image
-                x=y=w=h=0
-                x2=y2=w2=h2=0
-                x3=y3=w3=h3=0
-                x4=y4=w4=h4=0
+                x=y=w=h=z=0
+                x2=y2=w2=h2=z2=0
+                x3=y3=w3=h3=z3=0
+                x4=y4=w4=h4=z4=0
                 if webcam:  # batch_size >= 1
                     p, s, im0, frame = path[i], f'{i}: ', im0s[i].copy(), dataset.count
                 else:
@@ -265,17 +265,22 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                                 y = float(xyxy[1]) / hval
                                 w = float(xyxy[2] - xyxy[0]) / wval
                                 h = float(xyxy[3] - xyxy[1]) / hval
+                                z = round(dataset.depth_frame.get_distance(round(wval*(x+w/2)), round(hval*(y+h/2)))*100)
                             if obj == '73': #book
                                 x2 = float(xyxy[0]) / wval
                                 y2 = float(xyxy[1]) / hval
                                 w2 = float(xyxy[2] - xyxy[0]) / wval
                                 h2 = float(xyxy[3] - xyxy[1]) / hval
+                                z2 = round(dataset.depth_frame.get_distance(round(wval*(x2+w2/2)), round(hval*(y2+h2/2)))*100)
                             if obj == '39': #cup
                                 x4 = float(xyxy[0]) / wval
                                 y4 = float(xyxy[1]) / hval
                                 w4 = float(xyxy[2] - xyxy[0]) / wval
                                 h4 = float(xyxy[3] - xyxy[1]) / hval
+                                z4 = round(dataset.depth_frame.get_distance(round(wval*(x4+w4/2)), round(hval*(y4+h4/2)))*100)
                             #hrcode
+
+                            print()
 
                         if save_img or save_crop or view_img:  # Add bbox to image
                             c = int(cls)  # integer class
@@ -316,6 +321,8 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                                             mp_drawing.DrawingSpec(color=(245,66,230),thickness=2,circle_radius=2)
                                             )
                     try:
+                        hval = im0.shape[0]
+                        wval = im0.shape[1]
                         body_class=[]
                         body_prob=[]
                         obj_row=list(np.array([x, y, w, h]).flatten())
@@ -385,7 +392,9 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         nosez = round(dataset.depth_frame.get_distance(nosex, nosey)*100)
                         nosexreal=round(450*(wval-nosex)/wval)
                         coords =(nosexreal,nosey_cm,nosez)
-                        print(coords)
+                        # print(coords)
+                        print(nosez,z4)
+
 
 
                     except:
