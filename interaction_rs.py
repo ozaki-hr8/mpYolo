@@ -161,6 +161,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
         view_img = check_imshow()
         cudnn.benchmark = True  # set True to speed up constant image size inference
         dataset = LoadRealSense(source, img_size=imgsz, width=640, height=480, fps=30, stride=stride, auto=pt)
+        # dataset = LoadRealSense(source, img_size=imgsz, width=1280, height=720, fps=30, stride=stride, auto=pt)
         bs = len(dataset)  # batch_size
     else:
         dataset = LoadImages(source, img_size=imgsz, stride=stride, auto=pt)
@@ -279,8 +280,6 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                                 h4 = float(xyxy[3] - xyxy[1]) / hval
                                 z4 = round(dataset.depth_frame.get_distance(round(wval*(x4+w4/2)), round(hval*(y4+h4/2)))*100)
                             #hrcode
-
-                            print()
 
                         if save_img or save_crop or view_img:  # Add bbox to image
                             c = int(cls)  # integer class
