@@ -47,6 +47,7 @@ mp_holistic =  mp.solutions.holistic
 # class_name ="Holding Book"
 # class_name ="Reading Book"
 class_name ="None"
+pose_row_pre
 
 #Botttle
 # class_name ="None"
@@ -266,6 +267,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                             y = float(xyxy[1]) / hval
                             w = float(xyxy[2] - xyxy[0]) / wval
                             h = float(xyxy[3] - xyxy[1]) / hval
+                            z = round(dataset.depth_frame.get_distance(round(wval*(x+w/2)), round(hval*(y+h/2)))*100)
                         # if obj == '66': #keyboard
                         #     x = float(xyxy[0]) / wval
                         #     y = float(xyxy[1]) / hval
@@ -327,28 +329,50 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         #     hand_gesture = "Down"
                         # if angle <35 and hand_gesture == "Down":
                         #     hand_gesture = "Up"
-                        obj_row=list(np.array([x, y, w, h]).flatten())
-                        print(obj_row)
+                        obj_row=list(np.array([x, y, w, h,z]).flatten())
+                        # print(obj_row)
                         pose = results.pose_landmarks.landmark
-                        index_finger_tipx = pose[mp_holistic.PoseLandmark.RIGHT_INDEX.value].x
-                        index_finger_tipy = pose[mp_holistic.PoseLandmark.RIGHT_INDEX.value].y
-                        index_finger_tipx2 = pose[mp_holistic.PoseLandmark.LEFT_INDEX.value].x
-                        index_finger_tipy2 = pose[mp_holistic.PoseLandmark.LEFT_INDEX.value].y
-                        pose_row = list(np.array([[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in pose]).flatten())
+                        # index_finger_tipx = pose[mp_holistic.PoseLandmark.RIGHT_INDEX.value].x
+                        # index_finger_tipy = pose[mp_holistic.PoseLandmark.RIGHT_INDEX.value].y
+                        # index_finger_tipx2 = pose[mp_holistic.PoseLandmark.LEFT_INDEX.value].x
+                        # index_finger_tipy2 = pose[mp_holistic.PoseLandmark.LEFT_INDEX.value].y
+
+                        # pose coords related by nose coords
+                        pose_row = list(np.array([[landmark.x, landmark.y, dataset.depth_frame.get_distance(landmark.x, landmark.y)*100, landmark.visibility] for landmark in pose]).flatten())
                         for rpi in range (4,132):
                             rpj=0 if rpi%4==0 else 1 if rpi%4==1 else 2 if rpi%4==2 else 3
                             if rpj!=3:
                                 pose_row[rpi]=pose_row[rpj]-pose_row[rpi]
                         pose_row[0]=pose_row[1]=pose_row[2]=0
-                        d = get_distance(index_finger_tipx, index_finger_tipy,float(x+w/2), float(y+h/2))
-                        d2 = get_distance(index_finger_tipx2, index_finger_tipy2, float(x+w/2), float(y+h/2))
-                        objdist=list(np.array([d, d2]).flatten())
+
+                        # 3d distance of pose landmark and object central coords
+                        distanceOP= list()
+                        for landmark in pose:
+                            pose_3d=np.array([landmark.x,landmark.y,dataset.depth_frame.get_distance(landmark.x, landmark.y)*100])
+                            object_3d=np.array([float(x+w/2), float(y+h/2),z])
+                            distanceOP.append(np.linalg.norm(pose_3d-object_3d))
+
+                        nosex = round(wval*pose[mp_holistic.PoseLandmark.NOSE.value].x)
+                        # nosex_cm = round(0.026458333333333*nosex)
+                        nosey = round(hval*pose[mp_holistic.PoseLandmark.NOSE.value].y)
+                        # nosey_cm = round(0.026458333333333*nosey)
+                        personz = round(dataset.depth_frame.get_distance(nosex, nosey)*100)
+                        
+
+                        # d = get_distance(index_finger_tipx, index_finger_tipy,float(x+w/2), float(y+h/2))
+                        # d2 = get_distance(index_finger_tipx2, index_finger_tipy2, float(x+w/2), float(y+h/2))
+                        # objdist=list(np.array([d, d2]).flatten())
                         # Extract Face landmarks
                         # face = results.face_landmarks.landmark
                         # face_row = list(np.array([[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in face]).flatten())
 
+                        # distance from previous frame pose landmark 
+                        for i in range (len(pose_row)):
+	                        pose_series[i]=pose_row_pre[i]-pose_row[i]
+
+                        pose_row_pre=pose_row
                         # Concate rows
-                        row = pose_row+obj_row+objdist
+                        row = pose_row+personz+obj_row+distanceOP+pose_series
                         row.insert(0,class_name)
 
                         with open('book_related.csv',mode='a' ,newline='') as f:
