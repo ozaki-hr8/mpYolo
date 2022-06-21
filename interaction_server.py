@@ -17,22 +17,22 @@ def loop_handler(connection, address):
         person=msg.decode("utf-8")
         address2=address[0]
         t2 = time_sync()
-        print(f'{t2 - t1:.3f}s)')
+        # print(f'{t2 - t1:.3f}s)')
+        print(person)
 
 def ip():
     while True:
-
         if(person==None):
             continue
-        im1 = cv2.imread("ispace_multi.png")
+        im1 = cv2.imread("ispace.png")
         coords, action=person.split(',  ')
         coords = coords.replace("(", "")
         coords = coords.replace(")", "")
         nosexreal,nosey,nosez=coords.split(', ')
         nosexreal=int(nosexreal)
         nosez=int(nosez)
-        if(address2=='172.31.134.91'):
-            cv2.circle(im1,(nosexreal+60,nosez),10,pcolor,-1)
+        if(address2=='172.31.191.254'):
+            cv2.circle(im1,(nosexreal+60,nosez),10,(255, 0,0),-1)
             cv2.putText(im1, action,(nosexreal+70,nosez-10),cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 2, cv2.LINE_AA)
         # elif(address2=='192.168.101.66'):
         #     cv2.circle(im1,(nosexreal+395,nosez),10,pcolor,-1)
@@ -41,8 +41,7 @@ def ip():
         else:
             continue
         cv2.imshow('drawing',im1)
-
-        cv2.waitKey(1)
+        cv2.waitKey(0)
 
 thread2 = threading.Thread(target=ip,daemon=True)
 thread2.start()
