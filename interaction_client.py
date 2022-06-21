@@ -321,6 +321,8 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                 body_language_prob_all= 0.0
                 body_language_prob3 = (0,0,0)
                 body_language_prob4 = (0,0,0)
+                coords =(0,0,0)
+                personz=0
 
                 if view_img:
                     im0 =cv2.cvtColor(im0, cv2.COLOR_BGR2RGB)
@@ -421,7 +423,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
 
                     except:
                         pass
-                    
+
                     person1 = Person(coords,body_language_class2)
 
                     im0 = cv2.copyMakeBorder(im0, 260, 0, 0, 0, cv2.BORDER_CONSTANT, value=[245, 117, 16])
@@ -454,7 +456,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
 
                     cv2.imshow('mpYolo', im0)
 
-                    if(person1):
+                    if(personz!=0):
                         sc.send(bytes(f'{person1.coords},  {person1.action}', 'utf-8'))
                         # cv2.waitKey(1)  # 1 millisecond
                         # person1 = Person(hand_gesture,body_language_class,pointing)

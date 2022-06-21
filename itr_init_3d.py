@@ -3,15 +3,12 @@ import mediapipe as mp
 import numpy as np
 import csv
 import os
-from utils.datasets_rs import LoadRealSense, LoadImages
 
 
 mp_drawing = mp.solutions.drawing_utils
 mp_holistic =  mp.solutions.holistic
 
 cap = cv2.VideoCapture(4)
-
-dataset = LoadRealSense(source, img_size=imgsz, width=640, height=480, fps=30, stride=stride, auto=True)
 
 obj_info = ['objx','objy','objw','objh','objz']
 with mp_holistic.Holistic(min_detection_confidence=0.5, min_tracking_confidence=0.5) as holistic:
