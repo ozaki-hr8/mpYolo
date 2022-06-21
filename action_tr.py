@@ -10,7 +10,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.metrics import accuracy_score # Accuracy metrics
 import pickle
 
-df = pd.read_csv('action.csv')
+df = pd.read_csv('action_3d.csv')
 X = df.drop('class', axis=1) # features
 y = df['class'] # target value
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=1234)

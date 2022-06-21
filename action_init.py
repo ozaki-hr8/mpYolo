@@ -8,7 +8,7 @@ import os
 mp_drawing = mp.solutions.drawing_utils
 mp_holistic =  mp.solutions.holistic
 
-cap = cv2.VideoCapture(0)
+cap = cv2.VideoCapture(4)
 
 class_name ="Walking"
 
@@ -49,7 +49,12 @@ with mp_holistic.Holistic(min_detection_confidence=0.5, min_tracking_confidence=
             for val in range(1, num_coords+1):
                 landmarks += ['x{}'.format(val), 'y{}'.format(val), 'z{}'.format(val), 'v{}'.format(val)]
 
-            with open('action.csv',mode='w' ,newline='') as f:
+            landmarks+=['personz']
+
+            for val in range(1, num_coords+1):
+                landmarks += ['pose_series_x{}'.format(val), 'pose_series_y{}'.format(val), 'pose_series_z{}'.format(val), 'pose_series_v{}'.format(val)]
+
+            with open('action_3d.csv',mode='w' ,newline='') as f:
                 csv_writer =csv.writer(f, delimiter=',',quotechar='"',quoting=csv.QUOTE_MINIMAL)
                 csv_writer.writerow(landmarks)
 

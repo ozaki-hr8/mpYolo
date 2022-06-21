@@ -172,6 +172,8 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
     if pt and device.type != 'cpu':
         model(torch.zeros(1, 3, *imgsz).to(device).type_as(next(model.parameters())))  # run once
     t0 = time.time()
+    pose_series=[0 for i in range(132)]
+    pose_row_pre=[0 for i in range(132)]
     with mp_holistic.Holistic(min_detection_confidence=0.5, min_tracking_confidence=0.5) as holistic:
         for path, depth, distance, depth_scale, img, im0s, vid_cap in dataset:
             if onnx:
@@ -338,6 +340,16 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                             if rpj!=3:
                                 pose_row[rpi]=pose_row[rpj]-pose_row[rpi]
                         pose_row[0]=pose_row[1]=pose_row[2]=0
+                        nosex = round(wval*pose[mp_holistic.PoseLandmark.NOSE.value].x)
+                        # nosex_cm = round(0.026458333333333*nosex)
+                        nosey = round(hval*pose[mp_holistic.PoseLandmark.NOSE.value].y)
+                        # nosey_cm = round(0.026458333333333*nosey)
+                        personz = round(dataset.depth_frame.get_distance(nosex, nosey)*100)
+                        for i4 in range (len(pose_row)):
+                            pose_series[i4]=pose_row[i4]-pose_row_pre[i4]
+
+                        pose_row_pre=pose_row
+                        rowp = pose_row+[personz]+pose_series
                         dr = get_distance(index_finger_tipx, index_finger_tipy,float(x+w/2), float(y+h/2))
                         dl = get_distance(index_finger_tipx, index_finger_tipy, float(x+w/2), float(y+h/2))
                         dr2 = get_distance(index_finger_tipx, index_finger_tipy,float(x2+w2/2), float(y2+h2/2))
@@ -354,7 +366,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         X = pd.DataFrame([row])
                         X3 = pd.DataFrame([row2])
                         X4 = pd.DataFrame([row4])
-                        X2 =pd.DataFrame([pose_row])
+                        X2 =pd.DataFrame([rowp])
                         body_language_class= model2.predict(X)[0]
                         body_language_prob = model2.predict_proba(X)[0]
                         if(body_language_class!="None"):
@@ -365,34 +377,34 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         body_language_prob2 = model3.predict_proba(X2)[0]
 
 
-                        body_language_class3 = model4.predict(X4)[0]
-
-                        body_language_prob3 = model4.predict_proba(X4)[0]
-                        if(body_language_class3!="None"):
-                            body_class.append(model4.predict(X4)[0])
-                            body_prob.append(round(body_language_prob3[np.argmax(body_language_prob3)],2))
-                        body_language_class4 = model5.predict(X3)[0]
-
-                        body_language_prob4 = model5.predict_proba(X3)[0]
-                        if(body_language_class4!="None"):
-                            body_class.append(model5.predict(X3)[0])
-                            body_prob.append(round(body_language_prob4[np.argmax(body_language_prob4)],2))
-                        # print("b")
-                        print(body_class, body_prob)
-                        if(body_class):
-                            body_language_prob_all=max(body_prob)
-                            body_language_class_all=body_class[body_prob.index(max(body_prob))]
-
-                        #3d coords of users
-                        nosex = round(wval*pose[mp_holistic.PoseLandmark.NOSE.value].x)
-                        nosex_cm = round(0.026458333333333*nosex)
-                        nosey = round(hval*pose[mp_holistic.PoseLandmark.NOSE.value].y)
-                        nosey_cm = round(0.026458333333333*nosey)
-                        nosez = round(dataset.depth_frame.get_distance(nosex, nosey)*100)
-                        nosexreal=round(450*(wval-nosex)/wval)
-                        coords =(nosexreal,nosey_cm,nosez)
-                        # print(coords)
-                        print(nosez,z4)
+                        # body_language_class3 = model4.predict(X4)[0]
+                        #
+                        # body_language_prob3 = model4.predict_proba(X4)[0]
+                        # if(body_language_class3!="None"):
+                        #     body_class.append(model4.predict(X4)[0])
+                        #     body_prob.append(round(body_language_prob3[np.argmax(body_language_prob3)],2))
+                        # body_language_class4 = model5.predict(X3)[0]
+                        #
+                        # body_language_prob4 = model5.predict_proba(X3)[0]
+                        # if(body_language_class4!="None"):
+                        #     body_class.append(model5.predict(X3)[0])
+                        #     body_prob.append(round(body_language_prob4[np.argmax(body_language_prob4)],2))
+                        # # print("b")
+                        # print(body_class, body_prob)
+                        # if(body_class):
+                        #     body_language_prob_all=max(body_prob)
+                        #     body_language_class_all=body_class[body_prob.index(max(body_prob))]
+                        #
+                        # #3d coords of users
+                        # nosex = round(wval*pose[mp_holistic.PoseLandmark.NOSE.value].x)
+                        # nosex_cm = round(0.026458333333333*nosex)
+                        # nosey = round(hval*pose[mp_holistic.PoseLandmark.NOSE.value].y)
+                        # nosey_cm = round(0.026458333333333*nosey)
+                        # nosez = round(dataset.depth_frame.get_distance(nosex, nosey)*100)
+                        # nosexreal=round(450*(wval-nosex)/wval)
+                        # coords =(nosexreal,nosey_cm,nosez)
+                        # # print(coords)
+                        # print(nosez,z4)
 
 
 
@@ -405,16 +417,16 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     # cv2.rectangle(im0, (0,0), (500, 60), (245, 117, 16), -1)
 
                     # Display Class
-                    cv2.putText(im0, 'Interaction'
-                                , (155,22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
-                    cv2.putText(im0, body_language_class_all
-                                , (150,90), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 3, cv2.LINE_AA)
-
-                    # Display Probability
-                    cv2.putText(im0, 'Probability'
-                                , (15,22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
-                    cv2.putText(im0, str(body_language_prob_all)
-                                , (10,90), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 3, cv2.LINE_AA)
+                    # cv2.putText(im0, 'Interaction'
+                    #             , (155,22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
+                    # cv2.putText(im0, body_language_class_all
+                    #             , (150,90), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 3, cv2.LINE_AA)
+                    #
+                    # # Display Probability
+                    # cv2.putText(im0, 'Probability'
+                    #             , (15,22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
+                    # cv2.putText(im0, str(body_language_prob_all)
+                    #             , (10,90), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 3, cv2.LINE_AA)
 
                     cv2.putText(im0, 'Action'
                                 , (155,22+120), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
