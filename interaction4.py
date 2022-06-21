@@ -308,6 +308,9 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                 body_language_prob4 = (0,0,0)
 
                 if view_img:
+                    hval = im0.shape[0]
+                    wval = im0.shape[1]
+                    print(hval,wval)
                     im0 =cv2.cvtColor(im0, cv2.COLOR_BGR2RGB)
                     results = holistic.process(im0)
                     im0 = cv2.cvtColor(im0, cv2.COLOR_RGB2BGR)

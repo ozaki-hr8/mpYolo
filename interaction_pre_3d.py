@@ -174,7 +174,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
     t0 = time.time()
 
     pose_series=[0 for i in range(132)]
-    pose_row_pre=[0 for i in range(132)] 
+    pose_row_pre=[0 for i in range(132)]
     with mp_holistic.Holistic(min_detection_confidence=0.5, min_tracking_confidence=0.5) as holistic:
         for path, depth, distance, depth_scale, img, im0s, vid_cap in dataset:
             if onnx:
@@ -369,7 +369,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         nosey = round(hval*pose[mp_holistic.PoseLandmark.NOSE.value].y)
                         # nosey_cm = round(0.026458333333333*nosey)
                         personz = round(dataset.depth_frame.get_distance(nosex, nosey)*100)
-                        
+
 
                         # d = get_distance(index_finger_tipx, index_finger_tipy,float(x+w/2), float(y+h/2))
                         # d2 = get_distance(index_finger_tipx2, index_finger_tipy2, float(x+w/2), float(y+h/2))
@@ -378,10 +378,10 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         # face = results.face_landmarks.landmark
                         # face_row = list(np.array([[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in face]).flatten())
 
-                        # distance from previous frame pose landmark 
+                        # distance from previous frame pose landmark
                         for i4 in range (len(pose_row)):
                             pose_series[i4]=pose_row[i4]-pose_row_pre[i4]
-                        
+
                         print('a')
 
                         pose_row_pre=pose_row

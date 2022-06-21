@@ -33,8 +33,17 @@ import os
 import csv
 import pickle
 import pandas as pd
+import socket
 
 import math
+sc = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+sc.connect(("172.31.135.255", 1235))
+
+
+class Person:
+    def __init__(self,coords,action):
+        self.coords = coords
+        self.action = action
 
 def get_distance(x1, y1, x2, y2):
     d = math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2)
@@ -341,10 +350,12 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                                 pose_row[rpi]=pose_row[rpj]-pose_row[rpi]
                         pose_row[0]=pose_row[1]=pose_row[2]=0
                         nosex = round(wval*pose[mp_holistic.PoseLandmark.NOSE.value].x)
-                        # nosex_cm = round(0.026458333333333*nosex)
+                        nosex_cm = round(0.026458333333333*nosex)
                         nosey = round(hval*pose[mp_holistic.PoseLandmark.NOSE.value].y)
-                        # nosey_cm = round(0.026458333333333*nosey)
+                        nosey_cm = round(0.026458333333333*nosey)
+                        nosexreal=round(450*(wval-nosex)/wval)
                         personz = round(dataset.depth_frame.get_distance(nosex, nosey)*100)
+                        coords =(nosexreal,nosey_cm,personz)
                         for i4 in range (len(pose_row)):
                             pose_series[i4]=pose_row[i4]-pose_row_pre[i4]
 
@@ -410,7 +421,8 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
 
                     except:
                         pass
-
+                    
+                    person1 = Person(coords,body_language_class2)
 
                     im0 = cv2.copyMakeBorder(im0, 260, 0, 0, 0, cv2.BORDER_CONSTANT, value=[245, 117, 16])
                     # Get status box
@@ -441,6 +453,9 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     # im0s= cv2.resize(im0, dsize=None, fx=0.5, fy=0.5)
 
                     cv2.imshow('mpYolo', im0)
+
+                    if(person1):
+                        sc.send(bytes(f'{person1.coords},  {person1.action}', 'utf-8'))
                         # cv2.waitKey(1)  # 1 millisecond
                         # person1 = Person(hand_gesture,body_language_class,pointing)
                         # print(person1.hand_gesture,person1.expression,person1.pointing)
