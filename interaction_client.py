@@ -37,7 +37,7 @@ import socket
 
 import math
 sc = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-sc.connect(("172.31.135.255", 1235))
+sc.connect(("192.168.1.32", 1235))
 
 
 class Person:
@@ -455,9 +455,11 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     # im0s= cv2.resize(im0, dsize=None, fx=0.5, fy=0.5)
 
                     cv2.imshow('mpYolo', im0)
+                    
 
                     if(personz!=0):
-                        sc.send(bytes(f'{person1.coords},  {person1.action}', 'utf-8'))
+                        sc.send(bytes(f'{person1.coords},  {person1.action}@', 'utf-8'))
+                        # cv2.waitKey(1)
                         # cv2.waitKey(1)  # 1 millisecond
                         # person1 = Person(hand_gesture,body_language_class,pointing)
                         # print(person1.hand_gesture,person1.expression,person1.pointing)

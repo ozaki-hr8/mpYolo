@@ -4,7 +4,7 @@ import select;
 import threading
 from utils.torch_utils import select_device, load_classifier, time_sync
 s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-s.bind(("192.168.101.60",1235))
+s.bind(("192.168.1.33",1235))
 s.listen(10)
 
 person = None
@@ -35,7 +35,7 @@ def ip():
             pcolor=(255,0,0)
         else:
             pcolor=(0,0,255)
-        if(address2=='192.168.101.63'):
+        if(address2=='192.168.1.32'):
             cv2.circle(im1,(nosexreal+60,nosez),10,pcolor,-1)
             cv2.putText(im1, hand_gesture,(nosexreal+70,nosez-10),cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 2, cv2.LINE_AA)
             cv2.putText(im1, pointing,(nosexreal+70,nosez+10),cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 2, cv2.LINE_AA)
