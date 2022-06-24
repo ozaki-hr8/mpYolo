@@ -44,7 +44,7 @@ mp_drawing = mp.solutions.drawing_utils
 mp_holistic =  mp.solutions.holistic
 
 
-with open('cellphone_related.pkl', 'rb') as f:
+with open('cellphone_3d.pkl', 'rb') as f:
     model2 = pickle.load(f)
 with open('bottle_related.pkl', 'rb') as f3:
     model4 = pickle.load(f3)
@@ -326,7 +326,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         wval = im0.shape[1]
                         body_class=[]
                         body_prob=[]
-                        obj_row=list(np.array([x, y, w, h]).flatten())
+                        obj_row=list(np.array([x, y, w, h,z]).flatten())
                         obj_row2=list(np.array([x2, y2, w2, h2]).flatten())
                         obj_row4=list(np.array([x4, y4, w4, h4]).flatten())
                         pose = results.pose_landmarks.landmark
@@ -340,6 +340,15 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                             if rpj!=3:
                                 pose_row[rpi]=pose_row[rpj]-pose_row[rpi]
                         pose_row[0]=pose_row[1]=pose_row[2]=0
+
+                        # 3d distance of pose landmark and object central coords
+                        distanceOP= list()
+                        for landmark in pose:
+                            # pose_3d=np.array([landmark.x,landmark.y,dataset.depth_frame.get_distance(round(wval*landmark.x), round(hval*landmark.y))*100])
+                            pose_3d=np.array([landmark.x,landmark.y,landmark.z])
+                            object_3d=np.array([float(x+w/2), float(y+h/2),z])
+                            distanceOP.append(np.linalg.norm(pose_3d-object_3d))
+
                         nosex = round(wval*pose[mp_holistic.PoseLandmark.NOSE.value].x)
                         # nosex_cm = round(0.026458333333333*nosex)
                         nosey = round(hval*pose[mp_holistic.PoseLandmark.NOSE.value].y)
@@ -359,7 +368,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         objdist=list(np.array([dr, dl]).flatten())
                         objdist2=list(np.array([dr2, dl2]).flatten())
                         objdist4=list(np.array([dr4, dl4]).flatten())
-                        row = pose_row+obj_row+objdist
+                        row = pose_row+[personz]+obj_row+distanceOP+pose_series
                         row2 = pose_row+obj_row2+objdist2
                         row4 = pose_row+obj_row4+objdist4
 
@@ -369,9 +378,9 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         X2 =pd.DataFrame([rowp])
                         body_language_class= model2.predict(X)[0]
                         body_language_prob = model2.predict_proba(X)[0]
-                        if(body_language_class!="None"):
-                            body_class.append(model2.predict(X)[0])
-                            body_prob.append(round(body_language_prob[np.argmax(body_language_prob)],2))
+                        # if(body_language_class!="None"):
+                            # body_class.append(model2.predict(X)[0])
+                            # body_prob.append(round(body_language_prob[np.argmax(body_language_prob)],2))
                         body_language_class2 = model3.predict(X2)[0]
 
                         body_language_prob2 = model3.predict_proba(X2)[0]
@@ -417,16 +426,16 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     # cv2.rectangle(im0, (0,0), (500, 60), (245, 117, 16), -1)
 
                     # Display Class
-                    # cv2.putText(im0, 'Interaction'
-                    #             , (155,22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
-                    # cv2.putText(im0, body_language_class_all
-                    #             , (150,90), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 3, cv2.LINE_AA)
-                    #
-                    # # Display Probability
-                    # cv2.putText(im0, 'Probability'
-                    #             , (15,22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
-                    # cv2.putText(im0, str(body_language_prob_all)
-                    #             , (10,90), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 3, cv2.LINE_AA)
+                    cv2.putText(im0, 'Interaction'
+                                , (155,22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
+                    cv2.putText(im0, body_language_class
+                                , (150,90), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 3, cv2.LINE_AA)
+
+                    # Display Probability
+                    cv2.putText(im0, 'Probability'
+                                , (15,22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
+                    cv2.putText(im0, str(round(body_language_prob[np.argmax(body_language_prob)],2))
+                                , (10,90), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 3, cv2.LINE_AA)
 
                     cv2.putText(im0, 'Action'
                                 , (155,22+120), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
