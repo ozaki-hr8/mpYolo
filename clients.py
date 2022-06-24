@@ -35,7 +35,7 @@ import pyrealsense2 as rs
 import socket
 
 sc = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-sc.connect(("192.168.101.60", 1235))
+sc.connect(("192.168.1.33", 1235))
 
 mp_drawing = mp.solutions.drawing_utils
 mp_holistic =  mp.solutions.holistic
