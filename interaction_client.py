@@ -459,7 +459,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     
 
                     if(personz!=0):
-                        sc.send(bytes(f'{person1.coords},  {person1.action},  {person1.prob}', 'utf-8'))
+                        sc.send(bytes(f'{person1.coords},  {person1.action},  {person1.prob}@', 'utf-8'))
                         # cv2.waitKey(1)
                         # cv2.waitKey(1)  # 1 millisecond
                         # person1 = Person(hand_gesture,body_language_class,pointing)
