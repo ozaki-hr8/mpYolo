@@ -3,12 +3,13 @@ import socket
 import threading
 
 
-maxclients = 1
+maxclients = 2
 numclients = 0
 humanState = None
 
+
 s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-s.bind(("192.168.1.32", 1235))
+s.bind(("172.31.137.15", 1235))
 s.listen(maxclients)
 
 def loop_handler(connection, address):
@@ -18,44 +19,60 @@ def loop_handler(connection, address):
         msg = connection.recv(4096)
         humanState = msg.decode("utf-8")
         address2 = address[0]
-        print(address)
+        print(humanState)
 
 #環境地図に人の状態を反映
 def ip():
-    ispaceImg = cv2.imread("ispace.png")
+    # ispaceImg = cv2.imread("ispace.png")
+    action1,action2,nosex1,nosex2,nosez1,nosez2,prob1,prob2="None","None",0,0,0,0,0,0
 
     while True:
         # 鼻のランドマークを認識した時に情報反映
         if(humanState == None):
             continue
-        ispaceImg = ispaceImg.copy()
+        ispaceImg = cv2.imread("ispace.png")
+        # ispaceImg = ispaceImg.copy()
         humanState1 = humanState.split('@')[0]  # d
-        coords, action = humanState1.split(',  ')
+        coords, action, prob = humanState1.split(',  ')
         coords = coords.replace("(", "").replace(")", "")
         nosex, nosey, nosez = coords.split(', ')
         nosex=int(nosex)
         nosez=int(nosez)
-        if(address2 == '192.168.1.33'): #hr1からの通信
-            cv2.circle(ispaceImg, (nosex+60, nosez), 10, (255, 0, 0), -1)
-            cv2.putText(ispaceImg, action, (nosex+70, nosez-10),cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 2, cv2.LINE_AA)
-        elif(address2 == '192.168.101.66'):#hr2からの通信
-            cv2.circle(ispaceImg, (nosex+395, nosez), 10, (0, 255, 0), -1)
-            cv2.putText(ispaceImg, action, (nosex+70, nosez-10),cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 2, cv2.LINE_AA)
+        if(address2 == '172.31.128.51'): #hr1からの通信
+            # cv2.circle(ispaceImg, (nosex+60, nosez), 10, (255, 0, 0), -1)
+            # cv2.putText(ispaceImg, action, (nosex+70, nosez-10),cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 2, cv2.LINE_AA)
+            action1=action
+            nosex1,nosez1=nosex ,nosez
+            prob1=prob
+        elif(address2 == '172.31.140.146'):#hr2からの通信
+            action2=action
+            nosex2,nosez2=nosex ,nosez
+            prob2=prob
+            # cv2.circle(ispaceImg, (nosex+395, nosez), 10, (0, 255, 0), -1)
+            # cv2.putText(ispaceImg, action, (nosex+405, nosez-10),cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 2, cv2.LINE_AA)
         else:
             continue
         # #認識補完
-        # if((action1=="None")&&(action2!="None)):
-        #     action==action2
-        # elif((action2=="None")&&(action1!="None)):
-        #     action==action1
-        # #2つの認識のうち確率が高い方を採用
-        # if((action1!="None")&&(action2!="None)):
-        #     if(prob1>prob2):
-        #         action=action1
-        #     else:
-        #         action=action2
-        # cv2.circle(ispaceImg, (nosex+395, nosez), 10, (0, 255, 0), -1)
-        # cv2.putText(ispaceImg, action, (nosex+70, nosez-10),cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 2, cv2.LINE_AA)
+        if((action1=="None") and (action2!="None")):
+            action=action2
+            nosex,nosez=nosex2 ,nosez2
+            prob=prob2
+        elif((action2=="None") and (action1!="None")):
+            action=action1
+            nosex,nosez=nosex1 ,nosez1
+            prob=prob1
+        #2つの認識のうち確率が高い方を採用
+        if((action1!="None") and (action2!="None")):
+            if(prob1>prob2):
+                action=action1
+                nosex,nosez=nosex1 ,nosez1
+                prob=prob1
+            else:
+                action=action2
+                nosex,nosez=nosex2 ,nosez2
+                prob=prob2
+        cv2.circle(ispaceImg, (nosex+395, nosez), 10, (0, 255, 0), -1)
+        cv2.putText(ispaceImg, action, (nosex+70, nosez-10),cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 2, cv2.LINE_AA)
         cv2.imshow('iSpace', ispaceImg)
         cv2.waitKey(1)
 
