@@ -46,13 +46,23 @@ mp_holistic =  mp.solutions.holistic
 #Book
 # class_name ="Holding Book"
 # class_name ="Reading Book"
-class_name ="None"
-# Calling on Phone
+# class_name ="None"
+# 
 
 
 #Botttle
-# class_name ="None"
+# class_name ="Holding Bottle"
 # class_name ="Drinking"
+# class_name ="None"
+
+#Phone
+# class_name ="Holding Phone"
+# class_name ="Calling on Phone"
+# class_name ="None"
+
+#Keybord
+# class_name ="Working on Computer"
+# class_name ="Reading Book"
 # class_name ="None"
 # class Person:
 #     def __init__(self, hand_gesture,expression,pointing):
