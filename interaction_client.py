@@ -37,7 +37,7 @@ import socket
 
 import math
 sc = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-sc.connect(("192.168.1.32", 1235))
+sc.connect(("172.31.137.15", 1235))
 
 
 class Person:
