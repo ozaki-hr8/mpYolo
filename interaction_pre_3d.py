@@ -47,7 +47,7 @@ mp_holistic =  mp.solutions.holistic
 # class_name ="Holding Book"
 # class_name ="Reading Book"
 class_name ="None"
-
+# Calling on Phone
 
 
 #Botttle
@@ -389,7 +389,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         row = pose_row+[personz]+obj_row+distanceOP+pose_series
                         row.insert(0,class_name)
 
-                        with open('pose_3d.csv',mode='a' ,newline='') as f:
+                        with open('cellphone_3d.csv',mode='a' ,newline='') as f:
                             # if(x!=0):
                             csv_writer =csv.writer(f, delimiter=',',quotechar='"',quoting=csv.QUOTE_MINIMAL)
                             csv_writer.writerow(row)
