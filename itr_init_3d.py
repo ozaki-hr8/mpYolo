@@ -41,7 +41,7 @@ with mp_holistic.Holistic(min_detection_confidence=0.5, min_tracking_confidence=
                 landmarks += ['pose_series_x{}'.format(val), 'pose_series_y{}'.format(val), 'pose_series_z{}'.format(val), 'pose_series_v{}'.format(val)]
 
 
-            with open('cellphone_3d.csv',mode='w' ,newline='') as f:
+            with open('book_3d.csv',mode='w' ,newline='') as f:
                 csv_writer =csv.writer(f, delimiter=',',quotechar='"',quoting=csv.QUOTE_MINIMAL)
                 csv_writer.writerow(landmarks)
 
