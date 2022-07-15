@@ -28,73 +28,47 @@ from utils.torch_utils import select_device, load_classifier, time_sync
 #hrcode
 import mediapipe as mp
 import numpy as np
-import os
-
-import csv
 import pickle
 import pandas as pd
 import socket
-
-import math
 # sc = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 # sc.connect(("172.31.137.15", 1235))
 
-
 class Person:
-    def __init__(self,coords,action,prob):
+    def __init__(self, coords, action, prob):
         self.coords = coords
         self.action = action
         self.prob = prob
 
-def get_distance(x1, y1, x2, y2):
-    d = math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2)
-    return d
+def calculate_angle(a, b, c):
+    a = np.array(a)
+    b = np.array(b)
+    c = np.array(c)
 
-def calculate_angle(a,b,c):
-    a=np.array(a)
-    b=np.array(b)
-    c=np.array(c)
-
-    radians = np.arctan2(c[1]-b[1], c[0]-b[0]) - np.arctan2(a[1]-b[1], a[0]-b[0])
+    radians = np.arctan2(c[1]-b[1], c[0]-b[0]) - \
+        np.arctan2(a[1]-b[1], a[0]-b[0])
     angle = np.abs(radians*180.0/np.pi)
 
-    if angle >180.0:
-        angle =360-angle
+    if angle > 180.0:
+        angle = 360-angle
     return angle
 
 mp_drawing = mp.solutions.drawing_utils
-mp_holistic =  mp.solutions.holistic
+mp_holistic = mp.solutions.holistic
 
-
-with open('cellphone_related.pkl', 'rb') as f:
-    model2 = pickle.load(f)
-with open('bottle_related.pkl', 'rb') as f3:
-    model4 = pickle.load(f3)
-with open('book_related.pkl', 'rb') as f4:
-    model5 = pickle.load(f4)
-with open('action.pkl', 'rb') as f2:
-    model3 = pickle.load(f2)
-
-# class Person:
-#     def __init__(self, hand_gesture,expression,pointing):
-#         self.hand_gesture = hand_gesture
-#         self.expression = expression
-#         self.pointing = pointing
-#
-# hand_gesture =None
-#
-# def calculate_angle(a,b,c):
-#     a=np.array(a)
-#     b=np.array(b)
-#     c=np.array(c)
-#
-#     radians = np.arctan2(c[1]-b[1], c[0]-b[0]) - np.arctan2(a[1]-b[1], a[0]-b[0])
-#     angle = np.abs(radians*180.0/np.pi)
-#
-#     if angle >180.0:
-#         angle =360-angle
-#     return angle
-#hrcode
+with open('action.pkl', 'rb') as am:
+    action_model = pickle.load(am)
+with open('body_language_ub2.pkl', 'rb') as em:
+    expression_model = pickle.load(em)
+with open('cellphone_3d.pkl', 'rb') as cm:
+    cellphone_model = pickle.load(cm)
+with open('bottle_3d.pkl', 'rb') as bm:
+    bottle_model = pickle.load(bm)
+with open('keyboard_3d.pkl', 'rb') as km:
+    keyboard_model = pickle.load(km)
+with open('book_3d.pkl', 'rb') as bm:
+    book_model = pickle.load(bm)
+# hrcode
 
 @torch.no_grad()
 def run(weights='yolov5s.pt',  # model.pt path(s)
@@ -194,8 +168,13 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
     if pt and device.type != 'cpu':
         model(torch.zeros(1, 3, *imgsz).to(device).type_as(next(model.parameters())))  # run once
     t0 = time.time()
-    pose_series=[0 for i in range(132)]
-    pose_row_pre=[0 for i in range(132)]
+
+    # initialized variavle
+    pose_series = [0 for i in range(132)]
+    pose_row_pre = [0 for i in range(132)]
+    right_index = None
+    left_index = None
+    
     with mp_holistic.Holistic(min_detection_confidence=0.5, min_tracking_confidence=0.5) as holistic:
         for path, depth, distance, depth_scale, img, im0s, vid_cap in dataset:
             if onnx:
@@ -315,209 +294,183 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                 # Print time (inference + NMS)
                 print(f'{s}Done. ({t2 - t1:.3f}s)')
 
-                # Stream results
-
-                #hrcode
-                # with open('body_language_ub2.pkl', 'rb') as f:
-                #     model2 = pickle.load(f)
-
-
-
-
-                body_language_class = "None"
-                body_language_prob = (0,0,0)
-                body_language_class2 = "None"
-                body_language_prob2 = (0,0,0)
-                body_language_class3 = "None"
-                body_language_class4 = "None"
-                body_language_class_all= "None"
-                body_language_prob_all= 0.0
-                body_language_prob3 = (0,0,0)
-                body_language_prob4 = (0,0,0)
-                coords =(0,0,0)
-                personz=0
+                expression_class = "None"
+                expression_prob = (0, 0, 0)
+                action_class = "None"
+                action_prob = (0, 0, 0)
+                interaction_class = "None"
+                interaction_prob = (0, 0, 0)
+                interaction_class_all = "None"
+                interaction_prob_all = 0.0
+                cellphone_class, book_class, bottle_class, keyboard_class = "None", "None", "None", "None"
+                cellphone_prob, book_prob, bottle_prob, keyboard_prob = (0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0)
+                hand_gesture = "Down"
+                personz = 0  # intialize
 
                 if view_img:
                     im0 =cv2.cvtColor(im0, cv2.COLOR_BGR2RGB)
                     results = holistic.process(im0)
                     im0 = cv2.cvtColor(im0, cv2.COLOR_RGB2BGR)
+                    copy_image = im0.copy()
                     mp_drawing.draw_landmarks(im0,results.pose_landmarks, mp_holistic.POSE_CONNECTIONS,
                                             mp_drawing.DrawingSpec(color=(245,117,66),thickness=2,circle_radius=4),
                                             mp_drawing.DrawingSpec(color=(245,66,230),thickness=2,circle_radius=2)
                                             )
                     mp_drawing.draw_landmarks(im0,results.face_landmarks, mp_holistic.FACEMESH_TESSELATION,
                                             mp_drawing.DrawingSpec(color=(80,0,0),thickness=1,circle_radius=1),
-                                            mp_drawing.DrawingSpec(color=(80,256,121),thickness=1,circle_radius=1)
+                                            mp_drawing.DrawingSpec(color=(0,236,255),thickness=1,circle_radius=1)
                                             )
-                    # try:
                     hval = im0.shape[0]
                     wval = im0.shape[1]
-                    pose = results.pose_landmarks.landmark
-                    right_shoulder = [pose[mp_holistic.PoseLandmark.RIGHT_SHOULDER.value].x,pose[mp_holistic.PoseLandmark.RIGHT_SHOULDER.value].y]
-                    right_elbow = [pose[mp_holistic.PoseLandmark.RIGHT_ELBOW.value].x,pose[mp_holistic.PoseLandmark.RIGHT_ELBOW.value].y]
-                    right_wrist = [pose[mp_holistic.PoseLandmark.RIGHT_WRIST.value].x,pose[mp_holistic.PoseLandmark.RIGHT_WRIST.value].y]
-                    left_shoulder = [pose[mp_holistic.PoseLandmark.RIGHT_SHOULDER.value].x,pose[mp_holistic.PoseLandmark.RIGHT_SHOULDER.value].y]
-                    left_elbow = [pose[mp_holistic.PoseLandmark.RIGHT_ELBOW.value].x,pose[mp_holistic.PoseLandmark.RIGHT_ELBOW.value].y]
-                    left_wrist = [pose[mp_holistic.PoseLandmark.RIGHT_WRIST.value].x,pose[mp_holistic.PoseLandmark.RIGHT_WRIST.value].y]
-
-                    #3d coords of users
-                    nosex = round(wval*pose[mp_holistic.PoseLandmark.NOSE.value].x)
-                    nosex_cm = round(0.026458333333333*nosex)
-                    nosey = round(hval*pose[mp_holistic.PoseLandmark.NOSE.value].y)
-                    nosey_cm = round(0.026458333333333*nosey)
-                    nosez = round(dataset.depth_frame.get_distance(nosex, nosey)*100)
-                    nosexreal=round(450*(wval-nosex)/wval)
-                    coords =(nosexreal,nosey_cm,nosez)
-                    right_angle = calculate_angle(right_shoulder, right_elbow, right_wrist)
-                    left_angle = calculate_angle(left_shoulder, left_elbow, left_wrist)
-                    index_finger_tipx = pose[mp_holistic.PoseLandmark.RIGHT_INDEX.value].x
-                    index_finger_tipy = pose[mp_holistic.PoseLandmark.RIGHT_INDEX.value].y
-                    index_finger_tipz = dataset.depth_frame.get_distance(round(index_finger_tipx*wval),round(index_finger_tipy*hval))
-
-                    if right_angle >100:
-                        hand_gesture = "None"
-                    elif right_angle <55 and hand_gesture == "Down":
-                        hand_gesture = "Right Hand Up"
-                    else:
-                        pass
-                    print(hand_gesture)
-                    # except:
-                    #     pass
+                    # human gesture
                     try:
-                        hval = im0.shape[0]
-                        wval = im0.shape[1]
-                        body_class=[]
-                        body_prob=[]
-                        obj_row=list(np.array([x, y, w, h]).flatten())
-                        obj_row2=list(np.array([x2, y2, w2, h2]).flatten())
-                        obj_row4=list(np.array([x4, y4, w4, h4]).flatten())
-                        index_finger_tipx = pose[mp_holistic.PoseLandmark.RIGHT_INDEX.value].x
-                        index_finger_tipy = pose[mp_holistic.PoseLandmark.RIGHT_INDEX.value].y
-                        index_finger_tipx2 = pose[mp_holistic.PoseLandmark.LEFT_INDEX.value].x
-                        index_finger_tipy2 = pose[mp_holistic.PoseLandmark.LEFT_INDEX.value].y
-                        pose_row = list(np.array([[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in pose]).flatten())
-                        for rpi in range (4,132):
-                            rpj=0 if rpi%4==0 else 1 if rpi%4==1 else 2 if rpi%4==2 else 3
-                            if rpj!=3:
-                                pose_row[rpi]=pose_row[rpj]-pose_row[rpi]
-                        pose_row[0]=pose_row[1]=pose_row[2]=0
-                        nosex = round(wval*pose[mp_holistic.PoseLandmark.NOSE.value].x)
-                        nosex_cm = round(0.026458333333333*nosex)
-                        nosey = round(hval*pose[mp_holistic.PoseLandmark.NOSE.value].y)
-                        nosey_cm = round(0.026458333333333*nosey)
-                        nosexreal=round(450*(wval-nosex)/wval)
-                        personz = round(dataset.depth_frame.get_distance(nosex, nosey)*100)
-                        coords =(nosexreal,nosey_cm,personz)
-                        for i4 in range (len(pose_row)):
-                            pose_series[i4]=pose_row[i4]-pose_row_pre[i4]
+                        pose = results.pose_landmarks.landmark
+                        right_shoulder = [pose[mp_holistic.PoseLandmark.RIGHT_SHOULDER.value].x,
+                                          pose[mp_holistic.PoseLandmark.RIGHT_SHOULDER.value].y]
+                        right_elbow = [pose[mp_holistic.PoseLandmark.RIGHT_ELBOW.value].x,
+                                       pose[mp_holistic.PoseLandmark.RIGHT_ELBOW.value].y]
+                        right_wrist = [pose[mp_holistic.PoseLandmark.RIGHT_WRIST.value].x,
+                                       pose[mp_holistic.PoseLandmark.RIGHT_WRIST.value].y]
+                        left_shoulder = [pose[mp_holistic.PoseLandmark.LEFT_SHOULDER.value].x,
+                                         pose[mp_holistic.PoseLandmark.LEFT_SHOULDER.value].y]
+                        left_elbow = [pose[mp_holistic.PoseLandmark.LEFT_ELBOW.value].x,
+                                      pose[mp_holistic.PoseLandmark.LEFT_ELBOW.value].y]
+                        left_wrist = [pose[mp_holistic.PoseLandmark.LEFT_WRIST.value].x,
+                                      pose[mp_holistic.PoseLandmark.LEFT_WRIST.value].y]
 
-                        shoulder = [pose[mp_holistic.PoseLandmark.RIGHT_SHOULDER.value].x,pose[mp_holistic.PoseLandmark.RIGHT_SHOULDER.value].y]
-                        elbow = [pose[mp_holistic.PoseLandmark.RIGHT_ELBOW.value].x,pose[mp_holistic.PoseLandmark.RIGHT_ELBOW.value].y]
-                        wrist = [pose[mp_holistic.PoseLandmark.RIGHT_WRIST.value].x,pose[mp_holistic.PoseLandmark.RIGHT_WRIST.value].y]
+                        right_angle = calculate_angle(
+                            right_shoulder, right_elbow, right_wrist)
+                        left_angle = calculate_angle(
+                            left_shoulder, left_elbow, left_wrist)
 
-                        pose_row_pre=pose_row
-                        rowp = pose_row+[personz]+pose_series
-                        dr = get_distance(index_finger_tipx, index_finger_tipy,float(x+w/2), float(y+h/2))
-                        dl = get_distance(index_finger_tipx, index_finger_tipy, float(x+w/2), float(y+h/2))
-                        dr2 = get_distance(index_finger_tipx, index_finger_tipy,float(x2+w2/2), float(y2+h2/2))
-                        dl2 = get_distance(index_finger_tipx, index_finger_tipy, float(x2+w2/2), float(y2+h2/2))
-                        dr4 = get_distance(index_finger_tipx, index_finger_tipy, float(x4+w4/2), float(y4+h4/2))
-                        dl4 = get_distance(index_finger_tipx, index_finger_tipy, float(x4+w4/2), float(y4+h4/2))
-                        objdist=list(np.array([dr, dl]).flatten())
-                        objdist2=list(np.array([dr2, dl2]).flatten())
-                        objdist4=list(np.array([dr4, dl4]).flatten())
-                        row = pose_row+obj_row+objdist
-                        row2 = pose_row+obj_row2+objdist2
-                        row4 = pose_row+obj_row4+objdist4
-
-                        X = pd.DataFrame([row])
-                        X3 = pd.DataFrame([row2])
-                        X4 = pd.DataFrame([row4])
-                        X2 =pd.DataFrame([rowp])
-                        body_language_class= model2.predict(X)[0]
-                        body_language_prob = model2.predict_proba(X)[0]
-                        if(body_language_class!="None"):
-                            body_class.append(model2.predict(X)[0])
-                            body_prob.append(round(body_language_prob[np.argmax(body_language_prob)],2))
-                        body_language_class2 = model3.predict(X2)[0]
-
-                        body_language_prob2 = model3.predict_proba(X2)[0]
-
-
-                        # body_language_class3 = model4.predict(X4)[0]
-                        #
-                        # body_language_prob3 = model4.predict_proba(X4)[0]
-                        # if(body_language_class3!="None"):
-                        #     body_class.append(model4.predict(X4)[0])
-                        #     body_prob.append(round(body_language_prob3[np.argmax(body_language_prob3)],2))
-                        # body_language_class4 = model5.predict(X3)[0]
-                        #
-                        # body_language_prob4 = model5.predict_proba(X3)[0]
-                        # if(body_language_class4!="None"):
-                        #     body_class.append(model5.predict(X3)[0])
-                        #     body_prob.append(round(body_language_prob4[np.argmax(body_language_prob4)],2))
-                        # # print("b")
-                        # print(body_class, body_prob)
-                        # if(body_class):
-                        #     body_language_prob_all=max(body_prob)
-                        #     body_language_class_all=body_class[body_prob.index(max(body_prob))]
-                        #
-                        # #3d coords of users
-                        # nosex = round(wval*pose[mp_holistic.PoseLandmark.NOSE.value].x)
-                        # nosex_cm = round(0.026458333333333*nosex)
-                        # nosey = round(hval*pose[mp_holistic.PoseLandmark.NOSE.value].y)
-                        # nosey_cm = round(0.026458333333333*nosey)
-                        # nosez = round(dataset.depth_frame.get_distance(nosex, nosey)*100)
-                        # nosexreal=round(450*(wval-nosex)/wval)
-                        # coords =(nosexreal,nosey_cm,nosez)
-                        # # print(coords)
-                        # print(nosez,z4)
-
-
-
+                        if right_angle > 100 and left_angle > 100:
+                            hand_gesture = "Down"
+                        elif right_angle < 55 and left_angle > 100 and hand_gesture == "Down":
+                            hand_gesture = "Right Hand Up"
+                        elif left_angle < 55 and right_angle > 100 and hand_gesture == "Down":
+                            hand_gesture = "Left Hand Up"
+                        elif right_angle < 55 and left_angle < 55 and hand_gesture == "Down":
+                            hand_gesture = "Both Hands Up"
+                        else:
+                            pass
                     except:
                         pass
+                    # target object
+                    try:
+                        right_index = (round(pose[mp_holistic.PoseLandmark.RIGHT_INDEX.value].x*wval), round(
+                            pose[mp_holistic.PoseLandmark.RIGHT_INDEX.value].y*hval))
+                        left_index = (round(pose[mp_holistic.PoseLandmark.LEFT_INDEX.value].x*wval), round(
+                            pose[mp_holistic.PoseLandmark.LEFT_INDEX.value].y*hval))
+                    except:
+                        pass
+                    # action prediction
+                    try:
+                        # human coordinates
+                        nosex = round(
+                            wval*pose[mp_holistic.PoseLandmark.NOSE.value].x)
+                        nosey = round(
+                            hval*pose[mp_holistic.PoseLandmark.NOSE.value].y)
+                        personz = round(
+                            dataset.depth_frame.get_distance(nosex, nosey)*100)
+                        # pose coordinates
+                        pose_row = list(np.array(
+                            [[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in pose]).flatten())
+                        for rpi in range(4, 132):
+                            rpj = 0 if rpi % 4 == 0 else 1 if rpi % 4 == 1 else 2 if rpi % 4 == 2 else 3
+                            if rpj != 3:
+                                pose_row[rpi] = pose_row[rpj]-pose_row[rpi]
+                        pose_row[0] = pose_row[1] = pose_row[2] = 0
+                        for i4 in range(len(pose_row)):
+                            pose_series[i4] = pose_row[i4]-pose_row_pre[i4]
+                        pose_row_pre = pose_row
 
-                    person1 = Person(coords,body_language_class2,str(round(body_language_prob2[np.argmax(body_language_prob2)],2)))
+                        # object coordinates
+                        obj_row = list(np.array([x, y, w, h, z]).flatten())
 
-                    im0 = cv2.copyMakeBorder(im0, 260, 0, 0, 0, cv2.BORDER_CONSTANT, value=[245, 117, 16])
-                    # Get status box
-                    # cv2.rectangle(im0, (0,0), (500, 60), (245, 117, 16), -1)
+                        # interaction coordinates
+                        distanceOP = list()
+                        for landmark in pose:
+                            pose_3d = np.array(
+                                [landmark.x, landmark.y, landmark.z])
+                            object_3d = np.array(
+                                [float(x+w/2), float(y+h/2), z])
+                            distanceOP.append(
+                                np.linalg.norm(pose_3d-object_3d))
 
-                    # Display Class
-                    # cv2.putText(im0, 'Interaction'
-                    #             , (155,22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
-                    # cv2.putText(im0, body_language_class_all
-                    #             , (150,90), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 3, cv2.LINE_AA)
-                    #
-                    # # Display Probability
-                    # cv2.putText(im0, 'Probability'
-                    #             , (15,22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
-                    # cv2.putText(im0, str(body_language_prob_all)
-                    #             , (10,90), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 3, cv2.LINE_AA)
+                        rowPose = pose_row+[personz]+pose_series
+                        rowInteraction = pose_row + \
+                            [personz]+obj_row+distanceOP+pose_series
+                        actionX = pd.DataFrame([rowPose])
+                        action_class = action_model.predict(actionX)[0]
+                        action_prob = action_model.predict_proba(actionX)[0]
+                        interactionX = pd.DataFrame([rowInteraction])
+                        cellphone_class = cellphone_model.predict(interactionX)[0]
+                        cellphone_prob = cellphone_model.predict_proba(interactionX)[0]
+                        if (cellphone_class!="None"):
+                            interaction_class.append(cellphone_class)
+                            interaction_prob.append(round(cellphone_prob[np.argmax(cellphone_prob)],2))
+                        book_class = book_model.predict(interactionX)[0]
+                        book_prob = book_model.predict_proba(interactionX)[0]
+                        if (book_class!="None"):
+                            interaction_class.append(book_class)
+                            interaction_prob.append(round(book_prob[np.argmax(book_prob)],2))
+                        keyboard_class = keyboard_model.predict(interactionX)[0]
+                        keyboard_prob = keyboard_model.predict_proba(interactionX)[0]
+                        if (keyboard_class!="None"):
+                            interaction_class.append(keyboard_class)
+                            interaction_prob.append(round(keyboard_prob[np.argmax(keyboard_prob)],2))
+                        bottle_class = bottle_model.predict(interactionX)[0]
+                        bottle_prob = bottle_model.predict_proba(interactionX)[0]
+                        if (bottle_class!="None"):
+                            interaction_class.append(bottle_class)
+                            interaction_prob.append(round(bottle_prob[np.argmax(bottle_prob)],2))
+                        if(interaction_prob):
+                            interaction_prob_all=max(interaction_prob)
+                            interaction_class_all=interaction_class[interaction_prob.index(max(interaction_prob))]
+                    except:
+                        pass
+                    # expression
+                    try:
+                        pose_row = list(np.array(
+                            [[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in pose]).flatten())
+                        face = results.face_landmarks.landmark
+                        face_row = list(np.array(
+                            [[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in face]).flatten())
+                        expression_row = pose_row+face_row
+                        eX = pd.DataFrame([expression_row])
+                        expression_class = expression_model.predict(eX)[0]
+                        expression_prob = expression_model.predict_proba(eX)[0]
+                    except:
+                        pass
+                    # draw results
+                    cv2.circle(copy_image, right_index, 80, (0, 255, 0), -1)
+                    cv2.circle(copy_image, left_index, 80, (0, 255, 0), -1)
 
-                    cv2.putText(im0, 'Action'
-                                , (155,22+120), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
-                    cv2.putText(im0, body_language_class2
-                                , (150,90+120), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 3, cv2.LINE_AA)
+                    mat_img = cv2.addWeighted(copy_image, 0.4, im0, 0.6, 0)
+                    mat_img = cv2.copyMakeBorder(
+                        mat_img, 260, 0, 0, 0, cv2.BORDER_CONSTANT, value=[245, 117, 16])
 
-                    # Display Probability
-                    cv2.putText(im0, 'Probability'
-                                , (15,22+120), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
-                    cv2.putText(im0, str(round(body_language_prob2[np.argmax(body_language_prob2)],2))
-                                , (10,90+120), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 3, cv2.LINE_AA)
-                    # im0s= cv2.resize(im0, dsize=None, fx=0.5, fy=0.5)
+                    cv2.putText(mat_img, 'Action', (15, 22+120),
+                                cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
+                    cv2.putText(mat_img, action_class, (10, 90+120),
+                                cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 3, cv2.LINE_AA)
 
-                    cv2.imshow('mpYolo', im0)
-                    
+                    cv2.putText(mat_img, 'Expression', (15, 22),
+                                cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
+                    cv2.putText(mat_img, expression_class, (
+                        10, 90), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 3, cv2.LINE_AA)
 
-                    # if(personz!=0):
-                    #     sc.send(bytes(f'{person1.coords},  {person1.action},  {person1.prob}@', 'utf-8'))
-                        # cv2.waitKey(1)
-                        # cv2.waitKey(1)  # 1 millisecond
-                        # person1 = Person(hand_gesture,body_language_class,pointing)
-                        # print(person1.hand_gesture,person1.expression,person1.pointing)
-                #hrcode
+                    cv2.putText(mat_img, 'Gesture', (215, 22),
+                                cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
+                    cv2.putText(mat_img, hand_gesture, (
+                        210, 90), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 3, cv2.LINE_AA)
+
+                    cv2.putText(mat_img, 'Interaction', (215, 22+120),
+                                cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
+                    cv2.putText(mat_img, cellphone_class, (
+                        210, 90+120), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 3, cv2.LINE_AA)
+
+                    cv2.imshow('Mediapipe', mat_img)
 
                 # Save results (image with detections)
                 if save_img:
