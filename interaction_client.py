@@ -37,7 +37,7 @@ import socket
 
 import math
 sc = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-sc.connect(("172.31.137.15", 1235))
+sc.connect(("172.31.141.183", 1235))
 
 
 class Person:
@@ -356,7 +356,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         nosex_cm = round(0.026458333333333*nosex)
                         nosey = round(hval*pose[mp_holistic.PoseLandmark.NOSE.value].y)
                         nosey_cm = round(0.026458333333333*nosey)
-                        nosexreal=round(450*(wval-nosex)/wval)
+                        nosexreal=round(671*(wval-nosex)/wval)
                         personz = round(dataset.depth_frame.get_distance(nosex, nosey)*100)
                         coords =(nosexreal,nosey_cm,personz)
                         for i4 in range (len(pose_row)):
@@ -427,7 +427,8 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
 
                     person1 = Person(coords,body_language_class2,str(round(body_language_prob2[np.argmax(body_language_prob2)],2)))
 
-                    im0 = cv2.copyMakeBorder(im0, 260, 0, 0, 0, cv2.BORDER_CONSTANT, value=[245, 117, 16])
+                    # im0 = cv2.copyMakeBorder(im0, 260, 0, 0, 0, cv2.BORDER_CONSTANT, value=[245, 117, 16])
+                    im0 = cv2.copyMakeBorder(im0, 130, 0, 0, 0, cv2.BORDER_CONSTANT, value=[245, 117, 16])
                     # Get status box
                     # cv2.rectangle(im0, (0,0), (500, 60), (245, 117, 16), -1)
 
@@ -444,15 +445,15 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     #             , (10,90), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 3, cv2.LINE_AA)
 
                     cv2.putText(im0, 'Action'
-                                , (155,22+120), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
+                                , (155,22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
                     cv2.putText(im0, body_language_class2
-                                , (150,90+120), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 3, cv2.LINE_AA)
+                                , (150,90), cv2.FONT_HERSHEY_SIMPLEX, 1.4, (255, 255, 255), 3, cv2.LINE_AA)
 
                     # Display Probability
                     cv2.putText(im0, 'Probability'
-                                , (15,22+120), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
+                                , (15,22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
                     cv2.putText(im0, str(round(body_language_prob2[np.argmax(body_language_prob2)],2))
-                                , (10,90+120), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 3, cv2.LINE_AA)
+                                , (10,90), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 3, cv2.LINE_AA)
                     # im0s= cv2.resize(im0, dsize=None, fx=0.5, fy=0.5)
 
                     cv2.imshow('mpYolo', im0)

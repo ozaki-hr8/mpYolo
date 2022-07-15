@@ -44,8 +44,12 @@ mp_drawing = mp.solutions.drawing_utils
 mp_holistic =  mp.solutions.holistic
 
 
-with open('keyboard_3d.pkl', 'rb') as f:
+with open('cellphone_3d.pkl', 'rb') as f:
     model2 = pickle.load(f)
+    # cellphone_3d.pkl
+    # bottle_3d.pkl
+    # keyboard_3d.pkl
+    # book_3d.pkl
 with open('bottle_related.pkl', 'rb') as f3:
     model4 = pickle.load(f3)
 with open('book_related.pkl', 'rb') as f4:
@@ -263,12 +267,13 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                             hval = im0.shape[0]
                             wval = im0.shape[1]
 
-                            if obj == '66': #cell phone
+                            if obj == '67': #cell phone
                                 x = float(xyxy[0]) / wval
                                 y = float(xyxy[1]) / hval
                                 w = float(xyxy[2] - xyxy[0]) / wval
                                 h = float(xyxy[3] - xyxy[1]) / hval
                                 z = round(dataset.depth_frame.get_distance(round(wval*(x+w/2)), round(hval*(y+h/2)))*100)
+                                #73 book 66 key 39 bottle
                             if obj == '10': #book
                                 x2 = float(xyxy[0]) / wval
                                 y2 = float(xyxy[1]) / hval
@@ -427,16 +432,16 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     # cv2.rectangle(im0, (0,0), (500, 60), (245, 117, 16), -1)
 
                     # Display Class
-                    # cv2.putText(im0, 'Interaction'
-                    #             , (155,22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
-                    # cv2.putText(im0, body_language_class
-                    #             , (150,90), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 3, cv2.LINE_AA)
+                    cv2.putText(im0, 'Interaction'
+                                , (155,22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
+                    cv2.putText(im0, body_language_class
+                                , (150,90), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 3, cv2.LINE_AA)
 
-                    # # Display Probability
-                    # cv2.putText(im0, 'Probability'
-                    #             , (15,22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
-                    # cv2.putText(im0, str(round(body_language_prob[np.argmax(body_language_prob)],2))
-                    #             , (10,90), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 3, cv2.LINE_AA)
+                    # Display Probability
+                    cv2.putText(im0, 'Probability'
+                                , (15,22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
+                    cv2.putText(im0, str(round(body_language_prob[np.argmax(body_language_prob)],2))
+                                , (10,90), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 3, cv2.LINE_AA)
 
                     # cv2.putText(im0, 'Action'
                     #             , (155,22+120), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
@@ -449,17 +454,17 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     # cv2.putText(im0, str(round(body_language_prob2[np.argmax(body_language_prob2)],2))
                     #             , (10,90+120), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 3, cv2.LINE_AA)
 
-                    cv2.putText(im0, 'Action'
-                                , (155,22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
-                    cv2.putText(im0, body_language_class2
-                                , (150,90), cv2.FONT_HERSHEY_SIMPLEX, 1.4, (255, 255, 255), 3, cv2.LINE_AA)
+                    # cv2.putText(im0, 'Action'
+                    #             , (155,22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
+                    # cv2.putText(im0, body_language_class2
+                    #             , (150,90), cv2.FONT_HERSHEY_SIMPLEX, 1.4, (255, 255, 255), 3, cv2.LINE_AA)
 
-                    # Display Probability
-                    cv2.putText(im0, 'Probability'
-                                , (15,22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
-                    cv2.putText(im0, str(round(body_language_prob2[np.argmax(body_language_prob2)],2))
-                                , (10,90), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 3, cv2.LINE_AA)
-                    # im0s= cv2.resize(im0, dsize=None, fx=0.5, fy=0.5)
+                    # # Display Probability
+                    # cv2.putText(im0, 'Probability'
+                    #             , (15,22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
+                    # cv2.putText(im0, str(round(body_language_prob2[np.argmax(body_language_prob2)],2))
+                    #             , (10,90), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 3, cv2.LINE_AA)
+                    # # im0s= cv2.resize(im0, dsize=None, fx=0.5, fy=0.5)
 
                     cv2.imshow('mpYolo', im0)
                         # cv2.waitKey(1)  # 1 millisecond
