@@ -19,7 +19,7 @@ FILE = Path(__file__).absolute()
 sys.path.append(FILE.parents[0].as_posix())  # add yolov5/ to path
 
 from models.experimental import attempt_load
-from utils.datasets_mp import LoadStreams, LoadImages
+from utils.datasets import LoadStreams, LoadImages
 from utils.general import check_img_size, check_requirements, check_imshow, colorstr, non_max_suppression, \
     apply_classifier, scale_coords, xyxy2xywh, strip_optimizer, set_logging, increment_path, save_one_box
 from utils.plots import colors, plot_one_box
@@ -30,7 +30,6 @@ import mediapipe as mp
 import numpy as np
 import os
 
-import csv
 import pickle
 import pandas as pd
 
@@ -42,8 +41,6 @@ class Person:
         self.hand_gesture = hand_gesture
         self.expression = expression
         self.pointing = pointing
-
-hand_gesture =None
 
 def calculate_angle(a,b,c):
     a=np.array(a)
@@ -267,7 +264,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                 model2 = pickle.load(f)
 
             with mp_holistic.Holistic(min_detection_confidence=0.5, min_tracking_confidence=0.5) as holistic:
-                hand_gesture = "Up"
+                hand_gesture = "Down"
                 body_language_class = "None"
                 pointing= "None"
                 nosex =0
@@ -317,38 +314,17 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         pose = results.pose_landmarks.landmark
                         pose_row = list(np.array([[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in pose]).flatten())
 
-                        # Extract Face landmarks
                         face = results.face_landmarks.landmark
                         face_row = list(np.array([[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in face]).flatten())
 
-                        # Concate rows
+
                         row = pose_row+face_row
-                        # Make Detections
+                
                         X = pd.DataFrame([row])
                         body_language_class = model2.predict(X)[0]
                         body_language_prob = model2.predict_proba(X)[0]
 
-                        # Grab ear coords
-                        coords = tuple(np.multiply(
-                                        np.array(
-                                            (results.pose_landmarks.landmark[mp_holistic.PoseLandmark.LEFT_EAR].x,
-                                             results.pose_landmarks.landmark[mp_holistic.PoseLandmark.LEFT_EAR].y))
-                                    , [640,480]).astype(int))
-
-                        # cv2.rectangle(im0,
-                        #               (coords[0], coords[1]+5),
-                        #               (coords[0]+len(body_language_class)*20, coords[1]-30),
-                        #               (245, 117, 16), -1)
-                        # cv2.putText(im0, body_language_class, coords,
-                        #             cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2, cv2.LINE_AA)
-
-                        # Get status box
-
-                        # cv2.rectangle(im0, (0,0), (250, 60), (245, 117, 16), -1)
-
-                        # Display Class
                         landmarks = results.right_hand_landmarks.landmark
-                        index_finger_tip = [landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x,landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y]
                         # debug
                         # print(landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x,landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y)
                         # print(float(x),float(x)+float(w),float(y),float(y)+float(h))
@@ -365,12 +341,6 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     hval = im0.shape[0]
                     wval = im0.shape[1]
                     cv2.rectangle(im0,(wval-200,0),(wval,400),(245,117,16),-1)
-                    # cv2.putText(im0,'REPS',(15,12),
-                    #             cv2.FONT_HERSHEY_SIMPLEX,0.5,(0,0,0),1,cv2.LINE_AA)
-                    # cv2.putText(im0,str(counter),
-                    #             (10,60),
-                    #             cv2.FONT_HERSHEY_SIMPLEX,2,(255,255,255),2,cv2.LINE_AA)
-
                     cv2.putText(im0,'Coords',(wval-135,20),cv2.FONT_HERSHEY_SIMPLEX,0.5,(0,0,0),1,cv2.LINE_AA)
                     cv2.putText(im0,str(nosex),(wval-190,50),cv2.FONT_HERSHEY_SIMPLEX,0.5,(255,255,255),2,cv2.LINE_AA)
                     cv2.putText(im0,str(nosey),(wval-190,80),cv2.FONT_HERSHEY_SIMPLEX,0.5,(255,255,255),2,cv2.LINE_AA)
@@ -379,17 +349,9 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     cv2.putText(im0,hand_gesture,(wval-190,160),cv2.FONT_HERSHEY_SIMPLEX,2,(255,255,255),2,cv2.LINE_AA)
                     cv2.putText(im0, 'Expression', (wval-135,200), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 1, cv2.LINE_AA)
                     cv2.putText(im0, body_language_class, (wval-190,250), cv2.FONT_HERSHEY_SIMPLEX, 2, (255, 255, 255), 2, cv2.LINE_AA)
-
-
-                    # Display Probability
-                    # cv2.putText(im0, 'PROB', (wval-175,80), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 1, cv2.LINE_AA)
-                    # cv2.putText(im0, str(round(body_language_prob[np.argmax(body_language_prob)],2)), (wval-175,120), cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2, cv2.LINE_AA)
-
                     cv2.putText(im0, 'Pointing', (wval-135,290), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 1, cv2.LINE_AA)
                     cv2.putText(im0,pointing,(wval-190,340),cv2.FONT_HERSHEY_SIMPLEX,2,(255,255,255),2,cv2.LINE_AA)
-                    # mp_drawing.draw_landmarks(im0, results.pose_landmarks, mp_holistic.POSE_CONNECTIONS,
-                    #                         mp_drawing.DrawingSpec(color=(245,117,66), thickness=2, circle_radius=2),
-                    #                         mp_drawing.DrawingSpec(color=(245,66,230), thickness=2, circle_radius=2))
+
                     cv2.imshow('mpYolo', im0)
                     # cv2.waitKey(1)  # 1 millisecond
                     person1 = Person(hand_gesture,body_language_class,pointing)
