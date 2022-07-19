@@ -7,8 +7,6 @@ Method of using mediapipe in conjunction with yolov5 on RealSense D435 / Some ap
 
 detect_rst.py　search.py （index.html)
 
-※以下mediapipeの仕様変更に基づくコード修正版(ub付きファイル)
-
 **骨格情報と物体認識の紐付け**
 
 detect_mp.py
@@ -43,7 +41,7 @@ detect_drawing_rs_reverse.py　dataset_rs.py
 
 **mpの認識情報及び物体とのインタラクション認識の検索，通知**
 
-detect_itg_rst_ub.py detect_drawing_rs_rst.py　result_itg.csv search_itg.py
+detect_itg_rst_ub.py(2次元) detect_drawing_rs_rst.py(3次元)　result_itg.csv search_itg.py
 
 **学習用クライアント・サーバシステム**
 
