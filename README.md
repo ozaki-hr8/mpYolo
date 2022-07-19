@@ -71,6 +71,14 @@ interaction_allprint.py(全model結果表示) interaction.py(認識精度に応�
 
 interaction_server.py interaction_clients.py dataset_rs.py
 
+**ターゲット物体推定**
+
+estimateTarget.py dataset_rs.py
+
+**人の認識情報統合統合**
+
+sii2023.py dataset_rs.py
+
 **Requirements**
 
 conda install pip (sudo apt install python3-pip)
