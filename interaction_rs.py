@@ -301,12 +301,6 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                 # Stream results
 
                 #hrcode
-                # with open('body_language_ub2.pkl', 'rb') as f:
-                #     model2 = pickle.load(f)
-
-
-
-
                 body_language_class = "None"
                 body_language_prob = (0,0,0)
                 body_language_class2 = "None"
@@ -383,53 +377,13 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         X2 =pd.DataFrame([rowp])
                         body_language_class= model2.predict(X)[0]
                         body_language_prob = model2.predict_proba(X)[0]
-                        # if(body_language_class!="None"):
-                            # body_class.append(model2.predict(X)[0])
-                            # body_prob.append(round(body_language_prob[np.argmax(body_language_prob)],2))
+
                         body_language_class2 = model3.predict(X2)[0]
-
                         body_language_prob2 = model3.predict_proba(X2)[0]
-
-
-                        # body_language_class3 = model4.predict(X4)[0]
-                        #
-                        # body_language_prob3 = model4.predict_proba(X4)[0]
-                        # if(body_language_class3!="None"):
-                        #     body_class.append(model4.predict(X4)[0])
-                        #     body_prob.append(round(body_language_prob3[np.argmax(body_language_prob3)],2))
-                        # body_language_class4 = model5.predict(X3)[0]
-                        #
-                        # body_language_prob4 = model5.predict_proba(X3)[0]
-                        # if(body_language_class4!="None"):
-                        #     body_class.append(model5.predict(X3)[0])
-                        #     body_prob.append(round(body_language_prob4[np.argmax(body_language_prob4)],2))
-                        # # print("b")
-                        # print(body_class, body_prob)
-                        # if(body_class):
-                        #     body_language_prob_all=max(body_prob)
-                        #     body_language_class_all=body_class[body_prob.index(max(body_prob))]
-                        #
-                        # #3d coords of users
-                        # nosex = round(wval*pose[mp_holistic.PoseLandmark.NOSE.value].x)
-                        # nosex_cm = round(0.026458333333333*nosex)
-                        # nosey = round(hval*pose[mp_holistic.PoseLandmark.NOSE.value].y)
-                        # nosey_cm = round(0.026458333333333*nosey)
-                        # nosez = round(dataset.depth_frame.get_distance(nosex, nosey)*100)
-                        # nosexreal=round(450*(wval-nosex)/wval)
-                        # coords =(nosexreal,nosey_cm,nosez)
-                        # # print(coords)
-                        # print(nosez,z4)
-
-
-
                     except:
                         pass
 
-
-                    # im0 = cv2.copyMakeBorder(im0, 260, 0, 0, 0, cv2.BORDER_CONSTANT, value=[245, 117, 16])
                     im0 = cv2.copyMakeBorder(im0, 130, 0, 0, 0, cv2.BORDER_CONSTANT, value=[245, 117, 16])
-                    # Get status box
-                    # cv2.rectangle(im0, (0,0), (500, 60), (245, 117, 16), -1)
 
                     # Display Class
                     cv2.putText(im0, 'Interaction'
@@ -443,33 +397,8 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     cv2.putText(im0, str(round(body_language_prob[np.argmax(body_language_prob)],2))
                                 , (10,90), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 3, cv2.LINE_AA)
 
-                    # cv2.putText(im0, 'Action'
-                    #             , (155,22+120), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
-                    # cv2.putText(im0, body_language_class2
-                    #             , (150,90+120), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 3, cv2.LINE_AA)
-
-                    # # Display Probability
-                    # cv2.putText(im0, 'Probability'
-                    #             , (15,22+120), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
-                    # cv2.putText(im0, str(round(body_language_prob2[np.argmax(body_language_prob2)],2))
-                    #             , (10,90+120), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 3, cv2.LINE_AA)
-
-                    # cv2.putText(im0, 'Action'
-                    #             , (155,22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
-                    # cv2.putText(im0, body_language_class2
-                    #             , (150,90), cv2.FONT_HERSHEY_SIMPLEX, 1.4, (255, 255, 255), 3, cv2.LINE_AA)
-
-                    # # Display Probability
-                    # cv2.putText(im0, 'Probability'
-                    #             , (15,22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
-                    # cv2.putText(im0, str(round(body_language_prob2[np.argmax(body_language_prob2)],2))
-                    #             , (10,90), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 3, cv2.LINE_AA)
-                    # # im0s= cv2.resize(im0, dsize=None, fx=0.5, fy=0.5)
-
                     cv2.imshow('mpYolo', im0)
                         # cv2.waitKey(1)  # 1 millisecond
-                        # person1 = Person(hand_gesture,body_language_class,pointing)
-                        # print(person1.hand_gesture,person1.expression,person1.pointing)
                 #hrcode
 
                 # Save results (image with detections)

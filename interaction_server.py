@@ -22,15 +22,9 @@ def loop_handler(connection, address):
         msg = connection.recv(1000)
         humanState = msg.decode("utf-8")
         address2 = address[0]
-        # print(humanState)
 
 # 環境地図に人の状態を反映
-
-
 def ip():
-    # ispaceImg = cv2.imread("ispace.png")
-    
-    
     while True:
         action1, action2, nosex1, nosex2, nosez1, nosez2, prob1, prob2 = "None", "None", 0, 0, 0, 0, 0, 0
         
@@ -38,7 +32,6 @@ def ip():
         if(humanState == None):
             continue
         ispaceImg = cv2.imread("ispace_frontier.png")
-        # ispaceImg = ispaceImg.copy()
         humanState1 = humanState.split('@')[0]  # d
         print(humanState1)
         coords, action, prob = humanState1.split(',  ')
@@ -47,8 +40,6 @@ def ip():
         nosex = int(nosex)
         nosez = int(nosez)
         if(address2 == '172.31.137.48'):  # hr1からの通信
-            # cv2.circle(ispaceImg, (nosex+60, nosez), 10, (255, 0, 0), -1)
-            # cv2.putText(ispaceImg, action, (nosex+70, nosez-10),cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 2, cv2.LINE_AA)
             action1 = action
             nosex1, nosez1 = nosex, nosez
             prob1 = prob
@@ -56,8 +47,6 @@ def ip():
             action2 = action
             nosex2, nosez2 = nosex, nosez
             prob2 = prob
-            # cv2.circle(ispaceImg, (nosex+395, nosez), 10, (0, 255, 0), -1)
-            # cv2.putText(ispaceImg, action, (nosex+405, nosez-10),cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 2, cv2.LINE_AA)
         else:
             continue
         #認識補完
@@ -102,5 +91,4 @@ while True:
     if(numclients == maxclients):
         break
 
-# if __name__ == "__main__":
 ip()

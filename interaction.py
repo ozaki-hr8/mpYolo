@@ -52,26 +52,6 @@ with open('pkl/book_related.pkl', 'rb') as f4:
     model5 = pickle.load(f4)
 with open('pkl/action.pkl', 'rb') as f2:
     model3 = pickle.load(f2)
-
-# class Person:
-#     def __init__(self, hand_gesture,expression,pointing):
-#         self.hand_gesture = hand_gesture
-#         self.expression = expression
-#         self.pointing = pointing
-#
-# hand_gesture =None
-#
-# def calculate_angle(a,b,c):
-#     a=np.array(a)
-#     b=np.array(b)
-#     c=np.array(c)
-#
-#     radians = np.arctan2(c[1]-b[1], c[0]-b[0]) - np.arctan2(a[1]-b[1], a[0]-b[0])
-#     angle = np.abs(radians*180.0/np.pi)
-#
-#     if angle >180.0:
-#         angle =360-angle
-#     return angle
 #hrcode
 
 @torch.no_grad()
@@ -290,12 +270,6 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                 # Stream results
 
                 #hrcode
-                # with open('body_language_ub2.pkl', 'rb') as f:
-                #     model2 = pickle.load(f)
-
-
-
-
                 body_language_class = "None"
                 body_language_prob = (0,0,0)
                 body_language_class2 = "None"
@@ -352,45 +326,36 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         X3 = pd.DataFrame([row2])
                         X4 = pd.DataFrame([row4])
                         X2 =pd.DataFrame([pose_row])
+
                         body_language_class= model2.predict(X)[0]
                         body_language_prob = model2.predict_proba(X)[0]
                         if(body_language_class!="None"):
                             body_class.append(model2.predict(X)[0])
                             body_prob.append(round(body_language_prob[np.argmax(body_language_prob)],2))
                         
-
-
                         body_language_class3 = model4.predict(X4)[0]
-
                         body_language_prob3 = model4.predict_proba(X4)[0]
                         if(body_language_class3!="None"):
                             body_class.append(model4.predict(X4)[0])
                             body_prob.append(round(body_language_prob3[np.argmax(body_language_prob3)],2))
-                        body_language_class4 = model5.predict(X3)[0]
 
+                        body_language_class4 = model5.predict(X3)[0]
                         body_language_prob4 = model5.predict_proba(X3)[0]
                         if(body_language_class4!="None"):
                             body_class.append(model5.predict(X3)[0])
                             body_prob.append(round(body_language_prob4[np.argmax(body_language_prob4)],2))
-                        # print("b")
-                        print(body_class, body_prob)
+                        # print(body_class, body_prob)
                         if(body_class):
                             body_language_prob_all=max(body_prob)
                             body_language_class_all=body_class[body_prob.index(max(body_prob))]
+
                         body_language_class2 = model3.predict(X2)[0]
-
                         body_language_prob2 = model3.predict_proba(X2)[0]
-
-                    # Grab ear coords
-
-
                     except:
                         pass
 
 
                     im0 = cv2.copyMakeBorder(im0, 260, 0, 0, 0, cv2.BORDER_CONSTANT, value=[245, 117, 16])
-                    # Get status box
-                    # cv2.rectangle(im0, (0,0), (500, 60), (245, 117, 16), -1)
 
                     # Display Class
                     cv2.putText(im0, 'Interaction'
@@ -414,12 +379,9 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                                 , (15,22+120), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
                     cv2.putText(im0, str(round(body_language_prob2[np.argmax(body_language_prob2)],2))
                                 , (10,90+120), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 3, cv2.LINE_AA)
-                    # im0s= cv2.resize(im0, dsize=None, fx=0.5, fy=0.5)
 
                     cv2.imshow('mpYolo', im0)
                         # cv2.waitKey(1)  # 1 millisecond
-                        # person1 = Person(hand_gesture,body_language_class,pointing)
-                        # print(person1.hand_gesture,person1.expression,person1.pointing)
                 #hrcode
 
                 # Save results (image with detections)
