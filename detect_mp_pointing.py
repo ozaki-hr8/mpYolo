@@ -249,7 +249,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     im0 =cv2.cvtColor(im0, cv2.COLOR_BGR2RGB)
                     results = holistic.process(im0)
                     im0 = cv2.cvtColor(im0, cv2.COLOR_RGB2BGR)
-                    mp_drawing.draw_landmarks(im0,results.face_landmarks, mp_holistic.FACE_CONNECTIONS,
+                    mp_drawing.draw_landmarks(im0,results.face_landmarks, mp_holistic.FACEMESH_TESSELATION,
                                             mp_drawing.DrawingSpec(color=(80,0,0),thickness=2,circle_radius=1),
                                             mp_drawing.DrawingSpec(color=(80,256,121),thickness=2,circle_radius=1)
                                             )

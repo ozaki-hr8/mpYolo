@@ -222,7 +222,8 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
             # Second-stage classifier (optional)
             if classify:
                 pred = apply_classifier(pred, modelc, img, im0s)
-
+            objx_list=list()
+            obj_list=list()
             # Process predictions
             for i, det in enumerate(pred):  # detections per image
                 x=y=w=h=z=0
@@ -260,28 +261,33 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                             rst = ('%g ' * len(line)).rstrip() % line + '\n'
                             rstlist = rst.split()
                             obj = rstlist[0]
-                            # print(rstlist)
+                            obj_list.append(rstlist[0])
+                            objx_list.append(rstlist[1])
+                            
                             hval = im0.shape[0]
                             wval = im0.shape[1]
 
-                            if obj == '67': #cell phone
+                            if obj == '67':  # cell phone
                                 x = float(xyxy[0]) / wval
                                 y = float(xyxy[1]) / hval
                                 w = float(xyxy[2] - xyxy[0]) / wval
                                 h = float(xyxy[3] - xyxy[1]) / hval
-                                z = round(dataset.depth_frame.get_distance(round(wval*(x+w/2)), round(hval*(y+h/2)))*100)
-                            if obj == '73': #book
+                                z = round(dataset.depth_frame.get_distance(
+                                    round(wval*(x+w/2)), round(hval*(y+h/2)))*100)
+                            if obj == '73':  # book
                                 x2 = float(xyxy[0]) / wval
                                 y2 = float(xyxy[1]) / hval
                                 w2 = float(xyxy[2] - xyxy[0]) / wval
                                 h2 = float(xyxy[3] - xyxy[1]) / hval
-                                z2 = round(dataset.depth_frame.get_distance(round(wval*(x2+w2/2)), round(hval*(y2+h2/2)))*100)
-                            if obj == '39': #cup
+                                z2 = round(dataset.depth_frame.get_distance(
+                                    round(wval*(x2+w2/2)), round(hval*(y2+h2/2)))*100)
+                            if obj == '39':  # bottle
                                 x4 = float(xyxy[0]) / wval
                                 y4 = float(xyxy[1]) / hval
                                 w4 = float(xyxy[2] - xyxy[0]) / wval
                                 h4 = float(xyxy[3] - xyxy[1]) / hval
-                                z4 = round(dataset.depth_frame.get_distance(round(wval*(x4+w4/2)), round(hval*(y4+h4/2)))*100)
+                                z4 = round(dataset.depth_frame.get_distance(
+                                    round(wval*(x4+w4/2)), round(hval*(y4+h4/2)))*100)
                             #hrcode
 
                         if save_img or save_crop or view_img:  # Add bbox to image
@@ -361,6 +367,10 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                             pose[mp_holistic.PoseLandmark.RIGHT_INDEX.value].y*hval))
                         left_index = (round(pose[mp_holistic.PoseLandmark.LEFT_INDEX.value].x*wval), round(
                             pose[mp_holistic.PoseLandmark.LEFT_INDEX.value].y*hval))
+                        objx_list = [i for i in objx_list if round(pose[mp_holistic.PoseLandmark.RIGHT_INDEX.value].x*wval)-60 < round(
+                            float(i)*wval) < round(pose[mp_holistic.PoseLandmark.RIGHT_INDEX.value].x*wval)+60]
+                        objx_list = objx_list.pop(obj_list.index('0'))
+                        print([s for s in obj_list if s != '0'])
                     except:
                         pass
                     # action prediction
