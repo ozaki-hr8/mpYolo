@@ -53,7 +53,11 @@ training.py training_diff.py(別の検証データでの精度表示)
 
 **Action学習**
 
-action_init.py action_3d_pre.py training_diff.py(別の検証データでの精度表示)
+action_init.py action_pre.py
+
+**Interaction学習**
+
+interaction_init.py interaction_pre.py
 
 **3次元でのインタラクション認識(22/3/11更新なし)**
 
