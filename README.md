@@ -29,13 +29,13 @@ detect_itg_rs.py dataset_rs.py body_language_ub2.pkl
 
 detect_mp_rs.py dataset_rs.py
 
-**2次元での認識情報の環境地図反映**
+**2次元での認識情報の環境地図反映(携帯のトラッキング)**
 
-detect_drawing.py　dataset_mp.py
+detect_drawing.py
 
 **3次元での認識情報の環境地図反映**
 
-detect_drawing_rs.py　dataset_rs.py
+detect_drawing_rs.py dataset_rs.py
 
 **環境地図逆ver**
 
