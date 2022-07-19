@@ -51,6 +51,10 @@ server.py clients.py dataset_rs.py
 
 test.py
 
+**モデル学習用ファイル**
+
+training.py training_diff.py(別の検証データでの精度表示)
+
 **3次元でのインタラクション認識(22/3/11更新なし)**
 
 detect_mp_rs_itr.py
