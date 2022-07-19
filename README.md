@@ -59,17 +59,17 @@ action_init.py action_pre.py
 
 interaction_init.py interaction_pre.py
 
-**3次元でのインタラクション認識(22/3/11更新なし)**
+**3次元でのインタラクション認識**
 
-detect_mp_rs_itr.py
+interaction_rs.py 
 
 **2次元でのインタラクション認識**
 
-interaction.py datasets_mp2.py
+interaction_allprint.py(全model結果表示) interaction.py(認識精度に応じた出力)
 
-**2次元でのインタラクション認識(全モデル統合版)**
+**インタラクションクライアント・サーバシステム**
 
-interaction2.py datasets_mp2.py
+interaction_server.py interaction_clients.py dataset_rs.py
 
 **Requirements**
 
