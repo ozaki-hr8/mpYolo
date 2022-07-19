@@ -426,150 +426,8 @@ class LoadRealSense:  # Stream from Intel RealSense D435
     def __len__(self):
         return len(self.sources)  # 1E12 frames = 32 streams at 30 FPS for 30 years
 
-class LoadRealSense2:  # Stream from Intel RealSense D435
-
-    def __init__(self, sources='streams.txt', img_size=640, width='640', height='480', fps='30', stride=32, auto=True):
-        self.mode = 'stream'
-        self.img_size = img_size
-        self.stride = stride
-
-        if os.path.isfile(sources):
-            with open(sources, 'r') as f:
-                sources = [x.strip() for x in f.read().strip().splitlines() if len(x.strip())]
-        else:
-            sources = [sources]
-        # n = len(sources)
-        # self.imgs, self.fps, self.frames, self.threads = [None] * n, [0] * n, [0] * n, [None] * n
-        self.fps = fps
-        self.imgs = [None]
-        self.sources = [clean_str(x) for x in sources]  # clean source names for later
-        self.auto = auto
-        self.width = '640'
-        self.height = '480'
-        self.depths = [None]
-        self.img_size = 640
-        self.half = False
-
-
-        # Setup
-        self.pipe = rs.pipeline()
-        self.cfg = rs.config()
-        self.cfg.enable_stream(rs.stream.depth, self.width, self.height, rs.format.z16, self.fps)
-        # self.cfg.enable_stream(rs.stream.color, self.width, self.height, rs.format.bgr8, self.fps)
-
-        # Start streaming
-        self.profile = self.pipe.start(self.cfg)
-        self.path = rs.pipeline_profile()
-
-        # check for common shapes
-        s = np.stack([letterbox(x, self.img_size, stride=self.stride, auto=self.auto)[0].shape for x in self.imgs], 0)  # shapes
-        self.rect = np.unique(s, axis=0).shape[0] == 1  # rect inference if all shapes equal
-        if not self.rect:
-            print('WARNING: Different stream shapes detected. For optimal performance supply similarly-shaped streams.')
-
-    #rscode
-    def update(self, i):
-        n, f, read = 0, self.frames[i], 1  # frame number, frame array, inference every 'read' frame
-        while n < f:
-    #rscode
-            #Wait for frames and get the data
-            n += 1
-
-            #rscode
-            self.frames = self.pipe.wait_for_frames()
-            self.depth_frame = self.frames.get_depth_frame()
-            self.color_frame = self.frames.get_color_frame()
-
-            #Wait until RGB and depth frames are synchronised
-            if not self.depth_frame or not self.color_frame:
-                continue
-            #get RGB data and convert it to numpy array
-            img0 = np.asanyarray(self.color_frame.get_data())
-            #print("ini image awal: " + str(np.shape(img0)))
-
-            #align + color depth -> for display purpose only
-            #udah di convert ke numpy array di def colorizing
-            depth0 = self.colorizing(self.aligned(self.frames))
-
-            # aligned depth -> for depth calculation
-            # udah di convert ke numpy array di def kedalaman
-            distance0 = self.kedalaman(self.frames)
-
-            #get depth_scale
-            depth_scale = self.scale(self.profile)
-
-            #Expand dimensi image biar jadi 4 dimensi (biar bisa masuk ke fungsi letterbox)
-            self.imgs = np.expand_dims(img0, axis=0)
-            #print("ini img expand: " + str(np.shape(self.imgs)))
-
-            #Kalo yang depth gaperlu, karena gaakan dimasukin ke YOLO
-            self.depths = depth0
-            self.distance = distance0
-            #rscode
-
-            time.sleep(1 / self.fps[i])  # wait time
-
-    #rscode
-    def scale(self, profile):
-        depth_scale = profile.get_device().first_depth_sensor().get_depth_scale()
-        return depth_scale
-
-    def kedalaman(self, frames):
-        self.align = rs.align(rs.stream.color)
-        frames = self.align.process(frames)
-        aligned_depth_frame = frames.get_depth_frame()
-        depth_real = np.asanyarray(aligned_depth_frame.get_data())
-        return depth_real
-
-    def aligned(self, frames):
-        self.align = rs.align(rs.stream.color)
-        frames = self.align.process(frames)
-        aligned_depth_frame = frames.get_depth_frame()
-        return aligned_depth_frame
-
-    def colorizing(self, aligned_depth_frame):
-        self.colorizer = rs.colorizer()
-        colorized_depth = np.asanyarray(self.colorizer.colorize(aligned_depth_frame).get_data())
-        return(colorized_depth)
-    #rscode
-
-    def __iter__(self):
-        self.count = -1
-        return self
-
-    def __next__(self):
-        self.count += 1
-        #rscode
-        self.rect, depth_scale = self.update()
-
-        depth = self.depths.copy()
-        distance = self.distance.copy()
-        #rscode
-
-        if not all(x.is_alive() for x in self.threads) or cv2.waitKey(1) == ord('q'):  # q to quit
-            cv2.destroyAllWindows()
-            raise StopIteration
-
-        # Letterbox
-        img0 = self.imgs.copy()
-        img = [letterbox(x, self.img_size, stride=self.stride, auto=self.rect and self.auto)[0] for x in img0]
-
-        # Stack
-        img = np.stack(img, 0)
-
-        # Convert
-        img = img[..., ::-1].transpose((0, 3, 1, 2))  # BGR to RGB, BHWC to BCHW
-        img = np.ascontiguousarray(img)
-        #rscode
-        return self.sources, depth, distance, depth_scale, img, img0, None
-        #rscode
-
-    def __len__(self):
-        return len(self.sources)  # 1E12 frames = 32 streams at 30 FPS for 30 years
-
 class LoadStreams:  # multiple IP or RTSP cameras
     def __init__(self, sources='streams.txt', img_size=640, stride=32, auto=True):
-
         self.mode = 'stream'
         self.img_size = img_size
         self.stride = stride
@@ -584,30 +442,26 @@ class LoadStreams:  # multiple IP or RTSP cameras
         self.imgs, self.fps, self.frames, self.threads = [None] * n, [0] * n, [0] * n, [None] * n
         self.sources = [clean_str(x) for x in sources]  # clean source names for later
         self.auto = auto
+        for i, s in enumerate(sources):  # index, source
+            # Start thread to read frames from video stream
+            print(f'{i + 1}/{n}: {s}... ', end='')
+            if 'youtube.com/' in s or 'youtu.be/' in s:  # if source is YouTube video
+                check_requirements(('pafy', 'youtube_dl'))
+                import pafy
+                s = pafy.new(s).getbest(preftype="mp4").url  # YouTube URL
+            s = eval(s) if s.isnumeric() else s  # i.e. s = '0' local webcam
+            cap = cv2.VideoCapture(s)
+            assert cap.isOpened(), f'Failed to open {s}'
+            w = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
+            h = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+            self.fps[i] = max(cap.get(cv2.CAP_PROP_FPS) % 100, 0) or 30.0  # 30 FPS fallback
+            self.frames[i] = max(int(cap.get(cv2.CAP_PROP_FRAME_COUNT)), 0) or float('inf')  # infinite stream fallback
 
-
-        self.fps = 10
-        self.imgs = [None]
-        self.depths = [None]
-        self.img_size = 416
-        self.half = False
-
-        # Setup
-        self.pipe = rs.pipeline()
-        frames = self.pipe.wait_for_frames()
-        depth_frame = frames.get_depth_frame()
-        self.profile = self.pipe.start(self.cfg)
-        self.path = rs.pipeline_profile()
-        self.width = depth_frame.get_width()
-        self.height = depth_frame.get_height()
-        self.cfg = rs.config()
-
-        self.cfg.enable_stream(rs.stream.depth, self.width, self.height, rs.format.z16, self.fps)
-        self.cfg.enable_stream(rs.stream.color, self.width, self.height, rs.format.bgr8, self.fps)
-
-        # Start streaming
-
-        print(self.path)
+            _, self.imgs[i] = cap.read()  # guarantee first frame
+            self.threads[i] = Thread(target=self.update, args=([i, cap]), daemon=True)
+            print(f" success ({self.frames[i]} frames {w}x{h} at {self.fps[i]:.2f} FPS)")
+            self.threads[i].start()
+        print('')  # newline
 
         # check for common shapes
         s = np.stack([letterbox(x, self.img_size, stride=self.stride, auto=self.auto)[0].shape for x in self.imgs], 0)  # shapes
@@ -618,37 +472,14 @@ class LoadStreams:  # multiple IP or RTSP cameras
     def update(self, i, cap):
         # Read stream `i` frames in daemon thread
         n, f, read = 0, self.frames[i], 1  # frame number, frame array, inference every 'read' frame
-        # while cap.isOpened() and n < f:
-        #     n += 1
-        #     # _, self.imgs[index] = cap.read()
-        #     cap.grab()
-        #     if n % read == 0:
-        #         success, im = cap.retrieve()
-        #         self.imgs[i] = im if success else self.imgs[i] * 0
-        #     time.sleep(1 / self.fps[i])  # wait time
-        while True:
-        # フレーム待ち
-            frames = pipeline.wait_for_frames()
-
-            #RGB
-            RGB_frame = frames.get_color_frame()
-            RGB_image = np.asanyarray(RGB_frame.get_data())
-
-            #depyh
-            depth_frame = frames.get_depth_frame()
-            self.width = depth_frame.get_width()
-            self.height = depth_frame.get_height()
-            depth_image = np.asanyarray(depth_frame.get_data())
-            depth_colormap = cv2.applyColorMap(cv2.convertScaleAbs(depth_image, alpha=0.08), cv2.COLORMAP_JET)
-
-
-            # 表示
-            images = np.hstack((RGB_image, depth_colormap))
-            cv2.namedWindow('RealSense', cv2.WINDOW_AUTOSIZE)
-            cv2.imshow('RealSense', images)
-            if cv2.waitKey(1) & 0xff == 27:#ESCで終了
-                cv2.destroyAllWindows()
-                break
+        while cap.isOpened() and n < f:
+            n += 1
+            # _, self.imgs[index] = cap.read()
+            cap.grab()
+            if n % read == 0:
+                success, im = cap.retrieve()
+                self.imgs[i] = im if success else self.imgs[i] * 0
+            time.sleep(1 / self.fps[i])  # wait time
 
     def __iter__(self):
         self.count = -1
@@ -681,7 +512,6 @@ def img2label_paths(img_paths):
     # Define label paths as a function of image paths
     sa, sb = os.sep + 'images' + os.sep, os.sep + 'labels' + os.sep  # /images/, /labels/ substrings
     return [sb.join(x.rsplit(sa, 1)).rsplit('.', 1)[0] + '.txt' for x in img_paths]
-
 
 
 class LoadImagesAndLabels(Dataset):  # for training/testing

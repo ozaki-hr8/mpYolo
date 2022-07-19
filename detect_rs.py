@@ -142,7 +142,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
     if pt and device.type != 'cpu':
         model(torch.zeros(1, 3, *imgsz).to(device).type_as(next(model.parameters())))  # run once
     t0 = time.time()
-    x,y,h,w=1,1,1,1
+    x,y,h,w=0,0,0,0
     for path, depth, distance, depth_scale, img, im0s, vid_cap in dataset:
 
         if onnx:
@@ -225,8 +225,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         rstlist = rst.split()
                         obj = rstlist[0]
                         # print(obj)
-                        hval = im0.shape[0]
-                        wval = im0.shape[1]
+                        
                         if obj == '67': #cell phone
                             x = float(xyxy[0])
                             y = float(xyxy[1])
@@ -250,7 +249,8 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
 
             # Stream results
             if view_img:
-
+                hval = im0.shape[0]
+                wval = im0.shape[1]
                 cv2.rectangle(im0,(wval-50,0),(wval,60),(245,117,16),-1)
                 cv2.putText(im0,'PhoneZ',(wval-50,20),cv2.FONT_HERSHEY_SIMPLEX,0.5,(0,0,0),1,cv2.LINE_AA)
                 cv2.putText(im0,f'{phone_depth}',(wval-50,50),cv2.FONT_HERSHEY_SIMPLEX,0.9,(255,255,255),2,cv2.LINE_AA)
@@ -273,8 +273,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                             w = int(vid_cap.get(cv2.CAP_PROP_FRAME_WIDTH))
                             h = int(vid_cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
                         else:  # stream
-                        #hrcode 30 to 10 7/28
-                            fps, w, h = 10, im0.shape[1], im0.shape[0]
+                            fps, w, h = 30, im0.shape[1], im0.shape[0]
                             save_path += '.mp4'
                         vid_writer[i] = cv2.VideoWriter(save_path, cv2.VideoWriter_fourcc(*'mp4v'), fps, (w, h))
                     vid_writer[i].write(im0)
