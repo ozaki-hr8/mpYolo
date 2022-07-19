@@ -76,7 +76,6 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
         model = attempt_load(weights, map_location=device)  # load FP32 model
         stride = int(model.stride.max())  # model stride
         names = model.module.names if hasattr(model, 'module') else model.names  # get class names
-        print (model.names.index("bottle"))
         if half:
             model.half()  # to FP16
         if classify:  # second-stage classifier
@@ -211,7 +210,6 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
 
             # Stream results
             if view_img:
-                print(model.names.index("bottle"))
                 cv2.imshow(str(p), im0)
                 cv2.waitKey(1)  # 1 millisecond
 
