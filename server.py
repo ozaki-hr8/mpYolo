@@ -1,6 +1,5 @@
 import cv2
 import socket
-import select;
 import threading
 from utils.torch_utils import select_device, load_classifier, time_sync
 s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
@@ -21,7 +20,6 @@ def loop_handler(connection, address):
 
 def ip():
     while True:
-
         if(person==None):
             continue
         im1 = cv2.imread("ispace_multi.png")
@@ -46,7 +44,6 @@ def ip():
         else:
             continue
         cv2.imshow('drawing',im1)
-
         cv2.waitKey(1)
 
 thread2 = threading.Thread(target=ip,daemon=True)

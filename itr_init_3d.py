@@ -2,8 +2,6 @@ import cv2
 import mediapipe as mp
 import numpy as np
 import csv
-import os
-
 
 mp_drawing = mp.solutions.drawing_utils
 mp_holistic =  mp.solutions.holistic
@@ -11,6 +9,7 @@ mp_holistic =  mp.solutions.holistic
 cap = cv2.VideoCapture(4)
 
 obj_info = ['objx','objy','objw','objh','objz']
+# obj_info = ['objx','objy','objw','objh']
 with mp_holistic.Holistic(min_detection_confidence=0.5, min_tracking_confidence=0.5) as holistic:
     while cap.isOpened():
         ret, frame = cap.read()
@@ -18,11 +17,8 @@ with mp_holistic.Holistic(min_detection_confidence=0.5, min_tracking_confidence=
         image =cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
         image.flags.writeable = False
 
-
         results = holistic.process(image)
         image = cv2.cvtColor(frame, cv2.COLOR_RGB2BGR)
-
-
 
         cv2.imshow('Mediapipe' ,image)
 
@@ -40,11 +36,9 @@ with mp_holistic.Holistic(min_detection_confidence=0.5, min_tracking_confidence=
             for val in range(1, num_coords+1):
                 landmarks += ['pose_series_x{}'.format(val), 'pose_series_y{}'.format(val), 'pose_series_z{}'.format(val), 'pose_series_v{}'.format(val)]
 
-
-            with open('book_3d.csv',mode='w' ,newline='') as f:
+            with open('csv/book_3d.csv',mode='w' ,newline='') as f:
                 csv_writer =csv.writer(f, delimiter=',',quotechar='"',quoting=csv.QUOTE_MINIMAL)
                 csv_writer.writerow(landmarks)
-
             break
 
 cap.release()
