@@ -21,7 +21,7 @@ detect_itg.py body_language_ub2.pkl：Personクラスの属性値として，han
 
 detect_rs.py dataset_rs.py
 
-**3次元でのインタラクション認識**
+**3次元でのインタラクション認識(bookのみ)**
 
 detect_itg_rs.py dataset_rs.py body_language_ub2.pkl
 
