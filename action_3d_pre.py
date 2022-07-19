@@ -34,48 +34,13 @@ import csv
 import pickle
 import pandas as pd
 
-import math
-
-def get_distance(x1, y1, x2, y2):
-    d = math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2)
-    return d
-
 mp_drawing = mp.solutions.drawing_utils
 mp_holistic =  mp.solutions.holistic
 
-#Book
-# class_name ="Holding Book"
-# class_name ="Reading Book"
 class_name ="Sitting"
 # class_name ="Standing"
 # class_name ="Walking"
 # class_name ="None"
-
-
-
-#Botttle
-# class_name ="None"
-# class_name ="Drinking"
-# class_name ="None"
-# class Person:
-#     def __init__(self, hand_gesture,expression,pointing):
-#         self.hand_gesture = hand_gesture
-#         self.expression = expression
-#         self.pointing = pointing
-#
-# hand_gesture =None
-#
-# def calculate_angle(a,b,c):
-#     a=np.array(a)
-#     b=np.array(b)
-#     c=np.array(c)
-#
-#     radians = np.arctan2(c[1]-b[1], c[0]-b[0]) - np.arctan2(a[1]-b[1], a[0]-b[0])
-#     angle = np.abs(radians*180.0/np.pi)
-#
-#     if angle >180.0:
-#         angle =360-angle
-#     return angle
 #hrcode
 
 @torch.no_grad()
@@ -228,10 +193,6 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
 
             # Process predictions
             for i, det in enumerate(pred):  # detections per image
-                x=y=w=h=z=0
-                x2=y2=w2=h2=z2=0
-                x3=y3=w3=h3=z3=0
-                x4=y4=w4=h4=z4=0
                 if webcam:  # batch_size >= 1
                     p, s, im0, frame = path[i], f'{i}: ', im0s[i].copy(), dataset.count
                 else:
@@ -259,36 +220,6 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                             line = (cls, *xywh, conf) if save_conf else (cls, *xywh)  # label format
                             with open(txt_path + '.txt', 'a') as f:
                                 f.write(('%g ' * len(line)).rstrip() % line + '\n')
-                            #hrcode
-                            rst = ('%g ' * len(line)).rstrip() % line + '\n'
-                            rstlist = rst.split()
-                            obj = rstlist[0]
-                            # print(rstlist)
-                            hval = im0.shape[0]
-                            wval = im0.shape[1]
-                            if obj == '67': #cell phone
-                                x = float(xyxy[0]) / wval
-                                y = float(xyxy[1]) / hval
-                                w = float(xyxy[2] - xyxy[0]) / wval
-                                h = float(xyxy[3] - xyxy[1]) / hval
-                                z = round(dataset.depth_frame.get_distance(round(wval*(x+w/2)), round(hval*(y+h/2)))*100)
-                            # if obj == '73': #book
-                            #     x = float(xyxy[0]) / wval
-                            #     y = float(xyxy[1]) / hval
-                            #     w = float(xyxy[2] - xyxy[0]) / wval
-                            #     h = float(xyxy[3] - xyxy[1]) / hval
-                            #     z = round(dataset.depth_frame.get_distance(round(wval*(x+w/2)), round(hval*(y+h/2)))*100)
-                            # if obj == '66': #keyboard
-                            #     x = float(xyxy[0]) / wval
-                            #     y = float(xyxy[1]) / hval
-                            #     w = float(xyxy[2] - xyxy[0]) / wval
-                            #     h3= float(xyxy[3] - xyxy[1]) / hval
-                            # if obj == '39': #bottle
-                            #     x = float(xyxy[0]) / wval
-                            #     y = float(xyxy[1]) / hval
-                            #     w = float(xyxy[2] - xyxy[0]) / wval
-                            #     h = float(xyxy[3] - xyxy[1]) / hval
-                            #hrcode
 
                         if save_img or save_crop or view_img:  # Add bbox to image
                             c = int(cls)  # integer class
@@ -303,16 +234,6 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                 # Stream results
 
                 #hrcode
-                # with open('body_language_ub2.pkl', 'rb') as f:
-                #     model2 = pickle.load(f)
-
-                # with mp_holistic.Holistic(min_detection_confidence=0.5, min_tracking_confidence=0.5) as holistic:
-                    # hand_gesture = "Up"
-                    # body_language_class = "None"
-                    # pointing= "None"
-                    # nosex =0
-                    # nosey =0
-
                 if view_img:
                     im0 =cv2.cvtColor(im0, cv2.COLOR_BGR2RGB)
                     results = holistic.process(im0)
@@ -324,34 +245,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     try:
                         hval = im0.shape[0]
                         wval = im0.shape[1]
-                        # shoulder = [landmarks2[mp_holistic.PoseLandmark.RIGHT_SHOULDER.value].x,landmarks2[mp_holistic.PoseLandmark.RIGHT_SHOULDER.value].y]
-                        # elbow = [landmarks2[mp_holistic.PoseLandmark.RIGHT_ELBOW.value].x,landmarks2[mp_holistic.PoseLandmark.RIGHT_ELBOW.value].y]
-                        # wrist = [landmarks2[mp_holistic.PoseLandmark.RIGHT_WRIST.value].x,landmarks2[mp_holistic.PoseLandmark.RIGHT_WRIST.value].y]
-                        #
-                        # nosex = landmarks2[mp_holistic.PoseLandmark.NOSE.value].x
-                        # nosey = landmarks2[mp_holistic.PoseLandmark.NOSE.value].y
-
-                        # angle = calculate_angle(shoulder, elbow, wrist)
-                        # cv2.putText(im0, str(angle),
-                        #                tuple(np.multiply(elbow, [640, 480]).astype(int)),
-                        #                cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 2, cv2.LINE_AA
-                        #                     )
-                        # if angle >100:
-                        #     hand_gesture = "Down"
-                        # if angle <35 and hand_gesture == "Down":
-                        #     hand_gesture = "Up"
-                        # obj_row=list(np.array([x, y, w, h,z]).flatten())
-                        # print(obj_row)
                         pose = results.pose_landmarks.landmark
-                        # print(wval,hval)
-                        # index_finger_tipx = pose[mp_holistic.PoseLandmark.RIGHT_INDEX.value].x
-                        # index_finger_tipy = pose[mp_holistic.PoseLandmark.RIGHT_INDEX.value].y
-                        # index_finger_tipx2 = pose[mp_holistic.PoseLandmark.LEFT_INDEX.value].x
-                        # index_finger_tipy2 = pose[mp_holistic.PoseLandmark.LEFT_INDEX.value].y
-                        # for landmark in pose:
-                        #     print(round(hval*landmark.y))
-                        # pose coords related by nose coords
-                        # pose_row = list(np.array([[landmark.x, landmark.y, dataset.depth_frame.get_distance(round(wval*landmark.x), round(hval*landmark.y)), landmark.visibility] for landmark in pose]).flatten())
                         pose_row = list(np.array([[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in pose]).flatten())
                         for rpi in range (4,132):
                             rpj=0 if rpi%4==0 else 1 if rpi%4==1 else 2 if rpi%4==2 else 3
@@ -359,41 +253,20 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                                 pose_row[rpi]=pose_row[rpj]-pose_row[rpi]
                         pose_row[0]=pose_row[1]=pose_row[2]=0
 
-                        # 3d distance of pose landmark and object central coords
-                        # distanceOP= list()
-                        # for landmark in pose:
-                        #     # pose_3d=np.array([landmark.x,landmark.y,dataset.depth_frame.get_distance(round(wval*landmark.x), round(hval*landmark.y))*100])
-                        #     pose_3d=np.array([landmark.x,landmark.y,landmark.z])
-                        #     object_3d=np.array([float(x+w/2), float(y+h/2),z])
-                        #     distanceOP.append(np.linalg.norm(pose_3d-object_3d))
-
                         nosex = round(wval*pose[mp_holistic.PoseLandmark.NOSE.value].x)
-                        # nosex_cm = round(0.026458333333333*nosex)
                         nosey = round(hval*pose[mp_holistic.PoseLandmark.NOSE.value].y)
-                        # nosey_cm = round(0.026458333333333*nosey)
                         personz = round(dataset.depth_frame.get_distance(nosex, nosey)*100)
-
-
-                        # d = get_distance(index_finger_tipx, index_finger_tipy,float(x+w/2), float(y+h/2))
-                        # d2 = get_distance(index_finger_tipx2, index_finger_tipy2, float(x+w/2), float(y+h/2))
-                        # objdist=list(np.array([d, d2]).flatten())
-                        # Extract Face landmarks
-                        # face = results.face_landmarks.landmark
-                        # face_row = list(np.array([[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in face]).flatten())
 
                         # distance from previous frame pose landmark
                         for i4 in range (len(pose_row)):
                             pose_series[i4]=pose_row[i4]-pose_row_pre[i4]
 
-                        # print('a')
-
                         pose_row_pre=pose_row
-                        # Concate rows
+
                         row = pose_row+[personz]+pose_series
                         row.insert(0,class_name)
 
-                        with open('action_3d.csv',mode='a' ,newline='') as f:
-                            # if(x!=0):
+                        with open('csv/action_3d.csv',mode='a' ,newline='') as f:
                             csv_writer =csv.writer(f, delimiter=',',quotechar='"',quoting=csv.QUOTE_MINIMAL)
                             csv_writer.writerow(row)
 
@@ -401,8 +274,6 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         pass
                     cv2.imshow('mpYolo', im0)
                         # cv2.waitKey(1)  # 1 millisecond
-                        # person1 = Person(hand_gesture,body_language_class,pointing)
-                        # print(person1.hand_gesture,person1.expression,person1.pointing)
                 #hrcode
 
                 # Save results (image with detections)
