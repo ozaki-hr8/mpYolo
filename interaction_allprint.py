@@ -28,9 +28,6 @@ from utils.torch_utils import select_device, load_classifier, time_sync
 #hrcode
 import mediapipe as mp
 import numpy as np
-import os
-
-import csv
 import pickle
 import pandas as pd
 
@@ -51,26 +48,6 @@ with open('pkl/keyboard2.pkl', 'rb') as f3:
     model4 = pickle.load(f3)
 with open('pkl/bottle.pkl', 'rb') as f4:
     model5 = pickle.load(f4)
-
-# class Person:
-#     def __init__(self, hand_gesture,expression,pointing):
-#         self.hand_gesture = hand_gesture
-#         self.expression = expression
-#         self.pointing = pointing
-#
-# hand_gesture =None
-#
-# def calculate_angle(a,b,c):
-#     a=np.array(a)
-#     b=np.array(b)
-#     c=np.array(c)
-#
-#     radians = np.arctan2(c[1]-b[1], c[0]-b[0]) - np.arctan2(a[1]-b[1], a[0]-b[0])
-#     angle = np.abs(radians*180.0/np.pi)
-#
-#     if angle >180.0:
-#         angle =360-angle
-#     return angle
 #hrcode
 
 @torch.no_grad()
@@ -293,12 +270,6 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                 # Stream results
 
                 #hrcode
-                # with open('body_language_ub2.pkl', 'rb') as f:
-                #     model2 = pickle.load(f)
-
-
-
-
                 body_language_class = "None"
                 body_language_class2 = "None"
                 body_language_class3 = "None"
@@ -315,18 +286,6 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     im0 =cv2.cvtColor(im0, cv2.COLOR_BGR2RGB)
                     results = holistic.process(im0)
                     im0 = cv2.cvtColor(im0, cv2.COLOR_RGB2BGR)
-                    # mp_drawing.draw_landmarks(im0,results.face_landmarks, mp_holistic.FACEMESH_TESSELATION,
-                    #                         mp_drawing.DrawingSpec(color=(80,0,0),thickness=2,circle_radius=1),
-                    #                         mp_drawing.DrawingSpec(color=(80,256,121),thickness=2,circle_radius=1)
-                    #                         )
-                    # mp_drawing.draw_landmarks(im0,results.right_hand_landmarks, mp_holistic.HAND_CONNECTIONS,
-                    #                         mp_drawing.DrawingSpec(color=(80,22,10),thickness=2,circle_radius=4),
-                    #                         mp_drawing.DrawingSpec(color=(80,44,121),thickness=2,circle_radius=2)
-                    #                         )
-                    # mp_drawing.draw_landmarks(im0,results.left_hand_landmarks, mp_holistic.HAND_CONNECTIONS,
-                    #                         mp_drawing.DrawingSpec(color=(121,22,76),thickness=2,circle_radius=4),
-                    #                         mp_drawing.DrawingSpec(color=(121,44,250),thickness=2,circle_radius=2)
-                    #                         )
                     mp_drawing.draw_landmarks(im0,results.pose_landmarks, mp_holistic.POSE_CONNECTIONS,
                                             mp_drawing.DrawingSpec(color=(245,117,66),thickness=2,circle_radius=4),
                                             mp_drawing.DrawingSpec(color=(245,66,230),thickness=2,circle_radius=2))
@@ -356,33 +315,26 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         row2 = pose_row+obj_row2+objdist2
                         row3 = pose_row+obj_row3+objdist3
                         row4 = pose_row+obj_row4+objdist4
-                        # print(row)
-                        # print("a")
+
                         X = pd.DataFrame([row])
                         X2 = pd.DataFrame([row2])
                         X3 = pd.DataFrame([row3])
                         X4 = pd.DataFrame([row4])
 
                         body_language_class = model3.predict(X)[0]
-
                         body_language_prob = model3.predict_proba(X)[0]
-                        # print("b")
-                        body_language_class2 = model2.predict(X2)[0]
 
+                        body_language_class2 = model2.predict(X2)[0]
                         body_language_prob2 = model2.predict_proba(X2)[0]
 
                         body_language_class3 = model4.predict(X3)[0]
-
                         body_language_prob3 = model4.predict_proba(X3)[0]
-                        body_language_class4 = model5.predict(X4)[0]
 
+                        body_language_class4 = model5.predict(X4)[0]
                         body_language_prob4 = model5.predict_proba(X4)[0]
+
                         print(body_language_class, body_language_prob)
                         print(body_language_class2, body_language_prob2)
-
-                        # Grab ear coords
-
-
                     except:
                         pass
 
@@ -390,9 +342,8 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     proh2=round(body_language_prob2[np.argmax(body_language_prob2)],2)
                     proh3=round(body_language_prob3[np.argmax(body_language_prob3)],2)
                     proh4=round(body_language_prob4[np.argmax(body_language_prob4)],2)
-                    # Get status box
-                    # cv2.rectangle(im0, (0,0), (350, 210), (245, 117, 16), -1)
-                    huhfj=50
+
+                    heightSetting=50
                     # Display Class
                     cv2.putText(im0, 'Interaction'
                                 , (155,22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
@@ -401,61 +352,40 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     # Display Probability
                     cv2.putText(im0, 'Probability'
                                 , (15,22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
-                # if((proh>0.5)and(body_language_class!="None")):
                     cv2.putText(im0, '[cellphone]'
-                                , (155,30+huhfj), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
+                                , (155,30+heightSetting), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
                     cv2.putText(im0, body_language_class
-                                , (150,90+huhfj), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 3, cv2.LINE_AA)
-
+                                , (150,90+heightSetting), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 3, cv2.LINE_AA)
                     cv2.putText(im0, str(round(body_language_prob[np.argmax(body_language_prob)],2))
-                                , (10,90+huhfj), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 3, cv2.LINE_AA)
-                # if((proh2>0.5)and(body_language_class2!="None")):
+                                , (10,90+heightSetting), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 3, cv2.LINE_AA)
+
                     cv2.putText(im0, '[book]'
-                                , (155,140+huhfj), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
+                                , (155,140+heightSetting), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
                     cv2.putText(im0, body_language_class2
-                                , (150,200+huhfj), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 3, cv2.LINE_AA)
-
+                                , (150,200+heightSetting), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 3, cv2.LINE_AA)
                     cv2.putText(im0, str(round(body_language_prob2[np.argmax(body_language_prob2)],2))
-                                , (10,200+huhfj), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 3, cv2.LINE_AA)
-                # if((proh3>0.5)and(body_language_class3!="None")):
+                                , (10,200+heightSetting), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 3, cv2.LINE_AA)
+
                     cv2.putText(im0, '[keyboard]'
-                                , (155,250+huhfj), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
+                                , (155,250+heightSetting), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
                     cv2.putText(im0, body_language_class3
-                                , (150,310+huhfj), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 3, cv2.LINE_AA)
-
+                                , (150,310+heightSetting), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 3, cv2.LINE_AA)
                     cv2.putText(im0, str(round(body_language_prob3[np.argmax(body_language_prob3)],2))
-                                , (10,310+huhfj), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 3, cv2.LINE_AA)
-                # if((proh4>0.5)and(body_language_class4!="None")):
+                                , (10,310+heightSetting), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 3, cv2.LINE_AA)
+
                     cv2.putText(im0, '[bottle]'
-                                , (155,360+huhfj), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
+                                , (155,360+heightSetting), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
                     cv2.putText(im0, body_language_class4
-                                , (150,420+huhfj), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 3, cv2.LINE_AA)
-
+                                , (150,420+heightSetting), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 3, cv2.LINE_AA)
                     cv2.putText(im0, str(round(body_language_prob4[np.argmax(body_language_prob4)],2))
-                                , (10,420+huhfj), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 3, cv2.LINE_AA)
+                                , (10,420+heightSetting), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 3, cv2.LINE_AA)
 
-
-
-                    #2kome
                     cv2.putText(imm0, 'Interaction'
                                 , (155,22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
-
-
                     # Display Probability
                     cv2.putText(imm0, 'Probability'
                                 , (15,22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
-                    # if((proh>0.5)and(body_language_class!="None")):
-                    #     cv2.putText(imm0, body_language_class
-                    #                 , (150,90), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 3, cv2.LINE_AA)
-                    #
-                    #     cv2.putText(imm0, str(round(body_language_prob[np.argmax(body_language_prob)],2))
-                    #                 , (10,90), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 3, cv2.LINE_AA)
-                    # if((proh2>0.5)and(body_language_class2!="None")):
-                    #     cv2.putText(im0, body_language_class2
-                    #                 , (150,200), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 3, cv2.LINE_AA)
-                    #
-                    #     cv2.putText(im0, str(round(body_language_prob2[np.argmax(body_language_prob2)],2))
-                    #                 , (10,200), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 3, cv2.LINE_AA)
+
                     if((proh3>0.5)and(body_language_class3!="None")):
                         cv2.putText(imm0, body_language_class3
                                     , (150,90), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 3, cv2.LINE_AA)
@@ -463,25 +393,10 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         cv2.putText(imm0, str(round(body_language_prob3[np.argmax(body_language_prob3)],2))
                                     , (10,90), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 3, cv2.LINE_AA)
 
-                    # cv2.putText(im0, 'CLASS'
-                    #             , (95,62), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 1, cv2.LINE_AA)
-                    # cv2.putText(im0, body_language_class2.split(' ')[0]
-                    #             , (90,90), cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2, cv2.LINE_AA)
-                    #
-                    # # Display Probability
-                    # cv2.putText(im0, 'PROB'
-                    #             , (15,62), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 1, cv2.LINE_AA)
-                    #
-                    # cv2.putText(im0, str(round(body_language_prob[np.argmax(body_language_prob2)],2))
-                    #             , (10,90), cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2, cv2.LINE_AA)
-                    #
-                    # im0s= cv2.resize(im0, dsize=None, fx=1.5, fy=1.5)
                     cv2.imshow('mpYolo', im0)
                     cv2.imshow('mpYolo2', imm0)
 
                         # cv2.waitKey(1)  # 1 millisecond
-                        # person1 = Person(hand_gesture,body_language_class,pointing)
-                        # print(person1.hand_gesture,person1.expression,person1.pointing)
                 #hrcode
 
                 # Save results (image with detections)
