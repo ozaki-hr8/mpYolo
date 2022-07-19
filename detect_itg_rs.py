@@ -46,8 +46,6 @@ class Person:
         self.expression = expression
         self.pointing = pointing
 
-hand_gesture =None
-
 def calculate_angle(a,b,c):
     a=np.array(a)
     b=np.array(b)
@@ -273,12 +271,14 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                 model2 = pickle.load(f)
 
             with mp_holistic.Holistic(min_detection_confidence=0.5, min_tracking_confidence=0.5) as holistic:
-                hand_gesture = "Up"
+                hand_gesture = "Down"
                 body_language_class = "None"
                 pointing= "None"
                 nosex =0
                 nosey =0
                 nosez =0
+                nosex_cm =0
+                nosey_cm =0
 
                 if view_img:
                     im0 =cv2.cvtColor(im0, cv2.COLOR_BGR2RGB)
@@ -308,64 +308,37 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         shoulder = [landmarks2[mp_holistic.PoseLandmark.RIGHT_SHOULDER.value].x,landmarks2[mp_holistic.PoseLandmark.RIGHT_SHOULDER.value].y]
                         elbow = [landmarks2[mp_holistic.PoseLandmark.RIGHT_ELBOW.value].x,landmarks2[mp_holistic.PoseLandmark.RIGHT_ELBOW.value].y]
                         wrist = [landmarks2[mp_holistic.PoseLandmark.RIGHT_WRIST.value].x,landmarks2[mp_holistic.PoseLandmark.RIGHT_WRIST.value].y]
-
                         nosex = round(wval*landmarks2[mp_holistic.PoseLandmark.NOSE.value].x)
                         nosex_cm = round(0.026458333333333*nosex)
                         nosey = round(hval*landmarks2[mp_holistic.PoseLandmark.NOSE.value].y)
                         nosey_cm = round(0.026458333333333*nosey)
                         nosez = round(dataset.depth_frame.get_distance(nosex, nosey)*100)
-
                         angle = calculate_angle(shoulder, elbow, wrist)
-                        # cv2.putText(im0, str(angle),
-                        #                tuple(np.multiply(elbow, [640, 480]).astype(int)),
-                        #                cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 2, cv2.LINE_AA
-                        #                     )
                         if angle >100:
                             hand_gesture = "Down"
                         if angle <35 and hand_gesture == "Down":
                             hand_gesture = "Up"
 
-                        pose = results.pose_landmarks.landmark
-                        pose_row = list(np.array([[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in pose]).flatten())
+                        pose_row = list(np.array([[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in landmarks2]).flatten())
 
-                        # Extract Face landmarks
                         face = results.face_landmarks.landmark
                         face_row = list(np.array([[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in face]).flatten())
 
-                        # Concate rows
+
                         row = pose_row+face_row
-                        # Make Detections
+
                         X = pd.DataFrame([row])
                         body_language_class = model2.predict(X)[0]
                         body_language_prob = model2.predict_proba(X)[0]
-
-                        # Grab ear coords
-                        coords = tuple(np.multiply(
-                                        np.array(
-                                            (results.pose_landmarks.landmark[mp_holistic.PoseLandmark.LEFT_EAR].x,
-                                             results.pose_landmarks.landmark[mp_holistic.PoseLandmark.LEFT_EAR].y))
-                                    , [640,480]).astype(int))
-
-                        # cv2.rectangle(im0,
-                        #               (coords[0], coords[1]+5),
-                        #               (coords[0]+len(body_language_class)*20, coords[1]-30),
-                        #               (245, 117, 16), -1)
-                        # cv2.putText(im0, body_language_class, coords,
-                        #             cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2, cv2.LINE_AA)
-
-                        # Get status box
-
-                        # cv2.rectangle(im0, (0,0), (250, 60), (245, 117, 16), -1)
-
-                        # Display Class
+                    except:
+                        pass
+                    try:
                         landmarks = results.right_hand_landmarks.landmark
-                        index_finger_tip = [landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x,landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y]
                         pointdepth = dataset.depth_frame.get_distance(round(landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x*wval),round(landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y*hval))
                         # debug
                         # print(landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x,landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y)
                         # print(float(x),float(x)+float(w),float(y),float(y)+float(h))
                         # debug
-                        print(float(pointdepth),float(z2))
                         if (float(x) < landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x) and (landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].x< float(x)+float(w)) and (float(y) < landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y) and (landmarks[mp_holistic.HandLandmark.INDEX_FINGER_TIP.value].y< float(y)+float(h)):
                             # os.system("osascript -e 'display notification \"Pointing Cell Phone\"'")
                             pointing = "Cell Phone"
@@ -378,32 +351,16 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     hval = im0.shape[0]
                     wval = im0.shape[1]
                     cv2.rectangle(im0,(wval-200,0),(wval,400),(245,117,16),-1)
-                    # cv2.putText(im0,'REPS',(15,12),
-                    #             cv2.FONT_HERSHEY_SIMPLEX,0.5,(0,0,0),1,cv2.LINE_AA)
-                    # cv2.putText(im0,str(counter),
-                    #             (10,60),
-                    #             cv2.FONT_HERSHEY_SIMPLEX,2,(255,255,255),2,cv2.LINE_AA)
-
                     cv2.putText(im0,'Coords',(wval-135,20),cv2.FONT_HERSHEY_SIMPLEX,0.5,(0,0,0),1,cv2.LINE_AA)
                     cv2.putText(im0,f'({nosex_cm} , {nosey_cm} , {nosez})',(wval-190,50),cv2.FONT_HERSHEY_SIMPLEX,0.9,(255,255,255),2,cv2.LINE_AA)
-                    # cv2.putText(im0,str(nosey_cm),(wval-190,70),cv2.FONT_HERSHEY_SIMPLEX,0.3,(255,255,255),2,cv2.LINE_AA)
-                    # cv2.putText(im0,str(nosez),(wval-190,90),cv2.FONT_HERSHEY_SIMPLEX,0.3,(255,255,255),2,cv2.LINE_AA)
 
                     cv2.putText(im0,'Gesture',(wval-135,110),cv2.FONT_HERSHEY_SIMPLEX,0.5,(0,0,0),1,cv2.LINE_AA)
                     cv2.putText(im0,hand_gesture,(wval-190,160),cv2.FONT_HERSHEY_SIMPLEX,2,(255,255,255),2,cv2.LINE_AA)
                     cv2.putText(im0, 'Expression', (wval-135,200), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 1, cv2.LINE_AA)
                     cv2.putText(im0, body_language_class, (wval-190,250), cv2.FONT_HERSHEY_SIMPLEX, 2, (255, 255, 255), 2, cv2.LINE_AA)
-
-
-                    # Display Probability
-                    # cv2.putText(im0, 'PROB', (wval-175,80), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 1, cv2.LINE_AA)
-                    # cv2.putText(im0, str(round(body_language_prob[np.argmax(body_language_prob)],2)), (wval-175,120), cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2, cv2.LINE_AA)
-
                     cv2.putText(im0, 'Interaction', (wval-135,290), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 1, cv2.LINE_AA)
                     cv2.putText(im0,pointing,(wval-190,340),cv2.FONT_HERSHEY_SIMPLEX,2,(255,255,255),2,cv2.LINE_AA)
-                    # mp_drawing.draw_landmarks(im0, results.pose_landmarks, mp_holistic.POSE_CONNECTIONS,
-                    #                         mp_drawing.DrawingSpec(color=(245,117,66), thickness=2, circle_radius=2),
-                    #                         mp_drawing.DrawingSpec(color=(245,66,230), thickness=2, circle_radius=2))
+
                     cv2.imshow('mpYolo', im0)
                     # cv2.waitKey(1)  # 1 millisecond
                     person1 = Person(hand_gesture,body_language_class,pointing)
