@@ -11,15 +11,15 @@ detect_rst.py　search.py （index.html)
 
 **骨格情報と物体認識の紐付け**
 
-detect_mp.py dataset_mp.py
+detect_mp.py
 
 **2次元での指差し対象物体の推定**
 
-detect_mp_pointing.py dataset_mp.py：物体認識のバウンディングボックスとHandLandmark.INDEX_FINGER_TIP.valueの座標比較による指差し対象の推定
+detect_mp_pointing.py：物体認識のバウンディングボックスとHandLandmark.INDEX_FINGER_TIP.valueの座標比較による指差し対象の推定
 
 **mpの認識情報の統合及びインスタンス化**
 
-detect_itg.py dataset_mp.py body_language.pkl (detect_itg_ub.py dataset_mp.py body_language_ub2.pkl)：Personクラスの属性値として，hand_gesture(手の上げ下げ)，expression(happy/sad),pointing(指差し対象)を指定，インスタンス化
+detect_itg.py body_language_ub2.pkl：Personクラスの属性値として，hand_gesture(手の上げ下げ)，expression(happy/sad),pointing(指差し対象)を指定，インスタンス化
 
 **深度情報と物体認識の紐付け**
 
