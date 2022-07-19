@@ -145,7 +145,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                 img = img.half() if half else img.float()  # uint8 to fp16/32
             img = img / 255.0  # 0 - 255 to 0.0 - 1.0
             if len(img.shape) == 3:
-                img = img[None]  # expand for batch dimq
+                img = img[None]  # expand for batch dim
 
             # Inference
             t1 = time_sync()
