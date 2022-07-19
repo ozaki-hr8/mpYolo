@@ -16,7 +16,7 @@ fps = int(cap.get(cv2.CAP_PROP_FPS))
 
 FPS = 1/(fps*1)
 
-csvfile_path='result.csv'
+csvfile_path='csv/result.csv'
 df = pandas.read_csv(filepath_or_buffer=csvfile_path,encoding="cp932")
 
 object = input('検索したい物体名を入力')
