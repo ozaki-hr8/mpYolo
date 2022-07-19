@@ -56,17 +56,17 @@ def calculate_angle(a, b, c):
 mp_drawing = mp.solutions.drawing_utils
 mp_holistic = mp.solutions.holistic
 
-with open('action.pkl', 'rb') as am:
+with open('pkl/action.pkl', 'rb') as am:
     action_model = pickle.load(am)
-with open('body_language_ub2.pkl', 'rb') as em:
+with open('pkl/body_language_ub2.pkl', 'rb') as em:
     expression_model = pickle.load(em)
-with open('cellphone_3d.pkl', 'rb') as cm:
+with open('pkl/cellphone_3d.pkl', 'rb') as cm:
     cellphone_model = pickle.load(cm)
-with open('bottle_3d.pkl', 'rb') as bm:
+with open('pkl/bottle_3d.pkl', 'rb') as bm:
     bottle_model = pickle.load(bm)
-with open('keyboard_3d.pkl', 'rb') as km:
+with open('pkl/keyboard_3d.pkl', 'rb') as km:
     keyboard_model = pickle.load(km)
-with open('book_3d.pkl', 'rb') as bm:
+with open('pkl/book_3d.pkl', 'rb') as bm:
     book_model = pickle.load(bm)
 # hrcode
 

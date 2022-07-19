@@ -38,7 +38,7 @@ import pandas as pd
 mp_drawing = mp.solutions.drawing_utils
 mp_holistic =  mp.solutions.holistic
 
-with open('interaction.pkl', 'rb') as f:
+with open('pkl/interaction.pkl', 'rb') as f:
     model2 = pickle.load(f)
 #hrcode
 

@@ -6,7 +6,7 @@ import os
 import pickle
 import pandas as pd
 
-with open('body_language_ub2.pkl', 'rb') as f:
+with open('pkl/body_language_ub2.pkl', 'rb') as f:
     model = pickle.load(f)
 
 mp_drawing = mp.solutions.drawing_utils

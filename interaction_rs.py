@@ -44,17 +44,17 @@ mp_drawing = mp.solutions.drawing_utils
 mp_holistic =  mp.solutions.holistic
 
 
-with open('cellphone_3d.pkl', 'rb') as f:
+with open('pkl/cellphone_3d.pkl', 'rb') as f:
     model2 = pickle.load(f)
     # cellphone_3d.pkl
     # bottle_3d.pkl
     # keyboard_3d.pkl
     # book_3d.pkl
-with open('bottle_related.pkl', 'rb') as f3:
+with open('pkl/bottle_related.pkl', 'rb') as f3:
     model4 = pickle.load(f3)
-with open('book_related.pkl', 'rb') as f4:
+with open('pkl/book_related.pkl', 'rb') as f4:
     model5 = pickle.load(f4)
-with open('action.pkl', 'rb') as f2:
+with open('pkl/action.pkl', 'rb') as f2:
     model3 = pickle.load(f2)
 
 # class Person:

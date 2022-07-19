@@ -43,13 +43,13 @@ def get_distance(x1, y1, x2, y2):
     d = math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2)
     return d
 
-with open('book2.pkl', 'rb') as f:
+with open('pkl/book2.pkl', 'rb') as f:
     model2 = pickle.load(f)
-with open('cellphone2.pkl', 'rb') as f2:
+with open('pkl/cellphone2.pkl', 'rb') as f2:
     model3 = pickle.load(f2)
-with open('keyboard2.pkl', 'rb') as f3:
+with open('pkl/keyboard2.pkl', 'rb') as f3:
     model4 = pickle.load(f3)
-with open('bottle.pkl', 'rb') as f4:
+with open('pkl/bottle.pkl', 'rb') as f4:
     model5 = pickle.load(f4)
 
 # class Person:

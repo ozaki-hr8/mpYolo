@@ -36,7 +36,7 @@ import pyrealsense2 as rs
 mp_drawing = mp.solutions.drawing_utils
 mp_holistic =  mp.solutions.holistic
 
-with open('body_language_ub2.pkl', 'rb') as f:
+with open('pkl/body_language_ub2.pkl', 'rb') as f:
     model2 = pickle.load(f)
 
 class Person:

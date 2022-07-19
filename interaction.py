@@ -43,7 +43,7 @@ def get_distance(x1, y1, x2, y2):
 mp_drawing = mp.solutions.drawing_utils
 mp_holistic =  mp.solutions.holistic
 
-with open('book_related.pkl', 'rb') as f:
+with open('pkl/book_related.pkl', 'rb') as f:
     model2 = pickle.load(f)
 
 # class Person:

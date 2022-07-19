@@ -31,5 +31,5 @@ for algo, model in fit_models.items():
     yhat = model.predict(X_test)
     print(algo, accuracy_score(y_test, yhat))
 
-with open('action.pkl', 'wb') as f:
+with open('pkl/action.pkl', 'wb') as f:
     pickle.dump(fit_models['rf'], f)
