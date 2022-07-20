@@ -48,8 +48,8 @@ mp_holistic =  mp.solutions.holistic
 # class_name ="None"
 
 #Phone
-class_name ="Holding Phone"
-# class_name ="Calling on Phone"
+# class_name ="Holding Phone"
+class_name ="Calling on Phone"
 # class_name ="None"
 
 #Keybord
@@ -326,7 +326,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         row = pose_row+[personz]+obj_row+distanceOP+pose_series
                         row.insert(0,class_name)
 
-                        with open('training_csv/celphone3d2.csv',mode='a' ,newline='') as f:
+                        with open('training_csv/cellphone3d_training.csv',mode='a' ,newline='') as f:
                             if(x!=0):
                                 csv_writer =csv.writer(f, delimiter=',',quotechar='"',quoting=csv.QUOTE_MINIMAL)
                                 csv_writer.writerow(row)
