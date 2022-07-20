@@ -44,17 +44,13 @@ mp_drawing = mp.solutions.drawing_utils
 mp_holistic =  mp.solutions.holistic
 
 
-with open('pkl/cellphone_3d.pkl', 'rb') as f:
+with open('pkl/cellphone_3d2.pkl', 'rb') as f:
     model2 = pickle.load(f)
-    # cellphone_3d.pkl
-    # bottle_3d.pkl
-    # keyboard_3d.pkl
-    # book_3d.pkl
-with open('pkl/bottle_related.pkl', 'rb') as f3:
+with open('pkl/bottle_3d.pkl', 'rb') as f3:
     model4 = pickle.load(f3)
-with open('pkl/book_related.pkl', 'rb') as f4:
+with open('pkl/keyboard_3d.pkl', 'rb') as f4:
     model5 = pickle.load(f4)
-with open('pkl/action.pkl', 'rb') as f2:
+with open('pkl/book_3d.pkl', 'rb') as f2:
     model3 = pickle.load(f2)
 
 # class Person:
@@ -378,8 +374,8 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         body_language_class= model2.predict(X)[0]
                         body_language_prob = model2.predict_proba(X)[0]
 
-                        body_language_class2 = model3.predict(X2)[0]
-                        body_language_prob2 = model3.predict_proba(X2)[0]
+                        # body_language_class2 = model3.predict(X2)[0]
+                        # body_language_prob2 = model3.predict_proba(X2)[0]
                     except:
                         pass
 

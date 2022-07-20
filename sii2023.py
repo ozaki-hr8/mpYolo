@@ -58,7 +58,7 @@ mp_holistic = mp.solutions.holistic
 
 with open('pkl/action.pkl', 'rb') as am:
     action_model = pickle.load(am)
-with open('pkl/body_language_ub2.pkl', 'rb') as em:
+with open('pkl/expression.pkl', 'rb') as em:
     expression_model = pickle.load(em)
 with open('pkl/cellphone_3d.pkl', 'rb') as cm:
     cellphone_model = pickle.load(cm)
@@ -317,7 +317,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     im0 =cv2.cvtColor(im0, cv2.COLOR_BGR2RGB)
                     results = holistic.process(im0)
                     im0 = cv2.cvtColor(im0, cv2.COLOR_RGB2BGR)
-                    copy_image = im0.copy()
+                    # copy_image = im0.copy()
                     mp_drawing.draw_landmarks(im0,results.pose_landmarks, mp_holistic.POSE_CONNECTIONS,
                                             mp_drawing.DrawingSpec(color=(245,117,66),thickness=2,circle_radius=4),
                                             mp_drawing.DrawingSpec(color=(245,66,230),thickness=2,circle_radius=2)
@@ -362,17 +362,17 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     except:
                         pass
                     # target object
-                    try:
-                        right_index = (round(pose[mp_holistic.PoseLandmark.RIGHT_INDEX.value].x*wval), round(
-                            pose[mp_holistic.PoseLandmark.RIGHT_INDEX.value].y*hval))
-                        left_index = (round(pose[mp_holistic.PoseLandmark.LEFT_INDEX.value].x*wval), round(
-                            pose[mp_holistic.PoseLandmark.LEFT_INDEX.value].y*hval))
-                        objx_list = [i for i in objx_list if round(pose[mp_holistic.PoseLandmark.RIGHT_INDEX.value].x*wval)-60 < round(
-                            float(i)*wval) < round(pose[mp_holistic.PoseLandmark.RIGHT_INDEX.value].x*wval)+60]
-                        objx_list = objx_list.pop(obj_list.index('0'))
-                        print([s for s in obj_list if s != '0'])
-                    except:
-                        pass
+                    # try:
+                    #     right_index = (round(pose[mp_holistic.PoseLandmark.RIGHT_INDEX.value].x*wval), round(
+                    #         pose[mp_holistic.PoseLandmark.RIGHT_INDEX.value].y*hval))
+                    #     left_index = (round(pose[mp_holistic.PoseLandmark.LEFT_INDEX.value].x*wval), round(
+                    #         pose[mp_holistic.PoseLandmark.LEFT_INDEX.value].y*hval))
+                    #     objx_list = [i for i in objx_list if round(pose[mp_holistic.PoseLandmark.RIGHT_INDEX.value].x*wval)-60 < round(
+                    #         float(i)*wval) < round(pose[mp_holistic.PoseLandmark.RIGHT_INDEX.value].x*wval)+60]
+                    #     objx_list = objx_list.pop(obj_list.index('0'))
+                    #     print([s for s in obj_list if s != '0'])
+                    # except:
+                    #     pass
                     # action prediction
                     try:
                         # human coordinates
@@ -453,34 +453,34 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     except:
                         pass
                     # draw results
-                    cv2.circle(copy_image, right_index, 80, (0, 255, 0), -1)
-                    cv2.circle(copy_image, left_index, 80, (0, 255, 0), -1)
+                    # cv2.circle(copy_image, right_index, 80, (0, 255, 0), -1)
+                    # cv2.circle(copy_image, left_index, 80, (0, 255, 0), -1)
 
-                    mat_img = cv2.addWeighted(copy_image, 0.4, im0, 0.6, 0)
-                    mat_img = cv2.copyMakeBorder(
-                        mat_img, 260, 0, 0, 0, cv2.BORDER_CONSTANT, value=[245, 117, 16])
+                    # mat_img = cv2.addWeighted(copy_image, 0.4, im0, 0.6, 0)
+                    im0 = cv2.copyMakeBorder(
+                        im0, 260, 0, 0, 0, cv2.BORDER_CONSTANT, value=[245, 117, 16])
 
-                    cv2.putText(mat_img, 'Action', (15, 22+120),
+                    cv2.putText(im0, 'Action', (15, 22+120),
                                 cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
-                    cv2.putText(mat_img, action_class, (10, 90+120),
+                    cv2.putText(im0, action_class, (10, 90+120),
                                 cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 3, cv2.LINE_AA)
 
-                    cv2.putText(mat_img, 'Expression', (15, 22),
+                    cv2.putText(im0, 'Expression', (15, 22),
                                 cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
-                    cv2.putText(mat_img, expression_class, (
+                    cv2.putText(im0, expression_class, (
                         10, 90), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 3, cv2.LINE_AA)
 
-                    cv2.putText(mat_img, 'Gesture', (215, 22),
+                    cv2.putText(im0, 'Gesture', (215, 22),
                                 cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
-                    cv2.putText(mat_img, hand_gesture, (
+                    cv2.putText(im0, hand_gesture, (
                         210, 90), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 3, cv2.LINE_AA)
 
-                    cv2.putText(mat_img, 'Interaction', (215, 22+120),
+                    cv2.putText(im0, 'Interaction', (215, 22+120),
                                 cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
-                    cv2.putText(mat_img, cellphone_class, (
+                    cv2.putText(im0, cellphone_class, (
                         210, 90+120), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 3, cv2.LINE_AA)
 
-                    cv2.imshow('Mediapipe', mat_img)
+                    cv2.imshow('Mediapipe', im0)
 
                 # Save results (image with detections)
                 if save_img:

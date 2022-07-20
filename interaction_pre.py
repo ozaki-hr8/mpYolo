@@ -45,10 +45,10 @@ mp_holistic =  mp.solutions.holistic
 #Botttle
 # class_name ="Holding Bottle"
 # class_name ="Drinking"
-class_name ="None"
+# class_name ="None"
 
 #Phone
-# class_name ="Holding Phone"
+class_name ="Holding Phone"
 # class_name ="Calling on Phone"
 # class_name ="None"
 
@@ -244,7 +244,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                             # print(rstlist)
                             hval = im0.shape[0]
                             wval = im0.shape[1]
-                            if obj == '39': #cell phone
+                            if obj == '67': #cell phone
                                 x = float(xyxy[0]) / wval
                                 y = float(xyxy[1]) / hval
                                 w = float(xyxy[2] - xyxy[0]) / wval
@@ -326,7 +326,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         row = pose_row+[personz]+obj_row+distanceOP+pose_series
                         row.insert(0,class_name)
 
-                        with open('bottle_3d.csv',mode='a' ,newline='') as f:
+                        with open('training_csv/celphone3d2.csv',mode='a' ,newline='') as f:
                             if(x!=0):
                                 csv_writer =csv.writer(f, delimiter=',',quotechar='"',quoting=csv.QUOTE_MINIMAL)
                                 csv_writer.writerow(row)
