@@ -452,6 +452,21 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         expression_prob = expression_model.predict_proba(eX)[0]
                     except:
                         pass
+                    # drawing
+                    if(expression_class=="Sad"):
+                        pcolor=(255,0,0)
+                    elif(expression_class=="Happy"):
+                        pcolor=(0,0,255)
+                    else:
+                        pcolor=(0,255,0)
+                    ispaceImg = cv2.imread("ispace_frontier.png")
+                    cv2.circle(ispaceImg, (personz+66, 671-nosex), 10, pcolor, -1)
+                    cv2.putText(ispaceImg, action_class, (personz+76, nosex+10),
+                                cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 2, cv2.LINE_AA)
+                    cv2.putText(ispaceImg, cellphone_class, (personz+76, nosex-10),
+                                cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 2, cv2.LINE_AA)
+                    cv2.imshow('iSpace', ispaceImg)
+                    
                     # draw results
                     # cv2.circle(copy_image, right_index, 80, (0, 255, 0), -1)
                     # cv2.circle(copy_image, left_index, 80, (0, 255, 0), -1)
