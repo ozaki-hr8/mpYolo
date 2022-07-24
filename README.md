@@ -13,7 +13,7 @@ detect_mp.py
 
 **mpの認識情報の統合及びインスタンス化**
 
-detect_itg.py body_language_ub2.pkl：Personクラスの属性値として，hand_gesture(手の上げ下げ)，expression(happy/sad),pointing(指差し対象)を指定，インスタンス化
+detect_itg.py：Personクラスの属性値として，hand_gesture(手の上げ下げ)，expression(happy/sad),pointing(指差し対象)を指定，インスタンス化
 
 **深度情報と物体認識の紐付け**
 
@@ -21,7 +21,7 @@ detect_rs.py dataset_rs.py
 
 **3次元でのインタラクション認識(bookのみ)**
 
-detect_itg_rs.py dataset_rs.py body_language_ub2.pkl
+detect_itg_rs.py dataset_rs.py
 
 **深度情報と骨格情報と物体認識の紐付け**
 

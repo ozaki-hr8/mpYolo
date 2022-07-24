@@ -40,13 +40,13 @@ def get_distance(x1, y1, x2, y2):
     d = math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2)
     return d
 
-with open('pkl/book2.pkl', 'rb') as f:
+with open('pkl/book_2d.pkl', 'rb') as f:
     model2 = pickle.load(f)
-with open('pkl/cellphone2.pkl', 'rb') as f2:
+with open('pkl/cellphone_2d.pkl', 'rb') as f2:
     model3 = pickle.load(f2)
-with open('pkl/keyboard2.pkl', 'rb') as f3:
+with open('pkl/keyboard_2d.pkl', 'rb') as f3:
     model4 = pickle.load(f3)
-with open('pkl/bottle.pkl', 'rb') as f4:
+with open('pkl/bottle_2d.pkl', 'rb') as f4:
     model5 = pickle.load(f4)
 #hrcode
 
@@ -298,6 +298,11 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         index_finger_tipx = pose[mp_holistic.PoseLandmark.RIGHT_INDEX.value].x
                         index_finger_tipy = pose[mp_holistic.PoseLandmark.RIGHT_INDEX.value].y
                         pose_row = list(np.array([[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in pose]).flatten())
+                        for rpi in range (4,132):
+                            rpj=0 if rpi%4==0 else 1 if rpi%4==1 else 2 if rpi%4==2 else 3
+                            if rpj!=3:
+                                pose_row[rpi]=pose_row[rpj]-pose_row[rpi]
+                        pose_row[0]=pose_row[1]=pose_row[2]=0
                         dr = get_distance(index_finger_tipx, index_finger_tipy,float(x+w/2), float(y+h/2))
                         dl = get_distance(index_finger_tipx, index_finger_tipy, float(x+w/2), float(y+h/2))
                         dr2 = get_distance(index_finger_tipx, index_finger_tipy,float(x2+w2/2), float(y2+h2/2))

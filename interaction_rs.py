@@ -44,7 +44,7 @@ mp_drawing = mp.solutions.drawing_utils
 mp_holistic =  mp.solutions.holistic
 
 
-with open('pkl/cellphone_3d2.pkl', 'rb') as f:
+with open('pkl/cellphone_3d.pkl', 'rb') as f:
     model2 = pickle.load(f)
 with open('pkl/bottle_3d.pkl', 'rb') as f3:
     model4 = pickle.load(f3)
