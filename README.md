@@ -13,7 +13,15 @@ detect_mp.py
 
 **mpの認識情報の統合及びインスタンス化**
 
-detect_itg.py body_language_ub2.pkl：Personクラスの属性値として，hand_gesture(手の上げ下げ)，expression(happy/sad),pointing(指差し対象)を指定，インスタンス化
+detect_itg.py：Personクラスの属性値として，hand_gesture(手の上げ下げ)，expression(happy/sad),pointing(指差し対象)を指定，インスタンス化
+
+
+
+
+
+https://user-images.githubusercontent.com/69960076/180616481-a7dc6d07-5943-4c10-bb2b-1c23805af885.mov
+
+
 
 **深度情報と物体認識の紐付け**
 
@@ -21,7 +29,7 @@ detect_rs.py dataset_rs.py
 
 **3次元でのインタラクション認識(bookのみ)**
 
-detect_itg_rs.py dataset_rs.py body_language_ub2.pkl
+detect_itg_rs.py dataset_rs.py
 
 **深度情報と骨格情報と物体認識の紐付け**
 
@@ -34,6 +42,11 @@ detect_drawing.py
 **3次元での認識情報の環境地図反映**
 
 detect_drawing_rs.py dataset_rs.py
+
+
+https://user-images.githubusercontent.com/69960076/180616514-b8f8d49d-bbd3-4b06-abbd-31b91561a0d5.mov
+
+
 
 **環境地図逆ver**
 
@@ -59,13 +72,17 @@ action_init.py action_pre.py
 
 interaction_init.py interaction_pre.py
 
-**3次元でのインタラクション認識**
-
-interaction_rs.py 
-
 **2次元でのインタラクション認識**
 
 interaction_allprint.py(全model結果表示) interaction.py(認識精度に応じた出力)
+
+
+
+https://user-images.githubusercontent.com/69960076/180616635-90c07aea-c4b1-49c9-a884-99e1812cd0f3.mp4
+
+**3次元でのインタラクション認識**
+
+interaction_rs.py 
 
 **インタラクションクライアント・サーバシステム**
 
