@@ -62,8 +62,8 @@ with open('pkl/expression.pkl', 'rb') as em:
     expression_model = pickle.load(em)
 with open('pkl/cellphone_3d.pkl', 'rb') as cm:
     cellphone_model = pickle.load(cm)
-with open('pkl/bottle_3d.pkl', 'rb') as bm:
-    bottle_model = pickle.load(bm)
+with open('pkl/bottle_3d.pkl', 'rb') as btm:
+    bottle_model = pickle.load(btm)
 with open('pkl/keyboard_3d.pkl', 'rb') as km:
     keyboard_model = pickle.load(km)
 with open('pkl/book_3d.pkl', 'rb') as bm:
@@ -282,6 +282,13 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                                 z2 = round(dataset.depth_frame.get_distance(
                                     round(wval*(x2+w2/2)), round(hval*(y2+h2/2)))*100)
                             if obj == '39':  # bottle
+                                x3 = float(xyxy[0]) / wval
+                                y3 = float(xyxy[1]) / hval
+                                w3 = float(xyxy[2] - xyxy[0]) / wval
+                                h3 = float(xyxy[3] - xyxy[1]) / hval
+                                z3 = round(dataset.depth_frame.get_distance(
+                                    round(wval*(x3+w3/2)), round(hval*(y3+h3/2)))*100)
+                            if obj == '66':  # keyboard
                                 x4 = float(xyxy[0]) / wval
                                 y4 = float(xyxy[1]) / hval
                                 w4 = float(xyxy[2] - xyxy[0]) / wval
@@ -304,8 +311,8 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                 expression_prob = (0, 0, 0)
                 action_class = "None"
                 action_prob = (0, 0, 0)
-                interaction_class = "None"
-                interaction_prob = (0, 0, 0)
+                interaction_class = []
+                interaction_prob = []
                 interaction_class_all = "None"
                 interaction_prob_all = 0.0
                 cellphone_class, book_class, bottle_class, keyboard_class = "None", "None", "None", "None"
@@ -374,72 +381,99 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     # except:
                     #     pass
                     # action prediction
-                    try:
+                    # try:
                         # human coordinates
-                        nosex = round(
-                            wval*pose[mp_holistic.PoseLandmark.NOSE.value].x)
-                        nosexreal=round(671*(wval-nosex)/wval)
-                        nosey = round(
-                            hval*pose[mp_holistic.PoseLandmark.NOSE.value].y)
-                        personz = round(
-                            dataset.depth_frame.get_distance(nosex, nosey)*100)
-                        # pose coordinates
-                        pose_row = list(np.array(
-                            [[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in pose]).flatten())
-                        for rpi in range(4, 132):
-                            rpj = 0 if rpi % 4 == 0 else 1 if rpi % 4 == 1 else 2 if rpi % 4 == 2 else 3
-                            if rpj != 3:
-                                pose_row[rpi] = pose_row[rpj]-pose_row[rpi]
-                        pose_row[0] = pose_row[1] = pose_row[2] = 0
-                        for i4 in range(len(pose_row)):
-                            pose_series[i4] = pose_row[i4]-pose_row_pre[i4]
-                        pose_row_pre = pose_row
+                    nosex = round(
+                        wval*pose[mp_holistic.PoseLandmark.NOSE.value].x)
+                    nosexreal=round(671*(wval-nosex)/wval)
+                    nosey = round(
+                        hval*pose[mp_holistic.PoseLandmark.NOSE.value].y)
+                    personz = round(
+                        dataset.depth_frame.get_distance(nosex, nosey)*100)
+                    # pose coordinates
+                    pose_row = list(np.array(
+                        [[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in pose]).flatten())
+                    for rpi in range(4, 132):
+                        rpj = 0 if rpi % 4 == 0 else 1 if rpi % 4 == 1 else 2 if rpi % 4 == 2 else 3
+                        if rpj != 3:
+                            pose_row[rpi] = pose_row[rpj]-pose_row[rpi]
+                    pose_row[0] = pose_row[1] = pose_row[2] = 0
+                    for i4 in range(len(pose_row)):
+                        pose_series[i4] = pose_row[i4]-pose_row_pre[i4]
+                    pose_row_pre = pose_row
 
-                        # object coordinates
-                        obj_row = list(np.array([x, y, w, h, z]).flatten())
+                    # object coordinates
+                    obj_row = list(np.array([x, y, w, h, z]).flatten())
+                    obj_row2 = list(np.array([x2, y2, w2, h2, z2]).flatten())
+                    obj_row3 = list(np.array([x3, y3, w3, h3, z3]).flatten())
+                    obj_row4 = list(np.array([x4, y4, w4, h4, z4]).flatten())
 
-                        # interaction coordinates
-                        distanceOP = list()
-                        for landmark in pose:
-                            pose_3d = np.array(
-                                [landmark.x, landmark.y, landmark.z])
-                            object_3d = np.array(
-                                [float(x+w/2), float(y+h/2), z])
-                            distanceOP.append(
-                                np.linalg.norm(pose_3d-object_3d))
+                    # interaction coordinates
+                    distanceOP = list()
+                    distanceOP2 = list()
+                    distanceOP3 = list()
+                    distanceOP4 = list()
+                    for landmark in pose:
+                        pose_3d = np.array(
+                            [landmark.x, landmark.y, landmark.z])
+                        object_3d = np.array(
+                            [float(x+w/2), float(y+h/2), z])
+                        object_3d2 = np.array(
+                            [float(x2+w2/2), float(y2+h2/2), z2])
+                        object_3d3 = np.array(
+                            [float(x3+w3/2), float(y3+h3/2), z3])
+                        object_3d4 = np.array(
+                            [float(x4+w4/2), float(y4+h4/2), z4])
+                        distanceOP.append(
+                            np.linalg.norm(pose_3d-object_3d))
+                        distanceOP2.append(
+                            np.linalg.norm(pose_3d-object_3d2))
+                        distanceOP3.append(
+                            np.linalg.norm(pose_3d-object_3d3))
+                        distanceOP4.append(
+                            np.linalg.norm(pose_3d-object_3d4))
 
-                        rowPose = pose_row+[personz]+pose_series
-                        rowInteraction = pose_row + \
-                            [personz]+obj_row+distanceOP+pose_series
-                        actionX = pd.DataFrame([rowPose])
-                        action_class = action_model.predict(actionX)[0]
-                        action_prob = action_model.predict_proba(actionX)[0]
-                        interactionX = pd.DataFrame([rowInteraction])
-                        cellphone_class = cellphone_model.predict(interactionX)[0]
-                        cellphone_prob = cellphone_model.predict_proba(interactionX)[0]
-                        if (cellphone_class!="None"):
-                            interaction_class.append(cellphone_class)
-                            interaction_prob.append(round(cellphone_prob[np.argmax(cellphone_prob)],2))
-                        book_class = book_model.predict(interactionX)[0]
-                        book_prob = book_model.predict_proba(interactionX)[0]
-                        if (book_class!="None"):
-                            interaction_class.append(book_class)
-                            interaction_prob.append(round(book_prob[np.argmax(book_prob)],2))
-                        keyboard_class = keyboard_model.predict(interactionX)[0]
-                        keyboard_prob = keyboard_model.predict_proba(interactionX)[0]
-                        if (keyboard_class!="None"):
-                            interaction_class.append(keyboard_class)
-                            interaction_prob.append(round(keyboard_prob[np.argmax(keyboard_prob)],2))
-                        bottle_class = bottle_model.predict(interactionX)[0]
-                        bottle_prob = bottle_model.predict_proba(interactionX)[0]
-                        if (bottle_class!="None"):
-                            interaction_class.append(bottle_class)
-                            interaction_prob.append(round(bottle_prob[np.argmax(bottle_prob)],2))
-                        if(interaction_prob):
-                            interaction_prob_all=max(interaction_prob)
-                            interaction_class_all=interaction_class[interaction_prob.index(max(interaction_prob))]
-                    except:
-                        pass
+                    rowPose = pose_row+[personz]+pose_series
+                    rowInteraction = pose_row + \
+                        [personz]+obj_row+distanceOP+pose_series
+                    rowInteraction2 = pose_row + \
+                        [personz]+obj_row2+distanceOP2+pose_series
+                    rowInteraction3 = pose_row + \
+                        [personz]+obj_row3+distanceOP3+pose_series
+                    rowInteraction4 = pose_row + \
+                        [personz]+obj_row4+distanceOP4+pose_series
+                    actionX = pd.DataFrame([rowPose])
+                    action_class = action_model.predict(actionX)[0]
+                    action_prob = action_model.predict_proba(actionX)[0]
+                    interactionX = pd.DataFrame([rowInteraction])
+                    interactionX2 = pd.DataFrame([rowInteraction2])
+                    interactionX3 = pd.DataFrame([rowInteraction3])
+                    interactionX4 = pd.DataFrame([rowInteraction4])
+                    cellphone_class = cellphone_model.predict(interactionX)[0]
+                    cellphone_prob = cellphone_model.predict_proba(interactionX)[0]
+                    if (cellphone_class!="None"):
+                        interaction_class.append(cellphone_class)
+                        interaction_prob.append(round(cellphone_prob[np.argmax(cellphone_prob)],2))
+                    book_class = book_model.predict(interactionX2)[0]
+                    book_prob = book_model.predict_proba(interactionX2)[0]
+                    if (book_class!="None"):
+                        interaction_class.append(book_class)
+                        interaction_prob.append(round(book_prob[np.argmax(book_prob)],2))
+                    keyboard_class = keyboard_model.predict(interactionX4)[0]
+                    keyboard_prob = keyboard_model.predict_proba(interactionX4)[0]
+                    if (keyboard_class!="None"):
+                        interaction_class.append(keyboard_class)
+                        interaction_prob.append(round(keyboard_prob[np.argmax(keyboard_prob)],2))
+                    bottle_class = bottle_model.predict(interactionX3)[0]
+                    bottle_prob = bottle_model.predict_proba(interactionX3)[0]
+                    if (bottle_class!="None"):
+                        interaction_class.append(bottle_class)
+                        interaction_prob.append(round(bottle_prob[np.argmax(bottle_prob)],2))
+                    if(interaction_prob):
+                        interaction_prob_all=max(interaction_prob)
+                        interaction_class_all=interaction_class[interaction_prob.index(max(interaction_prob))]
+                    # except:
+                    #     pass
                     # expression
                     try:
                         pose_row = list(np.array(
@@ -464,7 +498,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     cv2.circle(ispaceImg, (personz+66, 671-nosexreal), 10, pcolor, -1)
                     cv2.putText(ispaceImg, action_class, (personz+76, 661-nosexreal),
                                 cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 2, cv2.LINE_AA)
-                    cv2.putText(ispaceImg, cellphone_class, (personz+76, 681-nosexreal),
+                    cv2.putText(ispaceImg, interaction_class_all, (personz+76, 681-nosexreal),
                                 cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 2, cv2.LINE_AA)
                     cv2.imshow('iSpace', ispaceImg)
                     
@@ -493,7 +527,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
 
                     cv2.putText(im0, 'Interaction', (215, 22+120),
                                 cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
-                    cv2.putText(im0, cellphone_class, (
+                    cv2.putText(im0, interaction_class_all, (
                         210, 90+120), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 3, cv2.LINE_AA)
 
                     cv2.imshow('Mediapipe', im0)
