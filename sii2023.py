@@ -378,6 +378,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         # human coordinates
                         nosex = round(
                             wval*pose[mp_holistic.PoseLandmark.NOSE.value].x)
+                        nosexreal=round(671*(wval-nosex)/wval)
                         nosey = round(
                             hval*pose[mp_holistic.PoseLandmark.NOSE.value].y)
                         personz = round(
@@ -460,10 +461,10 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     else:
                         pcolor=(0,255,0)
                     ispaceImg = cv2.imread("ispace_frontier.png")
-                    cv2.circle(ispaceImg, (personz+66, 671-nosex), 10, pcolor, -1)
-                    cv2.putText(ispaceImg, action_class, (personz+76, nosex+10),
+                    cv2.circle(ispaceImg, (personz+66, 671-nosexreal), 10, pcolor, -1)
+                    cv2.putText(ispaceImg, action_class, (personz+76, 661-nosexreal),
                                 cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 2, cv2.LINE_AA)
-                    cv2.putText(ispaceImg, cellphone_class, (personz+76, nosex-10),
+                    cv2.putText(ispaceImg, cellphone_class, (personz+76, 681-nosexreal),
                                 cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 2, cv2.LINE_AA)
                     cv2.imshow('iSpace', ispaceImg)
                     
