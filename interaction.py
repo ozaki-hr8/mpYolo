@@ -19,7 +19,7 @@ FILE = Path(__file__).absolute()
 sys.path.append(FILE.parents[0].as_posix())  # add yolov5/ to path
 
 from models.experimental import attempt_load
-from utils.datasets_mp2 import LoadStreams, LoadImages
+from utils.datasets import LoadStreams, LoadImages
 from utils.general import check_img_size, check_requirements, check_imshow, colorstr, non_max_suppression, \
     apply_classifier, scale_coords, xyxy2xywh, strip_optimizer, set_logging, increment_path, save_one_box
 from utils.plots import colors, plot_one_box
@@ -44,13 +44,13 @@ mp_drawing = mp.solutions.drawing_utils
 mp_holistic =  mp.solutions.holistic
 
 
-with open('pkl/cellphone_related.pkl', 'rb') as f:
+with open('pkl/cellphone_2d.pkl', 'rb') as f:
     model2 = pickle.load(f)
-with open('pkl/bottle_related.pkl', 'rb') as f3:
+with open('pkl/bottle_2d.pkl', 'rb') as f3:
     model4 = pickle.load(f3)
-with open('pkl/book_related.pkl', 'rb') as f4:
+with open('pkl/book_2d.pkl', 'rb') as f4:
     model5 = pickle.load(f4)
-with open('pkl/action.pkl', 'rb') as f2:
+with open('pkl/action_3d.pkl', 'rb') as f2:
     model3 = pickle.load(f2)
 #hrcode
 

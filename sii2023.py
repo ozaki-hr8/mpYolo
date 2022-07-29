@@ -56,7 +56,7 @@ def calculate_angle(a, b, c):
 mp_drawing = mp.solutions.drawing_utils
 mp_holistic = mp.solutions.holistic
 
-with open('pkl/action.pkl', 'rb') as am:
+with open('pkl/action_3d.pkl', 'rb') as am:
     action_model = pickle.load(am)
 with open('pkl/expression.pkl', 'rb') as em:
     expression_model = pickle.load(em)

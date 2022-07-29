@@ -40,7 +40,7 @@ sc.connect(("192.168.1.33", 1235))
 mp_drawing = mp.solutions.drawing_utils
 mp_holistic =  mp.solutions.holistic
 
-with open('pkl/body_language_ub2.pkl', 'rb') as f:
+with open('pkl/expression.pkl', 'rb') as f:
     model2 = pickle.load(f)
 
 class Person:
