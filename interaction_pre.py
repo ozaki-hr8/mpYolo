@@ -49,13 +49,13 @@ mp_holistic =  mp.solutions.holistic
 
 #Phone
 # class_name ="Holding Phone"
-class_name ="Calling on Phone"
+# class_name ="Calling on Phone"
 # class_name ="None"
 
 #Keybord
 # class_name ="Working on Computer"
 # class_name ="Reading Book"
-# class_name ="None"
+class_name ="None"
 
 #hrcode
 
@@ -244,18 +244,18 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                             # print(rstlist)
                             hval = im0.shape[0]
                             wval = im0.shape[1]
-                            if obj == '67': #cell phone
-                                x = float(xyxy[0]) / wval
-                                y = float(xyxy[1]) / hval
-                                w = float(xyxy[2] - xyxy[0]) / wval
-                                h = float(xyxy[3] - xyxy[1]) / hval
-                                z = round(dataset.depth_frame.get_distance(round(wval*(x+w/2)), round(hval*(y+h/2)))*100)
-                            # if obj == '73': #book
+                            # if obj == '67': #cell phone
                             #     x = float(xyxy[0]) / wval
                             #     y = float(xyxy[1]) / hval
                             #     w = float(xyxy[2] - xyxy[0]) / wval
                             #     h = float(xyxy[3] - xyxy[1]) / hval
                             #     z = round(dataset.depth_frame.get_distance(round(wval*(x+w/2)), round(hval*(y+h/2)))*100)
+                            if obj == '73': #book
+                                x = float(xyxy[0]) / wval
+                                y = float(xyxy[1]) / hval
+                                w = float(xyxy[2] - xyxy[0]) / wval
+                                h = float(xyxy[3] - xyxy[1]) / hval
+                                z = round(dataset.depth_frame.get_distance(round(wval*(x+w/2)), round(hval*(y+h/2)))*100)
                             # if obj == '66': #keyboard
                             #     x = float(xyxy[0]) / wval
                             #     y = float(xyxy[1]) / hval
@@ -326,7 +326,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         row = pose_row+[personz]+obj_row+distanceOP+pose_series
                         row.insert(0,class_name)
 
-                        with open('training_csv/cellphone3d_training.csv',mode='a' ,newline='') as f:
+                        with open('training_csv/book_3d.csv',mode='a' ,newline='') as f:
                             if(x!=0):
                                 csv_writer =csv.writer(f, delimiter=',',quotechar='"',quoting=csv.QUOTE_MINIMAL)
                                 csv_writer.writerow(row)

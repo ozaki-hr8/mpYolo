@@ -10,11 +10,11 @@ from sklearn.model_selection import train_test_split
 from sklearn.metrics import accuracy_score # Accuracy metrics
 import pickle
 
-df = pd.read_csv('csv/cellphone2.csv')
+df = pd.read_csv('training_csv/cellphone2.csv')
 X_train = df.drop('class', axis=1) # features
 y_train = df['class'] # target value
 
-df2 = pd.read_csv('csv/angle_training.csv')
+df2 = pd.read_csv('training_csv/angle_training.csv')
 X_test = df2.drop('class', axis=1) # features
 y_test = df2['class'] # target value
 

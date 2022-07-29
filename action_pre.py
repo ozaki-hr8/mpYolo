@@ -266,7 +266,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         row = pose_row+[personz]+pose_series
                         row.insert(0,class_name)
 
-                        with open('csv/action_3d.csv',mode='a' ,newline='') as f:
+                        with open('training_csv/action_3d.csv',mode='a' ,newline='') as f:
                             csv_writer =csv.writer(f, delimiter=',',quotechar='"',quoting=csv.QUOTE_MINIMAL)
                             csv_writer.writerow(row)
 

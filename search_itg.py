@@ -16,7 +16,7 @@ fps = int(cap.get(cv2.CAP_PROP_FPS))
 
 FPS = 1/(fps*1)
 
-csvfile_path='csv/result_itg.csv'
+csvfile_path='training_csv/result_itg.csv'
 df = pandas.read_csv(filepath_or_buffer=csvfile_path,encoding="cp932")
 
 interaction = input('検索したいインタラクションを入力')
