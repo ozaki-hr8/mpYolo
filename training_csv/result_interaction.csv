@@ -2596,3 +2596,2180 @@ person1,135,200,None,Standing,Down,None
 person1,128,77,None,Sitting,Down,None
 person1,130,115,None,Sitting,Down,None
 person1,524,109,None,Sitting,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,206,71,Neutral,Standing,Down,None
+person1,212,149,Neutral,Standing,Down,None
+person1,213,226,Neutral,Standing,Down,None
+person1,216,283,Neutral,Standing,Down,None
+person1,221,337,Neutral,Standing,Down,None
+person1,224,396,Neutral,Standing,Down,None
+person1,234,429,Neutral,Standing,Down,None
+person1,246,439,Neutral,Standing,Down,None
+person1,259,448,Neutral,Standing,Left Hand Up,None
+person1,270,463,Neutral,Standing,Left Hand Up,None
+person1,277,514,Neutral,Standing,Left Hand Up,None
+person1,278,554,Sad,Standing,Left Hand Up,None
+person1,282,566,Sad,Standing,Left Hand Up,None
+person1,284,560,None,Standing,Left Hand Up,None
+person1,287,549,Neutral,Standing,Left Hand Up,None
+person1,292,524,None,Standing,Left Hand Up,None
+person1,288,512,None,Standing,Left Hand Up,None
+person1,286,508,None,Standing,Left Hand Up,None
+person1,287,486,Sad,Standing,Left Hand Up,None
+person1,283,475,None,Walking,Left Hand Up,None
+person1,276,464,None,Walking,Left Hand Up,None
+person1,264,452,None,Walking,Left Hand Up,None
+person1,256,442,None,Walking,Left Hand Up,None
+person1,249,439,None,Walking,Both Hands Up,Calling on Phone
+person1,244,432,None,Sitting,Both Hands Up,Calling on Phone
+person1,245,416,None,Sitting,Both Hands Up,Calling on Phone
+person1,247,390,Neutral,Sitting,Left Hand Up,Calling on Phone
+person1,245,365,Neutral,Sitting,Left Hand Up,Calling on Phone
+person1,246,358,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,242,358,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,245,367,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,66,377,Sad,Standing,Left Hand Up,None
+person1,245,425,None,Standing,Left Hand Up,Calling on Phone
+person1,245,458,None,Standing,Left Hand Up,Calling on Phone
+person1,246,470,None,Standing,Left Hand Up,Calling on Phone
+person1,245,474,None,Standing,Left Hand Up,Calling on Phone
+person1,248,474,None,Standing,Left Hand Up,Calling on Phone
+person1,250,471,None,Standing,Left Hand Up,None
+person1,247,476,None,Standing,Left Hand Up,Calling on Phone
+person1,250,477,None,Standing,Left Hand Up,Calling on Phone
+person1,250,474,None,Sitting,Left Hand Up,None
+person1,255,473,None,Walking,Both Hands Up,Calling on Phone
+person1,254,454,None,Standing,Left Hand Up,Calling on Phone
+person1,253,438,None,Standing,Left Hand Up,Calling on Phone
+person1,248,430,None,Standing,Left Hand Up,Calling on Phone
+person1,237,432,None,Standing,Left Hand Up,Calling on Phone
+person1,226,435,None,Sitting,Both Hands Up,Calling on Phone
+person1,217,435,None,Sitting,Down,Calling on Phone
+person1,212,447,None,Standing,Left Hand Up,Calling on Phone
+person1,207,447,None,Standing,Down,Calling on Phone
+person1,204,428,None,Sitting,Left Hand Up,Calling on Phone
+person1,200,399,Happy,Standing,Left Hand Up,Calling on Phone
+person1,193,353,Sad,Standing,Left Hand Up,None
+person1,186,310,Sad,Standing,Down,None
+person1,174,294,None,Standing,Down,None
+person1,163,280,None,Walking,Down,None
+person1,159,268,None,Walking,Down,None
+person1,158,270,None,Walking,Down,None
+person1,157,278,None,Walking,Down,None
+person1,160,279,None,Walking,Down,None
+person1,169,293,None,Walking,Down,None
+person1,66,338,None,Walking,Down,None
+person1,189,402,None,Walking,Down,None
+person1,206,450,None,Walking,Down,None
+person1,215,471,None,Walking,Down,None
+person1,224,469,None,Walking,Down,None
+person1,233,447,None,Walking,Down,None
+person1,245,429,None,Walking,Down,None
+person1,254,417,None,Walking,Down,None
+person1,272,384,None,Walking,Down,None
+person1,284,381,None,Sitting,Down,None
+person1,66,372,None,Sitting,Down,None
+person1,66,358,None,Sitting,Down,None
+person1,66,351,None,Sitting,Down,None
+person1,66,350,None,Sitting,Down,None
+person1,66,344,None,Walking,Down,None
+person1,66,348,None,Walking,Down,None
+person1,264,358,Neutral,Walking,Down,None
+person1,256,375,Sad,Sitting,Down,None
+person1,256,374,Neutral,Sitting,Down,None
+person1,264,321,Neutral,Sitting,Down,None
+person1,287,280,None,Sitting,Down,None
+person1,287,279,None,Sitting,Down,None
+person1,307,285,None,Sitting,Down,None
+person1,311,298,Neutral,Sitting,Down,None
+person1,66,300,Neutral,Sitting,Down,None
+person1,312,319,Neutral,Sitting,Down,None
+person1,313,341,None,Walking,Down,Holding Phone
+person1,321,348,None,Sitting,Down,None
+person1,303,327,None,Walking,Down,None
+person1,321,347,None,Walking,Down,None
+person1,303,325,None,Walking,Down,None
+person1,301,325,None,Walking,Down,None
+person1,299,325,None,Walking,Down,Holding Phone
+person1,306,448,None,Sitting,Down,Holding Phone
+person1,310,448,None,Sitting,Down,None
+person1,303,448,None,Sitting,Down,None
+person1,316,497,Sad,Sitting,Down,None
+person1,319,515,Sad,Sitting,Down,None
+person1,325,537,Sad,Sitting,Down,Holding Phone
+person1,332,551,None,Sitting,Down,None
+person1,318,576,Sad,Sitting,Down,Holding Phone
+person1,318,599,Sad,Sitting,Down,None
+person1,316,623,Sad,Sitting,Down,None
+person1,312,642,Sad,Sitting,Down,Holding Phone
+person1,308,601,None,Walking,Both Hands Up,None
+person1,313,601,None,Walking,Down,None
+person1,312,601,None,Walking,Down,None
+person1,312,601,None,Walking,Down,None
+person1,316,601,None,Walking,Down,None
+person1,314,601,None,Walking,Down,None
+person1,313,601,None,Walking,Down,None
+person1,319,646,Sad,Walking,Down,None
+person1,308,632,None,Sitting,Down,None
+person1,311,605,Sad,Sitting,Down,None
+person1,311,587,Sad,Sitting,Down,None
+person1,307,559,None,Sitting,Down,None
+person1,307,528,None,Walking,Down,None
+person1,302,517,None,Sitting,Down,None
+person1,306,510,None,Sitting,Down,None
+person1,308,492,None,Sitting,Down,None
+person1,316,479,None,Sitting,Down,None
+person1,332,475,None,Sitting,Down,Holding Phone
+person1,334,468,Sad,Sitting,Down,None
+person1,339,466,Sad,Sitting,Down,None
+person1,340,468,Sad,Sitting,Down,None
+person1,347,464,Sad,Sitting,Down,None
+person1,347,466,Sad,Sitting,Down,None
+person1,346,467,Sad,Sitting,Down,None
+person1,349,468,None,Sitting,Down,Holding Phone
+person1,345,466,None,Sitting,Down,None
+person1,339,467,Sad,Sitting,Down,None
+person1,319,460,None,Sitting,Down,None
+person1,305,439,None,Standing,Down,None
+person1,298,423,None,Standing,Down,None
+person1,292,405,None,Standing,Down,None
+person1,291,375,Sad,Standing,Down,None
+person1,285,353,Sad,Standing,Down,None
+person1,281,333,Sad,Standing,Down,None
+person1,259,306,Sad,Standing,Down,None
+person1,246,270,Sad,Standing,Down,None
+person1,236,228,Sad,Standing,Down,None
+person1,218,160,Sad,Standing,Down,None
+person1,201,108,Sad,Standing,Down,None
+person1,188,52,Sad,Walking,Down,None
+person1,178,52,None,Walking,Down,None
+person1,740,52,None,Walking,Down,None
+person1,197,279,Sad,Sitting,Down,None
+person1,217,332,Sad,Sitting,Down,None
+person1,66,348,Sad,Walking,Down,None
+person1,246,351,Sad,Sitting,Down,None
+person1,247,356,None,Sitting,Down,None
+person1,246,361,Sad,Sitting,Down,None
+person1,235,375,Neutral,Walking,Down,None
+person1,218,394,None,Walking,Both Hands Up,Holding Phone
+person1,210,404,Sad,Walking,Down,None
+person1,203,415,Sad,Walking,Down,Holding Phone
+person1,198,455,None,Walking,Both Hands Up,Reading Book
+person1,200,437,None,Walking,Down,Holding Phone
+person1,200,472,None,Walking,Both Hands Up,Calling on Phone
+person1,203,447,Sad,Walking,Left Hand Up,Holding Phone
+person1,204,468,None,Walking,Both Hands Up,Calling on Phone
+person1,204,446,None,Walking,Left Hand Up,Holding Phone
+person1,205,439,None,Walking,Left Hand Up,Holding Phone
+person1,204,438,None,Walking,Left Hand Up,Holding Phone
+person1,205,442,None,Walking,Down,Holding Phone
+person1,201,496,None,Walking,Both Hands Up,Reading Book
+person1,197,468,None,Walking,Both Hands Up,Reading Book
+person1,198,491,None,Walking,Down,Holding Phone
+person1,194,491,None,Walking,Down,Holding Phone
+person1,192,491,None,Walking,Down,None
+person1,190,491,None,Walking,Down,None
+person1,191,491,None,Walking,Down,None
+person1,188,503,None,Walking,Right Hand Up,None
+person1,188,503,None,Sitting,Down,None
+person1,189,493,None,Sitting,Down,None
+person1,191,493,None,Sitting,Down,None
+person1,191,493,None,Sitting,Down,None
+person1,193,493,None,Sitting,Down,None
+person1,192,502,None,Walking,Down,None
+person1,195,502,None,Walking,Down,None
+person1,200,502,None,Walking,Down,None
+person1,202,502,None,Walking,Down,None
+person1,201,502,None,Walking,Down,None
+person1,204,502,None,Walking,Down,None
+person1,199,502,None,Walking,Down,None
+person1,199,502,None,Walking,Down,None
+person1,197,502,None,Walking,Down,None
+person1,196,502,None,Walking,Down,None
+person1,196,502,None,Walking,Down,None
+person1,195,502,None,Walking,Down,None
+person1,200,438,None,Walking,Down,None
+person1,204,438,None,Walking,Down,None
+person1,209,429,None,Walking,Down,None
+person1,213,403,None,Walking,Down,None
+person1,216,394,None,Walking,Down,None
+person1,215,393,None,Walking,Down,None
+person1,216,394,None,Walking,Down,None
+person1,216,401,None,Walking,Down,None
+person1,215,402,None,Walking,Down,None
+person1,209,436,None,Walking,Down,None
+person1,210,432,None,Walking,Down,None
+person1,207,437,None,Walking,Down,None
+person1,209,432,None,Walking,Down,None
+person1,207,431,None,Walking,Down,None
+person1,208,423,None,Walking,Down,None
+person1,210,419,None,Walking,Down,None
+person1,211,418,None,Walking,Down,None
+person1,209,418,None,Walking,Down,None
+person1,210,417,None,Walking,Down,None
+person1,211,415,None,Walking,Down,None
+person1,207,426,None,Walking,Down,None
+person1,207,425,None,Walking,Down,None
+person1,209,419,None,Walking,Down,None
+person1,208,424,None,Walking,Down,None
+person1,208,418,None,Sitting,Down,None
+person1,206,423,None,Walking,Down,None
+person1,208,418,None,Sitting,Down,None
+person1,207,417,None,Sitting,Down,None
+person1,209,416,Sad,Sitting,Down,None
+person1,208,416,Sad,Sitting,Down,None
+person1,207,416,Sad,Sitting,Down,None
+person1,206,416,Sad,Sitting,Down,None
+person1,205,417,Sad,Sitting,Down,None
+person1,205,417,Sad,Sitting,Down,None
+person1,205,417,Sad,Sitting,Down,None
+person1,205,417,Sad,Sitting,Down,None
+person1,205,418,Sad,Sitting,Down,None
+person1,205,418,None,Sitting,Down,None
+person1,204,418,None,Sitting,Down,None
+person1,201,416,None,Sitting,Down,None
+person1,202,404,None,Sitting,Down,None
+person1,203,387,None,Sitting,Down,None
+person1,201,376,None,Walking,Down,None
+person1,202,375,Neutral,Walking,Down,None
+person1,203,370,None,Walking,Down,None
+person1,203,372,None,Walking,Down,None
+person1,204,368,None,Sitting,Left Hand Up,Reading Book
+person1,205,359,None,Walking,Down,None
+person1,206,353,None,Sitting,Down,None
+person1,207,347,None,Walking,Down,None
+person1,211,337,Neutral,Walking,Down,None
+person1,212,331,None,Walking,Down,None
+person1,213,322,None,Sitting,Down,None
+person1,214,321,None,Sitting,Down,None
+person1,214,324,None,Sitting,Down,None
+person1,212,329,None,Sitting,Down,None
+person1,211,335,None,Walking,Down,None
+person1,66,345,None,Walking,Down,None
+person1,218,361,None,Walking,Down,None
+person1,66,367,None,Sitting,Down,None
+person1,217,420,None,Sitting,Down,None
+person1,219,392,None,Sitting,Left Hand Up,None
+person1,221,388,None,Walking,Down,None
+person1,223,389,None,Walking,Down,None
+person1,222,386,None,Walking,Down,None
+person1,220,384,None,Walking,Down,None
+person1,221,383,None,Walking,Down,None
+person1,222,382,None,Walking,Down,None
+person1,220,387,None,Walking,Down,None
+person1,218,386,None,Walking,Down,None
+person1,219,390,None,Sitting,Down,None
+person1,219,399,None,Standing,Down,None
+person1,221,397,None,Sitting,Down,None
+person1,222,395,None,Walking,Down,None
+person1,221,397,None,Sitting,Down,None
+person1,221,401,None,Sitting,Down,None
+person1,222,403,None,Sitting,Down,None
+person1,221,404,None,Sitting,Down,None
+person1,222,403,None,Sitting,Down,None
+person1,221,402,None,Sitting,Down,None
+person1,222,402,None,Sitting,Down,None
+person1,221,398,None,Sitting,Down,None
+person1,222,397,None,Sitting,Down,None
+person1,223,397,Neutral,Sitting,Down,None
+person1,225,397,Neutral,Sitting,Down,None
+person1,224,397,Neutral,Sitting,Down,None
+person1,224,397,Neutral,Sitting,Down,None
+person1,223,397,Neutral,Sitting,Down,None
+person1,224,397,Neutral,Sitting,Down,None
+person1,224,396,Neutral,Sitting,Down,None
+person1,225,395,None,Sitting,Down,None
+person1,224,394,Neutral,Sitting,Down,None
+person1,219,392,Neutral,Sitting,Down,None
+person1,217,388,None,Sitting,Down,None
+person1,216,387,None,Sitting,Down,None
+person1,214,386,None,Sitting,Down,None
+person1,212,384,None,Sitting,Down,None
+person1,207,380,None,Sitting,Down,None
+person1,206,373,None,Sitting,Down,None
+person1,205,380,None,Walking,Down,None
+person1,204,371,None,Walking,Down,None
+person1,204,370,None,Walking,Down,None
+person1,202,369,None,Walking,Down,None
+person1,203,369,None,Sitting,Down,None
+person1,202,368,None,Sitting,Down,None
+person1,201,369,None,Sitting,Down,None
+person1,202,371,None,Walking,Down,None
+person1,202,371,None,Sitting,Down,None
+person1,202,371,Neutral,Sitting,Down,None
+person1,202,390,None,Walking,Down,None
+person1,203,388,None,Walking,Down,None
+person1,202,402,None,Sitting,Down,None
+person1,203,389,None,Walking,Down,None
+person1,205,376,None,Walking,Down,None
+person1,205,374,None,Walking,Down,None
+person1,205,373,None,Sitting,Down,None
+person1,205,373,None,Sitting,Down,None
+person1,205,372,None,Walking,Down,None
+person1,205,375,None,Walking,Down,None
+person1,205,374,None,Sitting,Down,None
+person1,205,373,None,Sitting,Down,None
+person1,204,372,Neutral,Sitting,Down,None
+person1,205,368,None,Sitting,Down,None
+person1,66,363,None,Sitting,Down,None
+person1,66,361,None,Sitting,Down,None
+person1,208,361,None,Sitting,Down,None
+person1,66,362,None,Sitting,Down,None
+person1,66,362,None,Sitting,Down,None
+person1,66,363,None,Sitting,Down,None
+person1,66,363,None,Sitting,Down,None
+person1,66,364,None,Sitting,Down,None
+person1,66,364,None,Sitting,Down,None
+person1,206,370,None,Walking,Down,None
+person1,207,371,None,Walking,Down,None
+person1,207,372,None,Walking,Down,None
+person1,209,373,None,Walking,Down,None
+person1,209,371,None,Walking,Down,None
+person1,210,369,None,Sitting,Down,None
+person1,214,370,None,Sitting,Down,None
+person1,217,372,None,Walking,Down,None
+person1,219,381,None,Walking,Down,None
+person1,222,385,None,Sitting,Down,None
+person1,224,386,None,Sitting,Down,None
+person1,224,385,None,Sitting,Down,None
+person1,223,374,None,Walking,Down,None
+person1,225,356,None,Walking,Down,None
+person1,224,346,None,Walking,Down,None
+person1,227,345,None,Sitting,Down,None
+person1,66,350,None,Walking,Down,None
+person1,66,369,None,Walking,Down,None
+person1,235,403,None,Walking,Down,None
+person1,249,419,None,Sitting,Down,None
+person1,250,432,None,Sitting,Down,None
+person1,264,419,None,Sitting,Down,None
+person1,271,405,None,Walking,Down,None
+person1,277,387,None,Walking,Down,None
+person1,279,388,None,Sitting,Down,None
+person1,291,390,Neutral,Sitting,Down,None
+person1,288,394,None,Sitting,Down,None
+person1,284,440,None,Sitting,Down,None
+person1,282,431,None,Sitting,Down,None
+person1,282,414,None,Sitting,Down,None
+person1,282,387,None,Walking,Down,None
+person1,292,352,None,Walking,Down,None
+person1,288,341,None,Walking,Down,None
+person1,307,299,None,Walking,Down,None
+person1,66,295,None,Walking,Down,None
+person1,307,303,None,Walking,Down,None
+person1,310,323,None,Walking,Down,None
+person1,692,329,None,Walking,Down,None
+person1,66,350,None,Sitting,Down,None
+person1,66,358,None,Sitting,Down,None
+person1,66,355,None,Sitting,Down,None
+person1,310,345,None,Sitting,Down,None
+person1,306,330,None,Walking,Down,None
+person1,305,323,None,Sitting,Down,None
+person1,304,322,None,Sitting,Down,None
+person1,306,322,None,Sitting,Down,None
+person1,303,324,None,Sitting,Down,None
+person1,304,324,None,Sitting,Down,None
+person1,305,325,None,Sitting,Down,None
+person1,301,329,None,Sitting,Down,None
+person1,305,332,None,Walking,Down,None
+person1,307,332,None,Sitting,Down,None
+person1,303,331,None,Sitting,Down,None
+person1,302,330,None,Sitting,Down,Reading Book
+person1,301,330,None,Sitting,Down,None
+person1,305,329,None,Sitting,Down,None
+person1,304,328,None,Sitting,Down,None
+person1,303,327,None,Sitting,Down,None
+person1,303,327,None,Sitting,Down,None
+person1,301,327,None,Sitting,Down,None
+person1,300,327,None,Sitting,Down,None
+person1,299,327,None,Sitting,Down,None
+person1,300,327,None,Sitting,Down,None
+person1,304,328,None,Sitting,Down,None
+person1,301,328,None,Sitting,Down,None
+person1,304,328,None,Sitting,Down,None
+person1,306,329,None,Sitting,Down,None
+person1,307,329,None,Sitting,Down,None
+person1,308,330,None,Sitting,Down,None
+person1,305,330,None,Sitting,Down,None
+person1,303,330,None,Sitting,Down,Reading Book
+person1,302,330,None,Sitting,Down,Reading Book
+person1,300,328,None,Sitting,Down,None
+person1,302,326,None,Sitting,Down,None
+person1,300,324,None,Sitting,Down,None
+person1,300,331,None,Sitting,Both Hands Up,None
+person1,301,329,None,Sitting,Down,None
+person1,302,327,None,Sitting,Down,None
+person1,301,326,None,Sitting,Down,None
+person1,301,326,None,Walking,Down,None
+person1,300,326,None,Sitting,Down,None
+person1,301,327,None,Sitting,Down,None
+person1,303,327,None,Sitting,Down,None
+person1,306,329,None,Sitting,Down,None
+person1,307,329,None,Sitting,Down,None
+person1,304,330,None,Sitting,Down,None
+person1,66,332,None,Sitting,Down,None
+person1,302,333,None,Sitting,Down,None
+person1,300,334,None,Sitting,Down,None
+person1,302,334,None,Walking,Down,None
+person1,301,334,None,Sitting,Down,None
+person1,302,334,None,Sitting,Down,None
+person1,302,334,None,Sitting,Down,None
+person1,301,334,None,Sitting,Down,None
+person1,304,334,None,Sitting,Down,None
+person1,305,334,None,Sitting,Down,None
+person1,303,334,None,Sitting,Down,None
+person1,305,334,None,Sitting,Down,None
+person1,303,334,None,Sitting,Down,None
+person1,302,334,None,Sitting,Down,None
+person1,303,334,None,Sitting,Down,None
+person1,301,334,None,Sitting,Down,None
+person1,302,334,None,Sitting,Down,None
+person1,300,334,None,Sitting,Down,None
+person1,299,334,None,Sitting,Down,Reading Book
+person1,302,333,None,Sitting,Down,None
+person1,305,333,None,Sitting,Down,None
+person1,302,333,None,Sitting,Down,None
+person1,304,333,None,Sitting,Down,None
+person1,303,333,None,Sitting,Down,Reading Book
+person1,304,333,None,Sitting,Down,None
+person1,307,333,None,Sitting,Down,None
+person1,306,333,None,Sitting,Down,None
+person1,305,333,None,Sitting,Down,None
+person1,303,333,None,Sitting,Down,None
+person1,303,333,None,Sitting,Down,None
+person1,305,333,None,Sitting,Down,None
+person1,306,333,None,Sitting,Down,None
+person1,304,334,None,Sitting,Down,Reading Book
+person1,302,333,None,Sitting,Down,Reading Book
+person1,304,333,None,Sitting,Down,None
+person1,300,333,None,Sitting,Down,None
+person1,301,332,None,Sitting,Down,None
+person1,298,330,None,Sitting,Down,None
+person1,295,329,None,Sitting,Down,None
+person1,281,324,None,Sitting,Down,None
+person1,256,324,None,Standing,Down,None
+person1,237,337,Neutral,Walking,Down,None
+person1,230,366,Neutral,Sitting,Down,None
+person1,219,359,Neutral,Walking,Down,None
+person1,208,339,None,Walking,Down,None
+person1,194,300,None,Walking,Down,None
+person1,178,256,None,Walking,Down,None
+person1,165,238,None,Sitting,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,162,442,None,Sitting,Right Hand Up,None
+person1,161,457,None,Sitting,Down,None
+person1,160,472,None,Sitting,Down,None
+person1,162,472,None,Sitting,Down,None
+person1,167,404,Sad,Sitting,Down,None
+person1,173,366,Sad,Sitting,Down,None
+person1,180,325,Sad,Sitting,Down,None
+person1,185,305,Sad,Sitting,Down,None
+person1,188,315,Sad,Sitting,Down,None
+person1,191,340,Sad,Sitting,Down,None
+person1,66,362,Sad,Sitting,Down,None
+person1,197,377,Sad,Sitting,Down,None
+person1,198,389,Sad,Sitting,Down,None
+person1,196,401,Sad,Walking,Down,None
+person1,195,399,Sad,Walking,Down,None
+person1,194,398,Sad,Sitting,Down,None
+person1,191,411,None,Sitting,Down,Reading Book
+person1,190,411,None,Sitting,Down,Reading Book
+person1,189,411,None,Sitting,Down,Reading Book
+person1,190,411,None,Walking,Down,Reading Book
+person1,190,412,None,Walking,Down,Reading Book
+person1,191,416,None,Walking,Down,Reading Book
+person1,191,419,None,Walking,Down,Reading Book
+person1,190,421,None,Walking,Down,Reading Book
+person1,190,421,None,Walking,Down,Reading Book
+person1,190,423,None,Walking,Down,Reading Book
+person1,189,426,None,Sitting,Down,Reading Book
+person1,189,432,None,Sitting,Down,Reading Book
+person1,190,428,Sad,Walking,Down,Reading Book
+person1,192,421,None,Walking,Down,Reading Book
+person1,194,410,None,Walking,Down,None
+person1,195,399,Sad,Sitting,Down,None
+person1,198,387,None,Walking,Down,None
+person1,198,380,None,Walking,Down,Reading Book
+person1,197,377,None,Walking,Down,Reading Book
+person1,197,383,Sad,Walking,Down,None
+person1,200,385,Sad,Sitting,Down,None
+person1,198,386,Sad,Sitting,Right Hand Up,None
+person1,197,388,Sad,Sitting,Right Hand Up,None
+person1,195,388,Sad,Sitting,Right Hand Up,None
+person1,194,389,Sad,Sitting,Right Hand Up,None
+person1,194,390,Sad,Sitting,Down,None
+person1,192,387,Neutral,Sitting,Down,None
+person1,187,381,Neutral,Standing,Down,None
+person1,186,373,Neutral,Standing,Down,None
+person1,187,385,Neutral,Standing,Down,None
+person1,187,446,None,Standing,Down,None
+person1,192,489,Neutral,Sitting,Down,None
+person1,197,533,Neutral,Sitting,Down,None
+person1,202,547,Neutral,Sitting,Down,None
+person1,207,546,Neutral,Sitting,Down,None
+person1,209,553,Neutral,Sitting,Down,Reading Book
+person1,211,559,Neutral,Sitting,Down,Reading Book
+person1,211,563,Neutral,Sitting,Down,Reading Book
+person1,210,563,Neutral,Sitting,Down,None
+person1,208,563,Neutral,Sitting,Down,None
+person1,209,563,Neutral,Sitting,Down,None
+person1,208,566,Neutral,Sitting,Down,None
+person1,208,565,Neutral,Sitting,Down,None
+person1,208,564,Neutral,Sitting,Down,None
+person1,209,563,Neutral,Sitting,Down,None
+person1,208,565,Neutral,Sitting,Down,None
+person1,207,566,Neutral,Sitting,Down,None
+person1,206,565,Neutral,Sitting,Down,None
+person1,204,564,Neutral,Sitting,Down,None
+person1,201,539,Neutral,Standing,Down,None
+person1,194,515,Neutral,Standing,Down,None
+person1,192,505,Neutral,Sitting,Down,None
+person1,195,514,Neutral,Sitting,Down,None
+person1,193,529,Neutral,Standing,Down,None
+person1,192,531,Neutral,Standing,Down,None
+person1,192,522,Neutral,Standing,Down,None
+person1,192,523,None,Standing,Down,None
+person1,190,496,None,Standing,Down,None
+person1,188,470,Neutral,Standing,Down,None
+person1,184,417,Neutral,Sitting,Down,None
+person1,178,341,Neutral,Sitting,Down,None
+person1,171,293,None,Sitting,Down,None
+person1,167,275,None,Sitting,Down,None
+person1,165,257,Sad,Sitting,Down,None
+person1,162,239,Sad,Sitting,Down,None
+person1,159,205,Sad,Sitting,Down,None
+person1,155,161,Sad,Sitting,Down,None
+person1,193,389,Neutral,Sitting,Down,None
+person1,192,391,Neutral,Sitting,Down,None
+person1,190,391,Neutral,Sitting,Down,None
+person1,189,394,Neutral,Sitting,Down,None
+person1,189,394,Neutral,Sitting,Down,None
+person1,190,393,Neutral,Sitting,Down,None
+person1,191,394,Neutral,Sitting,Down,None
+person1,190,399,Neutral,Sitting,Down,None
+person1,193,396,Neutral,Sitting,Down,None
+person1,192,407,Neutral,Sitting,Down,None
+person1,191,405,Neutral,Sitting,Down,None
+person1,190,404,Neutral,Sitting,Down,None
+person1,190,402,Neutral,Sitting,Down,None
+person1,188,397,Neutral,Sitting,Down,None
+person1,188,398,Neutral,Sitting,Down,None
+person1,188,402,Neutral,Sitting,Down,None
+person1,185,405,Neutral,Sitting,Down,None
+person1,174,432,Neutral,Sitting,Down,None
+person1,172,437,Neutral,Sitting,Right Hand Up,None
+person1,172,447,Neutral,Sitting,Down,None
+person1,174,447,Neutral,Sitting,Down,None
+person1,176,466,Neutral,Sitting,Down,None
+person1,180,472,Neutral,Sitting,Down,None
+person1,181,514,None,Sitting,Down,None
+person1,179,527,None,Sitting,Down,None
+person1,177,534,None,Sitting,Down,Working on Computer
+person1,178,534,None,Sitting,Down,None
+person1,176,527,Neutral,Sitting,Down,None
+person1,173,489,Neutral,Sitting,Down,None
+person1,172,439,Neutral,Sitting,Down,None
+person1,172,416,Neutral,Sitting,Down,None
+person1,171,418,Neutral,Sitting,Down,None
+person1,173,414,Neutral,Sitting,Down,None
+person1,174,415,Neutral,Sitting,Down,None
+person1,177,401,Neutral,Sitting,Down,None
+person1,179,392,Neutral,Sitting,Down,None
+person1,181,376,Neutral,Sitting,Down,None
+person1,180,361,Neutral,Sitting,Down,None
+person1,179,347,Neutral,Sitting,Right Hand Up,None
+person1,179,342,Neutral,Sitting,Right Hand Up,None
+person1,178,335,Neutral,Sitting,Right Hand Up,None
+person1,178,341,Neutral,Sitting,Down,None
+person1,177,335,Neutral,Sitting,Both Hands Up,None
+person1,177,332,Neutral,Sitting,Down,None
+person1,177,330,Neutral,Sitting,Down,None
+person1,177,324,Neutral,Sitting,Down,None
+person1,173,322,Neutral,Sitting,Down,None
+person1,170,286,Neutral,Sitting,Down,None
+person1,162,247,Sad,Sitting,Down,None
+person1,158,211,Sad,Sitting,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,311,305,None,Sitting,Down,None
+person1,319,291,None,Sitting,Down,None
+person1,326,283,None,Walking,Down,None
+person1,324,282,None,Walking,Down,None
+person1,342,282,None,Sitting,Down,None
+person1,328,285,None,Sitting,Down,None
+person1,327,293,None,Sitting,Down,None
+person1,327,302,None,Sitting,Down,None
+person1,328,307,None,Sitting,Down,None
+person1,340,312,None,Sitting,Down,None
+person1,339,310,None,Sitting,Down,None
+person1,341,308,None,Sitting,Down,None
+person1,345,301,None,Sitting,Down,None
+person1,342,294,None,Sitting,Down,None
+person1,341,289,None,Sitting,Down,None
+person1,345,287,None,Sitting,Down,None
+person1,345,287,None,Sitting,Down,None
+person1,346,287,None,Sitting,Down,None
+person1,345,287,None,Sitting,Down,None
+person1,344,286,None,Sitting,Down,None
+person1,345,286,None,Sitting,Down,None
+person1,342,286,None,Sitting,Down,None
+person1,344,286,None,Sitting,Down,None
+person1,345,286,None,Sitting,Down,None
+person1,344,286,None,Sitting,Down,None
+person1,341,285,None,Sitting,Down,None
+person1,342,286,None,Sitting,Down,None
+person1,342,286,None,Sitting,Down,None
+person1,345,286,None,Sitting,Down,None
+person1,342,284,None,Sitting,Down,None
+person1,340,280,None,Sitting,Down,None
+person1,341,273,None,Sitting,Down,None
+person1,336,265,None,Sitting,Down,None
+person1,341,257,None,Sitting,Down,None
+person1,347,254,None,Sitting,Down,None
+person1,339,253,None,Sitting,Down,None
+person1,341,253,None,Sitting,Down,None
+person1,342,252,None,Sitting,Down,None
+person1,342,252,None,Sitting,Down,None
+person1,342,253,None,Sitting,Down,None
+person1,344,254,None,Sitting,Down,None
+person1,349,253,None,Sitting,Down,None
+person1,358,253,None,Sitting,Down,None
+person1,359,254,None,Sitting,Down,None
+person1,364,254,None,Sitting,Down,None
+person1,358,256,None,Sitting,Down,None
+person1,345,259,None,Sitting,Down,None
+person1,349,262,None,Sitting,Down,None
+person1,347,262,None,Sitting,Down,None
+person1,340,261,None,Sitting,Down,None
+person1,351,260,None,Sitting,Down,None
+person1,346,260,None,Sitting,Down,None
+person1,349,265,None,Sitting,Down,None
+person1,342,269,None,Sitting,Down,None
+person1,345,272,None,Sitting,Down,None
+person1,347,274,None,Sitting,Down,None
+person1,345,274,None,Sitting,Down,None
+person1,344,272,None,Sitting,Down,None
+person1,341,272,None,Sitting,Down,None
+person1,341,272,None,Sitting,Down,None
+person1,340,270,None,Sitting,Down,None
+person1,349,268,None,Sitting,Down,None
+person1,350,266,None,Sitting,Down,None
+person1,345,268,None,Sitting,Down,Reading Book
+person1,347,273,None,Sitting,Down,Reading Book
+person1,347,273,None,Sitting,Down,None
+person1,341,272,None,Sitting,Down,None
+person1,345,270,None,Sitting,Down,None
+person1,347,269,None,Sitting,Down,None
+person1,344,267,None,Sitting,Down,None
+person1,344,267,None,Sitting,Down,None
+person1,345,267,None,Sitting,Down,None
+person1,345,267,None,Sitting,Down,None
+person1,345,268,None,Sitting,Down,None
+person1,339,272,None,Sitting,Down,Reading Book
+person1,336,272,None,Sitting,Down,None
+person1,340,269,None,Sitting,Down,None
+person1,342,267,None,Sitting,Down,None
+person1,341,267,None,Sitting,Down,None
+person1,342,267,None,Sitting,Down,None
+person1,337,272,None,Sitting,Down,Reading Book
+person1,342,273,None,Sitting,Down,Reading Book
+person1,337,275,None,Sitting,Down,Reading Book
+person1,336,276,None,Sitting,Down,Reading Book
+person1,340,275,None,Sitting,Down,Reading Book
+person1,342,275,None,Sitting,Down,Reading Book
+person1,336,276,None,Sitting,Down,Reading Book
+person1,342,276,None,Sitting,Down,Reading Book
+person1,336,276,None,Sitting,Down,Reading Book
+person1,337,270,None,Sitting,Down,None
+person1,341,269,None,Sitting,Down,None
+person1,344,274,None,Sitting,Down,Holding Phone
+person1,354,275,None,Sitting,Down,None
+person1,347,280,None,Sitting,Down,None
+person1,355,283,None,Sitting,Down,None
+person1,351,290,None,Sitting,Down,None
+person1,346,294,None,Sitting,Down,None
+person1,347,296,None,Sitting,Down,None
+person1,347,295,None,Sitting,Down,None
+person1,341,297,None,Sitting,Down,None
+person1,347,295,None,Sitting,Down,None
+person1,346,294,None,Sitting,Down,None
+person1,346,294,None,Sitting,Down,None
+person1,344,294,None,Sitting,Left Hand Up,None
+person1,347,301,None,Sitting,Down,None
+person1,347,296,None,Sitting,Down,Holding Book
+person1,349,294,None,Sitting,Down,None
+person1,350,289,None,Sitting,Down,None
+person1,349,290,None,Sitting,Down,None
+person1,345,290,None,Sitting,Down,None
+person1,349,291,None,Sitting,Down,None
+person1,347,295,None,Sitting,Down,None
+person1,344,293,None,Sitting,Down,None
+person1,345,293,None,Sitting,Down,None
+person1,341,301,None,Sitting,Down,None
+person1,345,300,None,Sitting,Down,None
+person1,341,298,None,Sitting,Down,None
+person1,341,297,None,Sitting,Down,None
+person1,337,296,None,Sitting,Down,None
+person1,346,294,None,Sitting,Down,None
+person1,347,293,None,Sitting,Down,None
+person1,347,293,None,Sitting,Down,None
+person1,347,293,None,Sitting,Down,None
+person1,344,293,None,Sitting,Down,None
+person1,344,293,None,Sitting,Down,None
+person1,350,293,None,Sitting,Down,None
+person1,350,291,None,Sitting,Down,None
+person1,349,291,None,Sitting,Down,None
+person1,349,290,None,Sitting,Down,None
+person1,351,289,None,Sitting,Down,None
+person1,345,283,None,Sitting,Down,None
+person1,346,275,None,Sitting,Down,None
+person1,342,267,None,Sitting,Down,None
+person1,340,261,None,Sitting,Down,None
+person1,345,258,None,Sitting,Down,None
+person1,341,260,None,Sitting,Down,None
+person1,340,261,None,Sitting,Down,None
+person1,342,261,None,Sitting,Down,None
+person1,341,260,None,Sitting,Down,None
+person1,340,260,None,Sitting,Down,None
+person1,344,260,None,Sitting,Down,None
+person1,344,260,None,Sitting,Down,None
+person1,342,261,None,Sitting,Down,None
+person1,340,262,None,Sitting,Down,None
+person1,340,262,None,Sitting,Down,None
+person1,339,262,None,Sitting,Down,None
+person1,339,262,None,Sitting,Down,None
+person1,340,262,None,Sitting,Down,None
+person1,340,262,None,Sitting,Down,None
+person1,341,262,None,Sitting,Down,None
+person1,341,262,None,Sitting,Down,None
+person1,339,262,None,Sitting,Down,None
+person1,341,263,None,Sitting,Down,None
+person1,342,265,None,Sitting,Down,None
+person1,341,268,None,Sitting,Down,None
+person1,342,270,None,Sitting,Down,None
+person1,344,275,None,Sitting,Down,None
+person1,337,279,None,Sitting,Down,None
+person1,334,288,None,Sitting,Down,None
+person1,309,295,None,Sitting,Down,None
+person1,296,306,None,Sitting,Down,None
+person1,289,321,None,Sitting,Down,None
+person1,275,334,None,Sitting,Down,None
+person1,268,323,None,Sitting,Down,None
+person1,254,309,None,Sitting,Down,Reading Book
+person1,240,282,None,Walking,Down,None
+person1,231,278,None,Sitting,Down,None
+person1,228,283,None,Sitting,Down,None
+person1,225,294,None,Sitting,Down,None
+person1,222,291,None,Sitting,Down,None
+person1,216,283,None,Sitting,Down,None
+person1,211,261,None,Walking,Down,None
+person1,201,232,None,Standing,Down,None
+person1,193,232,None,Standing,Down,None
+person1,177,193,None,Sitting,Down,None
+person1,166,193,None,Sitting,Down,None
+person1,158,193,None,Sitting,Down,None
+person1,153,193,None,Sitting,Down,None
+person1,66,671,None,None,Down,None
+person1,248,310,None,Walking,Down,None
+person1,261,309,None,Walking,Down,Holding Phone
+person1,282,294,None,Walking,Down,None
+person1,280,293,None,Walking,Down,None
+person1,291,295,None,Walking,Down,None
+person1,292,302,None,Walking,Down,None
+person1,299,307,None,Sitting,Down,None
+person1,312,312,None,Sitting,Down,None
+person1,311,321,None,Sitting,Left Hand Up,None
+person1,66,326,None,Sitting,Down,None
+person1,326,338,None,Sitting,Down,Reading Book
+person1,334,337,None,Walking,Down,Reading Book
+person1,333,327,None,Sitting,Down,None
+person1,334,309,None,Sitting,Down,None
+person1,335,297,None,Sitting,Down,None
+person1,341,288,None,Walking,Down,None
+person1,339,283,None,Sitting,Down,None
+person1,337,280,None,Sitting,Down,None
+person1,351,275,None,Sitting,Down,None
+person1,344,282,None,Sitting,Down,Reading Book
+person1,337,282,None,Walking,Down,Reading Book
+person1,340,278,None,Walking,Down,Reading Book
+person1,342,274,None,Walking,Down,Reading Book
+person1,341,270,None,Walking,Down,Reading Book
+person1,344,272,None,Walking,Down,Reading Book
+person1,344,273,None,Walking,Down,Reading Book
+person1,339,267,None,Sitting,Down,None
+person1,344,264,None,Sitting,Down,None
+person1,341,265,None,Sitting,Down,None
+person1,341,267,None,Sitting,Down,None
+person1,350,267,None,Sitting,Down,None
+person1,349,276,None,Sitting,Both Hands Up,None
+person1,346,282,None,Sitting,Down,None
+person1,346,290,None,Sitting,Down,None
+person1,342,294,None,Sitting,Down,None
+person1,342,297,None,Sitting,Down,None
+person1,342,301,None,Sitting,Down,None
+person1,342,302,None,Sitting,Down,None
+person1,340,304,None,Sitting,Down,None
+person1,337,305,None,Sitting,Down,None
+person1,341,305,None,Sitting,Down,None
+person1,340,303,None,Sitting,Down,None
+person1,340,303,None,Sitting,Down,None
+person1,336,302,None,Sitting,Down,None
+person1,340,302,None,Sitting,Down,None
+person1,337,301,None,Sitting,Down,None
+person1,341,301,None,Sitting,Down,None
+person1,339,301,None,Sitting,Down,None
+person1,336,301,None,Sitting,Down,None
+person1,337,302,None,Sitting,Down,None
+person1,340,302,None,Sitting,Down,None
+person1,340,302,None,Sitting,Down,None
+person1,341,303,None,Sitting,Down,None
+person1,337,303,None,Sitting,Down,None
+person1,339,302,None,Sitting,Down,None
+person1,340,302,None,Sitting,Down,None
+person1,340,302,None,Sitting,Down,None
+person1,342,301,None,Sitting,Down,None
+person1,341,301,None,Sitting,Down,None
+person1,344,301,None,Sitting,Down,None
+person1,339,301,None,Sitting,Left Hand Up,None
+person1,339,301,None,Sitting,Left Hand Up,None
+person1,337,299,None,Sitting,Down,None
+person1,339,299,None,Sitting,Down,None
+person1,337,299,None,Sitting,Down,None
+person1,339,299,None,Sitting,Left Hand Up,None
+person1,342,299,None,Sitting,Down,None
+person1,342,302,None,Sitting,Left Hand Up,None
+person1,341,306,None,Sitting,Down,None
+person1,340,308,None,Sitting,Down,None
+person1,344,308,None,Sitting,Down,None
+person1,340,307,None,Sitting,Down,None
+person1,339,305,None,Sitting,Down,None
+person1,341,302,None,Sitting,Down,None
+person1,341,300,None,Sitting,Down,None
+person1,342,298,None,Sitting,Down,None
+person1,336,297,None,Sitting,Down,None
+person1,337,297,None,Sitting,Down,None
+person1,341,297,None,Sitting,Down,None
+person1,341,297,None,Sitting,Down,None
+person1,339,297,None,Sitting,Down,None
+person1,337,297,None,Sitting,Down,None
+person1,342,302,None,Sitting,Down,None
+person1,340,300,None,Sitting,Down,None
+person1,337,298,None,Sitting,Down,None
+person1,340,294,None,Sitting,Down,None
+person1,334,288,None,Sitting,Down,None
+person1,336,283,None,Sitting,Down,None
+person1,339,278,None,Sitting,Down,None
+person1,334,274,None,Sitting,Down,None
+person1,339,272,None,Sitting,Down,None
+person1,339,269,None,Sitting,Down,None
+person1,339,270,None,Sitting,Down,None
+person1,337,272,None,Sitting,Down,None
+person1,351,273,None,Sitting,Right Hand Up,None
+person1,345,276,None,Sitting,Down,None
+person1,344,281,None,Sitting,Down,None
+person1,347,286,None,Sitting,Down,None
+person1,345,290,None,Sitting,Down,None
+person1,339,298,None,Sitting,Down,None
+person1,336,299,None,Sitting,Down,None
+person1,340,301,None,Sitting,Down,None
+person1,340,304,None,Sitting,Down,Reading Book
+person1,341,301,None,Sitting,Down,None
+person1,340,299,None,Sitting,Down,None
+person1,339,299,None,Sitting,Down,None
+person1,337,295,None,Sitting,Down,None
+person1,341,293,None,Sitting,Down,None
+person1,341,291,None,Sitting,Down,None
+person1,340,290,None,Sitting,Down,None
+person1,342,290,None,Sitting,Down,None
+person1,342,290,None,Sitting,Down,None
+person1,341,291,None,Sitting,Down,None
+person1,339,294,None,Sitting,Down,None
+person1,341,298,None,Sitting,Down,None
+person1,341,304,None,Sitting,Down,None
+person1,340,308,None,Sitting,Down,None
+person1,342,310,None,Sitting,Down,None
+person1,344,309,None,Sitting,Down,Holding Phone
+person1,339,317,None,Sitting,Down,Holding Phone
+person1,342,313,None,Sitting,Down,None
+person1,345,311,None,Sitting,Down,None
+person1,341,311,None,Sitting,Down,None
+person1,336,312,None,Sitting,Down,Holding Phone
+person1,342,310,None,Sitting,Down,None
+person1,339,308,None,Sitting,Down,None
+person1,339,308,None,Sitting,Down,Holding Phone
+person1,337,307,None,Sitting,Down,None
+person1,339,311,None,Sitting,Down,Holding Phone
+person1,340,310,None,Sitting,Down,None
+person1,341,312,None,Sitting,Down,Holding Phone
+person1,337,319,None,Sitting,Down,Holding Phone
+person1,339,322,None,Sitting,Down,None
+person1,335,328,None,Sitting,Down,None
+person1,335,329,None,Sitting,Right Hand Up,None
+person1,337,327,None,Sitting,Down,None
+person1,337,328,None,Sitting,Right Hand Up,None
+person1,336,326,None,Sitting,Down,None
+person1,337,318,None,Sitting,Down,None
+person1,334,305,None,Sitting,Down,None
+person1,337,298,None,Sitting,Down,None
+person1,336,290,None,Sitting,Down,None
+person1,333,280,None,Sitting,Down,None
+person1,337,275,None,Sitting,Down,None
+person1,330,266,None,Sitting,Down,None
+person1,328,262,None,Sitting,Down,None
+person1,332,269,None,Sitting,Down,None
+person1,334,272,None,Sitting,Down,None
+person1,332,270,None,Sitting,Down,None
+person1,330,273,None,Sitting,Down,None
+person1,332,268,None,Sitting,Down,None
+person1,333,267,None,Sitting,Down,None
+person1,330,267,None,Sitting,Down,None
+person1,332,268,None,Sitting,Down,None
+person1,334,269,None,Sitting,Down,None
+person1,335,269,None,Sitting,Down,None
+person1,341,273,None,Sitting,Down,None
+person1,339,277,None,Sitting,Down,None
+person1,341,284,None,Sitting,Down,None
+person1,340,294,None,Sitting,Down,None
+person1,340,301,None,Sitting,Down,None
+person1,339,305,None,Sitting,Down,None
+person1,340,310,None,Sitting,Down,None
+person1,337,309,None,Sitting,Down,None
+person1,342,307,None,Sitting,Down,None
+person1,337,306,None,Sitting,Down,None
+person1,340,305,None,Sitting,Down,None
+person1,341,304,None,Sitting,Down,None
+person1,337,306,None,Sitting,Down,None
+person1,339,305,None,Sitting,Down,None
+person1,342,304,None,Sitting,Down,None
+person1,342,303,None,Sitting,Down,None
+person1,345,302,None,Sitting,Down,None
+person1,342,298,None,Sitting,Down,None
+person1,345,293,None,Sitting,Down,None
+person1,344,285,None,Sitting,Down,None
+person1,341,283,None,Sitting,Down,None
+person1,340,280,None,Sitting,Down,Holding Phone
+person1,334,278,None,Sitting,Down,Holding Phone
+person1,335,275,None,Sitting,Down,Working on Computer
+person1,333,274,None,Sitting,Down,Reading Book
+person1,336,275,None,Sitting,Down,Working on Computer
+person1,336,277,None,Sitting,Down,Holding Phone
+person1,334,277,None,Sitting,Down,Reading Book
+person1,334,277,None,Sitting,Down,Reading Book
+person1,334,277,None,Sitting,Down,Reading Book
+person1,335,277,None,Sitting,Down,Reading Book
+person1,334,277,None,Sitting,Down,Reading Book
+person1,335,277,None,Standing,Down,Reading Book
+person1,335,277,None,Standing,Down,Reading Book
+person1,336,272,None,Walking,Down,None
+person1,336,273,None,Standing,Down,Reading Book
+person1,339,269,None,Sitting,Down,None
+person1,337,270,None,Sitting,Down,Reading Book
+person1,332,274,None,Sitting,Down,Reading Book
+person1,346,274,None,Sitting,Down,None
+person1,353,275,None,Sitting,Down,None
+person1,347,275,None,Sitting,Down,None
+person1,341,267,None,Sitting,Down,None
+person1,333,265,None,Walking,Down,None
+person1,314,265,None,Standing,Down,None
+person1,299,293,None,Standing,Down,None
+person1,288,308,None,Standing,Left Hand Up,None
+person1,280,308,None,Standing,Down,None
+person1,277,308,None,Standing,Down,None
+person1,268,294,None,Standing,Down,None
+person1,254,281,None,Standing,Down,None
+person1,241,268,None,Standing,Down,Reading Book
+person1,230,263,None,Standing,Down,None
+person1,218,247,None,Standing,Down,None
+person1,205,247,None,Standing,Down,None
+person1,193,205,None,Standing,Down,None
+person1,181,177,None,Standing,Down,None
+person1,170,177,None,Standing,Down,None
+person1,154,51,None,Standing,Down,None
+person1,135,42,None,Standing,Down,None
+person1,201,121,Happy,Sitting,Down,None
+person1,202,163,Neutral,Sitting,Down,None
+person1,203,181,Happy,Sitting,Down,None
+person1,201,183,Happy,Sitting,Down,None
+person1,200,192,Happy,Sitting,Down,None
+person1,197,208,Neutral,Walking,Down,None
+person1,196,225,Neutral,Walking,Down,None
+person1,195,255,Neutral,Walking,Down,None
+person1,195,298,Neutral,Walking,Down,None
+person1,195,359,Neutral,Walking,Down,None
+person1,199,435,Neutral,Walking,Down,None
+person1,202,505,Neutral,Walking,Down,None
+person1,212,579,None,Standing,Down,None
+person1,222,628,None,Standing,Down,None
+person1,231,635,None,Walking,Right Hand Up,None
+person1,242,627,None,Walking,Down,None
+person1,253,640,None,Walking,Down,Working on Computer
+person1,268,640,None,Walking,Down,Working on Computer
+person1,66,640,None,Walking,Down,Working on Computer
+person1,66,640,None,Walking,Down,Working on Computer
+person1,595,640,None,Walking,Down,Working on Computer
+person1,639,640,None,Walking,Down,Working on Computer
+person1,673,640,None,Walking,Down,Working on Computer
+person1,673,640,None,Walking,Down,Working on Computer
+person1,692,640,None,Walking,Down,Working on Computer
+person1,692,640,None,Walking,Down,Working on Computer
+person1,411,597,None,Walking,Down,None
+person1,421,589,None,Walking,Down,None
+person1,438,570,None,Walking,Down,None
+person1,452,561,None,Walking,Down,None
+person1,66,548,None,Walking,Down,None
+person1,66,538,Sad,Walking,Down,None
+person1,66,527,Sad,Walking,Down,None
+person1,447,515,Sad,Walking,Down,None
+person1,431,506,Happy,Walking,Down,None
+person1,416,499,Happy,Sitting,Down,None
+person1,398,493,Happy,Sitting,Down,None
+person1,384,478,Happy,Walking,Down,None
+person1,364,466,Happy,Sitting,Down,None
+person1,339,447,Happy,Sitting,Down,None
+person1,312,427,Happy,Sitting,Down,None
+person1,294,405,Happy,Walking,Down,None
+person1,273,380,Happy,Walking,Down,None
+person1,253,347,Happy,Standing,Down,None
+person1,232,317,Happy,Standing,Down,None
+person1,216,284,Happy,Standing,Down,None
+person1,202,257,Happy,Standing,Down,None
+person1,186,224,Happy,Standing,Down,None
+person1,175,195,Happy,Standing,Down,None
+person1,157,145,Happy,Standing,Down,None
+person1,145,75,None,Standing,Down,None
+person1,66,60,None,Standing,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,609,231,None,Sitting,Down,None
+person1,650,231,None,Sitting,Down,None
+person1,656,231,None,Sitting,Down,None
+person1,639,231,None,Sitting,Down,None
+person1,639,231,None,Sitting,Down,None
+person1,639,231,None,Sitting,Down,None
+person1,650,231,None,Sitting,Down,None
+person1,604,231,None,Sitting,Down,None
+person1,167,221,None,Sitting,Down,None
+person1,165,218,None,Walking,Down,None
+person1,166,218,None,Sitting,Down,None
+person1,166,218,None,Sitting,Down,None
+person1,166,218,None,Sitting,Down,None
+person1,165,218,None,Sitting,Down,None
+person1,645,236,None,Sitting,Down,None
+person1,553,232,None,Walking,Down,None
+person1,527,238,None,Walking,Down,None
+person1,524,238,None,Sitting,Down,None
+person1,561,234,None,Sitting,Left Hand Up,None
+person1,590,229,None,Sitting,Left Hand Up,None
+person1,624,229,None,Sitting,Left Hand Up,None
+person1,577,226,None,Sitting,Both Hands Up,None
+person1,569,228,None,Sitting,Both Hands Up,None
+person1,645,225,None,Sitting,Both Hands Up,None
+person1,667,217,None,Walking,Left Hand Up,None
+person1,166,211,None,Sitting,Down,None
+person1,166,213,None,Sitting,Down,None
+person1,162,212,None,Sitting,Down,None
+person1,164,212,None,Sitting,Down,Reading Book
+person1,514,212,None,Sitting,Down,None
+person1,510,212,None,Sitting,Down,None
+person1,517,212,None,Sitting,Down,None
+person1,507,212,None,Sitting,Down,None
+person1,510,212,None,Sitting,Down,None
+person1,514,212,None,Sitting,Down,None
+person1,504,212,None,Sitting,Down,None
+person1,524,212,None,Sitting,Down,None
+person1,517,212,None,Sitting,Down,None
+person1,510,212,None,Sitting,Down,None
+person1,514,212,None,Sitting,Down,None
+person1,510,212,None,Sitting,Down,None
+person1,520,212,None,Sitting,Down,None
+person1,507,212,None,Sitting,Down,None
+person1,66,-2,None,None,Down,None
+person1,149,24,Sad,Sitting,Down,None
+person1,161,99,Sad,Walking,Down,None
+person1,171,181,Sad,Walking,Down,None
+person1,181,209,Sad,Walking,Down,None
+person1,186,217,Sad,Walking,Down,None
+person1,187,212,Sad,Walking,Down,None
+person1,188,211,Sad,Walking,Down,None
+person1,187,195,Sad,Walking,Down,None
+person1,186,180,Sad,Walking,Down,None
+person1,185,173,Sad,Walking,Down,None
+person1,186,169,Sad,Walking,Down,None
+person1,183,159,Sad,Walking,Down,None
+person1,178,134,Sad,Walking,Down,None
+person1,173,114,Sad,Standing,Down,None
+person1,167,86,Sad,Standing,Down,None
+person1,160,44,Sad,Standing,Down,None
+person1,66,20,None,Sitting,Down,None
+person1,66,20,None,Sitting,Down,None
+person1,141,20,None,Sitting,Down,Reading Book
+person1,66,20,None,Sitting,Down,Reading Book
+person1,66,20,None,Sitting,Down,Reading Book
+person1,66,20,None,Sitting,Down,Reading Book
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,79,None,Walking,Down,None
+person1,66,79,None,Walking,Down,None
+person1,66,79,None,Walking,Down,None
+person1,66,79,None,Walking,Down,None
+person1,66,79,None,Walking,Down,None
+person1,66,79,None,Walking,Down,None
+person1,66,79,None,Walking,Down,Reading Book
+person1,66,79,None,Walking,Down,Reading Book
+person1,66,79,None,Walking,Down,Reading Book
+person1,66,79,None,Walking,Down,None
+person1,66,79,None,Walking,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,180,91,Neutral,Sitting,Left Hand Up,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,173,62,Happy,Standing,Down,None
+person1,176,62,Happy,Standing,Down,None
+person1,178,62,Happy,Standing,Down,None
+person1,179,64,Happy,Standing,Down,None
+person1,179,65,Happy,Standing,Down,None
+person1,176,70,Happy,Standing,Down,None
+person1,173,94,Happy,Standing,Down,None
+person1,175,138,Happy,Walking,Down,None
+person1,180,165,Happy,Walking,Down,None
+person1,187,173,Happy,Walking,Down,None
+person1,190,187,Neutral,Walking,Down,None
+person1,195,212,Neutral,Walking,Down,None
+person1,204,256,None,Walking,Down,Holding Phone
+person1,213,290,None,Standing,Down,None
+person1,216,317,None,Standing,Down,None
+person1,221,349,None,Standing,Down,Holding Phone
+person1,221,368,None,Walking,Down,None
+person1,227,424,None,Standing,Down,None
+person1,229,462,None,Standing,Down,None
+person1,66,520,None,Standing,Down,None
+person1,240,564,None,Standing,Down,None
+person1,248,606,None,Walking,Down,None
+person1,66,606,None,Walking,Down,None
+person1,779,606,None,Walking,Down,None
+person1,779,606,None,Walking,Down,None
+person1,771,606,None,Walking,Down,None
+person1,747,606,None,Walking,Down,Reading Book
+person1,733,606,None,Walking,Down,None
+person1,718,606,None,Walking,Down,None
+person1,787,606,None,Walking,Down,None
+person1,755,606,None,Walking,Down,None
+person1,787,606,None,Walking,Down,None
+person1,740,606,None,Walking,Down,None
+person1,763,606,None,Walking,Down,None
+person1,747,606,None,Walking,Down,None
+person1,718,606,None,Walking,Down,None
+person1,733,606,None,Walking,Down,None
+person1,747,606,None,Walking,Down,None
+person1,467,599,None,Walking,Down,Working on Computer
+person1,475,583,None,Walking,Down,None
+person1,478,568,None,Walking,Down,None
+person1,66,550,None,Walking,Down,None
+person1,66,533,None,Walking,Down,None
+person1,553,515,None,Walking,Down,None
+person1,569,503,None,Walking,Down,None
+person1,577,492,None,Walking,Down,None
+person1,609,473,None,Walking,Down,None
+person1,604,461,None,Walking,Down,None
+person1,595,457,None,Walking,Down,None
+person1,595,458,None,Walking,Down,None
+person1,595,463,None,Walking,Down,None
+person1,599,471,None,Walking,Down,None
+person1,586,476,None,Walking,Down,None
+person1,577,478,None,Walking,Down,None
+person1,565,479,None,Walking,Down,None
+person1,557,477,None,Walking,Down,None
+person1,553,475,None,Walking,Down,None
+person1,541,472,None,Standing,Down,None
+person1,524,470,None,Sitting,Down,None
+person1,504,467,Happy,Sitting,Down,None
+person1,464,464,Happy,Standing,Down,None
+person1,449,460,Happy,Walking,Down,None
+person1,413,457,Happy,Standing,Down,None
+person1,376,453,Happy,Standing,Down,None
+person1,344,449,Happy,Standing,Down,None
+person1,314,438,Happy,Standing,Down,None
+person1,289,431,Happy,Standing,Down,None
+person1,273,426,Happy,Standing,Down,None
+person1,250,418,Happy,Standing,Down,None
+person1,234,427,Happy,Standing,Down,None
+person1,224,441,Happy,Standing,Down,None
+person1,222,480,Happy,Walking,Down,None
+person1,225,500,None,Walking,Down,None
+person1,227,483,None,Walking,Down,None
+person1,227,469,None,Walking,Down,None
+person1,226,466,None,Walking,Down,None
+person1,243,467,None,Walking,Down,None
+person1,243,475,None,Walking,Down,None
+person1,257,486,None,Walking,Down,None
+person1,271,500,None,Walking,Down,None
+person1,297,510,None,Walking,Down,None
+person1,66,515,None,Walking,Down,None
+person1,66,519,None,Walking,Down,None
+person1,66,520,None,Walking,Down,None
+person1,66,516,None,Walking,Down,None
+person1,66,516,None,Walking,Down,None
+person1,66,515,None,Walking,Down,None
+person1,459,514,None,Walking,Down,None
+person1,449,513,None,Walking,Down,None
+person1,457,510,None,Walking,Down,None
+person1,475,505,None,Walking,Down,None
+person1,510,501,None,Walking,Down,None
+person1,531,494,None,Walking,Down,None
+person1,561,486,None,Walking,Down,None
+person1,586,479,None,Walking,Down,None
+person1,624,470,None,Walking,Down,None
+person1,629,461,None,Walking,Down,None
+person1,624,456,None,Walking,Down,None
+person1,661,452,None,Walking,Down,None
+person1,629,450,None,Walking,Down,None
+person1,645,448,None,Walking,Down,None
+person1,645,447,None,Walking,Down,None
+person1,639,448,None,Walking,Down,None
+person1,639,449,None,Walking,Down,None
+person1,590,450,None,Walking,Down,None
+person1,577,452,None,Walking,Down,None
+person1,561,453,None,Walking,Down,None
+person1,545,453,None,Walking,Down,None
+person1,538,453,None,Sitting,Down,None
+person1,520,454,None,Sitting,Down,None
+person1,489,455,Happy,Standing,Down,None
+person1,457,456,None,Standing,Down,None
+person1,435,456,Happy,Standing,Down,None
+person1,392,457,Happy,Standing,Down,None
+person1,376,458,Happy,Standing,Down,None
+person1,339,461,Happy,Standing,Down,None
+person1,307,466,Happy,Standing,Down,None
+person1,279,474,Happy,Standing,Down,None
+person1,252,486,Happy,Standing,Down,None
+person1,227,517,Happy,Standing,Down,None
+person1,66,549,Neutral,Standing,Down,None
+person1,189,602,Neutral,Standing,Down,None
+person1,181,641,Neutral,Standing,Down,None
+person1,176,637,None,Walking,Down,None
+person1,174,646,None,Walking,Down,None
+person1,173,632,None,Walking,Down,None
+person1,176,647,None,Standing,Down,None
+person1,177,636,None,Walking,Down,None
+person1,179,616,None,Walking,Down,None
+person1,182,607,None,Walking,Right Hand Up,None
+person1,190,605,None,Walking,Down,None
+person1,199,606,None,Walking,Down,None
+person1,211,608,None,Walking,Down,Reading Book
+person1,222,615,None,Walking,Down,None
+person1,249,618,None,Walking,Down,None
+person1,270,614,None,Walking,Down,None
+person1,303,613,None,Walking,Down,None
+person1,316,605,None,Walking,Left Hand Up,None
+person1,349,601,None,Walking,Down,None
+person1,66,594,None,Walking,Down,None
+person1,771,594,None,Walking,Down,None
+person1,66,546,None,Walking,Down,None
+person1,66,535,None,Walking,Down,None
+person1,66,523,None,Walking,Down,None
+person1,538,512,None,Walking,Down,None
+person1,517,498,None,Walking,Down,None
+person1,541,489,None,Walking,Down,None
+person1,586,479,None,Walking,Down,None
+person1,595,472,None,Walking,Down,None
+person1,595,466,None,Walking,Down,None
+person1,604,459,None,Walking,Down,None
+person1,614,456,None,Walking,Down,None
+person1,614,451,None,Walking,Down,None
+person1,634,448,None,Walking,Down,None
+person1,645,443,None,Walking,Down,None
+person1,629,440,None,Walking,Down,None
+person1,661,438,None,Walking,Down,None
+person1,656,433,None,Walking,Down,None
+person1,661,428,None,Walking,Down,None
+person1,661,420,None,Walking,Down,None
+person1,661,414,None,Walking,Down,None
+person1,667,409,None,Walking,Down,None
+person1,661,404,None,Walking,Down,None
+person1,661,398,None,Walking,Down,None
+person1,667,395,None,Walking,Down,None
+person1,705,394,None,Walking,Down,None
+person1,679,392,None,Walking,Down,None
+person1,692,395,None,Walking,Down,None
+person1,673,397,None,Walking,Down,None
+person1,685,401,None,Walking,Down,None
+person1,673,411,None,Walking,Down,None
+person1,679,417,None,Walking,Down,None
+person1,673,420,None,Walking,Down,None
+person1,614,424,None,Walking,Down,None
+person1,609,427,None,Walking,Down,None
+person1,569,434,None,Walking,Down,None
+person1,573,440,None,Walking,Down,None
+person1,553,446,None,Walking,Down,None
+person1,545,447,None,Walking,Down,None
+person1,524,453,Happy,Walking,Down,None
+person1,480,461,Sad,Standing,Down,None
+person1,457,466,Happy,Walking,Down,None
+person1,433,463,Neutral,Walking,Down,None
+person1,396,458,Happy,Standing,Down,None
+person1,377,456,Happy,Standing,Down,None
+person1,342,459,Neutral,Standing,Down,None
+person1,315,458,Happy,Walking,Down,None
+person1,291,458,Neutral,Sitting,Down,None
+person1,265,445,Happy,Standing,Down,None
+person1,249,437,Happy,Standing,Down,None
+person1,226,436,Happy,Standing,Down,None
+person1,208,419,Happy,Standing,Down,Holding Phone
+person1,193,374,Happy,Standing,Left Hand Up,None
+person1,177,318,Happy,Standing,Left Hand Up,None
+person1,169,284,Happy,Standing,Left Hand Up,None
+person1,163,280,Happy,Standing,Left Hand Up,None
+person1,159,286,Happy,Standing,Left Hand Up,None
+person1,157,288,Sad,Standing,Left Hand Up,None
+person1,157,285,Sad,Standing,Left Hand Up,None
+person1,155,254,None,Standing,Left Hand Up,Calling on Phone
+person1,152,243,None,Standing,Left Hand Up,None
+person1,146,179,None,Standing,Left Hand Up,None
+person1,135,121,None,Standing,Down,None
+person1,138,60,None,Walking,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,134,59,Neutral,Sitting,Left Hand Up,None
+person1,137,127,None,Sitting,Down,None
+person1,66,671,None,None,Down,None
+person1,66,69,None,Sitting,Down,None
+person1,129,80,None,Sitting,Down,None
+person1,133,61,Sad,Sitting,Down,None
+person1,133,56,Sad,Sitting,Down,None
+person1,132,51,Sad,Sitting,Down,None
+person1,132,48,Sad,Sitting,Down,None
+person1,132,49,Sad,Sitting,Down,None
+person1,133,49,Sad,Sitting,Down,None
+person1,133,51,None,Sitting,Down,Reading Book
+person1,131,66,None,Sitting,Down,Reading Book
+person1,132,75,None,Sitting,Down,Reading Book
+person1,133,75,None,Sitting,Down,Reading Book
+person1,133,79,None,Sitting,Left Hand Up,Reading Book
+person1,134,81,None,Sitting,Down,Reading Book
+person1,134,80,None,Sitting,Down,Reading Book
+person1,134,83,None,Sitting,Down,Reading Book
+person1,134,84,None,Sitting,Down,Reading Book
+person1,130,83,None,Sitting,Down,Reading Book
+person1,133,83,None,Sitting,Down,Reading Book
+person1,134,46,Sad,Sitting,Left Hand Up,Reading Book
+person1,135,43,Sad,Sitting,Both Hands Up,None
+person1,137,35,Sad,Sitting,Down,None
+person1,138,41,Sad,Walking,Both Hands Up,None
+person1,141,53,None,Sitting,Both Hands Up,None
+person1,142,67,None,Sitting,Both Hands Up,None
+person1,140,67,None,Walking,Down,None
+person1,531,86,None,Sitting,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,131,57,Neutral,Sitting,Both Hands Up,None
+person1,131,57,Neutral,Sitting,Both Hands Up,None
+person1,131,56,Neutral,Sitting,Both Hands Up,None
+person1,131,56,Neutral,Sitting,Both Hands Up,None
+person1,131,53,Neutral,Sitting,Down,None
+person1,132,55,Neutral,Sitting,Down,None
+person1,134,62,Neutral,Sitting,Both Hands Up,Reading Book
+person1,139,87,Neutral,Sitting,Both Hands Up,Reading Book
+person1,66,105,Neutral,Sitting,Both Hands Up,Reading Book
+person1,149,133,Neutral,Sitting,Down,None
+person1,152,139,Neutral,Sitting,Down,None
+person1,153,143,Neutral,Sitting,Down,None
+person1,153,134,Neutral,Sitting,Down,None
+person1,152,127,Neutral,Sitting,Down,None
+person1,153,112,Neutral,Sitting,Down,None
+person1,66,84,Neutral,Sitting,Down,Reading Book
+person1,146,61,Neutral,Sitting,Right Hand Up,None
+person1,145,53,Neutral,Sitting,Down,Reading Book
+person1,143,48,Neutral,Sitting,Down,None
+person1,142,39,Neutral,Sitting,Left Hand Up,None
+person1,141,36,Neutral,Sitting,Left Hand Up,None
+person1,141,35,Neutral,Sitting,Both Hands Up,None
+person1,140,35,Neutral,Sitting,Both Hands Up,None
+person1,141,39,Neutral,Sitting,Both Hands Up,None
+person1,141,39,Neutral,Sitting,Both Hands Up,None
+person1,141,38,Neutral,Sitting,Both Hands Up,None
+person1,141,36,Neutral,Sitting,Both Hands Up,None
+person1,141,37,Neutral,Sitting,Both Hands Up,Reading Book
+person1,141,38,Neutral,Sitting,Both Hands Up,None
+person1,141,39,Neutral,Sitting,Both Hands Up,None
+person1,141,39,Neutral,Sitting,Both Hands Up,None
+person1,142,39,Neutral,Sitting,Both Hands Up,None
+person1,146,71,Neutral,Sitting,Down,Reading Book
+person1,154,134,Neutral,Sitting,Down,None
+person1,162,202,Neutral,Sitting,Down,None
+person1,164,219,Neutral,Sitting,Down,None
+person1,165,225,Neutral,Sitting,Down,None
+person1,163,220,Neutral,Sitting,Down,None
+person1,162,219,Neutral,Sitting,Down,None
+person1,161,212,Neutral,Sitting,Down,None
+person1,161,217,Neutral,Sitting,Down,None
+person1,160,215,Neutral,Sitting,Down,None
+person1,160,210,Neutral,Sitting,Down,None
+person1,161,212,Neutral,Sitting,Down,None
+person1,160,209,Neutral,Sitting,Down,None
+person1,159,208,Neutral,Sitting,Down,None
+person1,159,205,Neutral,Sitting,Down,None
+person1,159,204,Neutral,Sitting,Down,None
+person1,159,204,Neutral,Sitting,Down,None
+person1,158,199,Neutral,Sitting,Down,None
+person1,158,185,Neutral,Sitting,Down,None
+person1,156,166,Neutral,Sitting,Down,None
+person1,153,150,Neutral,Sitting,Down,None
+person1,149,135,Neutral,Sitting,Down,None
+person1,66,96,Neutral,Sitting,Right Hand Up,None
+person1,66,82,Neutral,Sitting,Down,None
+person1,141,67,Neutral,Sitting,Down,Reading Book
+person1,141,59,Neutral,Sitting,Down,Reading Book
+person1,140,50,Neutral,Sitting,Down,Reading Book
+person1,140,46,Neutral,Sitting,Both Hands Up,Reading Book
+person1,140,42,Neutral,Sitting,Both Hands Up,Reading Book
+person1,140,46,Neutral,Sitting,Down,Reading Book
+person1,141,43,Neutral,Sitting,Both Hands Up,Reading Book
+person1,135,57,Sad,Sitting,Down,None
+person1,135,47,Sad,Sitting,Down,None
+person1,135,44,Sad,Sitting,Left Hand Up,None
+person1,135,44,Sad,Sitting,Left Hand Up,None
+person1,135,45,Sad,Sitting,Left Hand Up,None
+person1,135,46,Sad,Sitting,Left Hand Up,Reading Book
+person1,136,46,Neutral,Sitting,Left Hand Up,None
+person1,139,48,Neutral,Sitting,Down,None
+person1,147,65,Neutral,Sitting,Down,None
+person1,66,85,Neutral,Sitting,Down,None
+person1,66,87,Neutral,Sitting,Down,None
+person1,66,81,Neutral,Sitting,Down,Reading Book
+person1,66,78,Neutral,Sitting,Down,Reading Book
+person1,149,68,Neutral,Sitting,Down,None
+person1,146,62,Neutral,Sitting,Down,Reading Book
+person1,145,49,Neutral,Sitting,Left Hand Up,None
+person1,143,39,Neutral,Sitting,Left Hand Up,None
+person1,143,41,Neutral,Sitting,Down,None
+person1,142,36,Neutral,Sitting,Both Hands Up,None
+person1,142,34,Neutral,Sitting,Down,None
+person1,142,31,Neutral,Sitting,Both Hands Up,None
+person1,142,34,Neutral,Sitting,Both Hands Up,None
+person1,142,34,Neutral,Sitting,Down,None
+person1,142,34,Neutral,Sitting,Down,None
+person1,142,34,Neutral,Sitting,Down,None
+person1,142,35,Neutral,Sitting,Both Hands Up,None
+person1,143,37,Neutral,Sitting,Both Hands Up,None
+person1,143,41,Neutral,Sitting,Both Hands Up,None
+person1,143,49,Neutral,Sitting,Both Hands Up,Reading Book
+person1,143,48,Neutral,Sitting,Down,None
+person1,143,51,Neutral,Sitting,Both Hands Up,None
+person1,143,48,Neutral,Sitting,Both Hands Up,None
+person1,144,47,Neutral,Sitting,Down,None
+person1,144,46,Neutral,Sitting,Both Hands Up,None
+person1,144,43,Neutral,Sitting,Left Hand Up,None
+person1,146,40,Neutral,Sitting,Down,None
+person1,157,44,Neutral,Sitting,Down,None
+person1,162,64,Neutral,Sitting,Down,None
+person1,163,68,Neutral,Sitting,Down,None
+person1,162,71,Neutral,Sitting,Down,None
+person1,161,67,Neutral,Sitting,Down,None
+person1,156,68,Neutral,Sitting,Right Hand Up,None
+person1,149,43,None,Sitting,Both Hands Up,None
+person1,146,28,None,Sitting,Both Hands Up,None
+person1,143,31,None,Sitting,Left Hand Up,Calling on Phone
+person1,146,31,None,Sitting,Down,None
+person1,147,23,None,Sitting,Both Hands Up,None
+person1,151,31,None,Sitting,Down,None
+person1,154,47,Neutral,Sitting,Down,None
+person1,159,58,Neutral,Sitting,Down,None
+person1,162,60,Neutral,Sitting,Down,None
+person1,163,59,Neutral,Sitting,Left Hand Up,Reading Book
+person1,164,60,Neutral,Sitting,Left Hand Up,None
+person1,161,60,Neutral,Sitting,Down,None
+person1,158,62,Neutral,Sitting,Left Hand Up,None
+person1,157,61,Neutral,Sitting,Down,None
+person1,156,61,Neutral,Sitting,Left Hand Up,None
+person1,158,66,Neutral,Sitting,Left Hand Up,None
+person1,159,65,Neutral,Sitting,Left Hand Up,None
+person1,160,62,Neutral,Sitting,Left Hand Up,None
+person1,160,57,Neutral,Sitting,Left Hand Up,None
+person1,158,53,Neutral,Sitting,Down,None
+person1,157,52,Neutral,Sitting,Left Hand Up,None
+person1,156,47,Neutral,Sitting,Left Hand Up,None
+person1,155,39,Neutral,Sitting,Left Hand Up,None
+person1,154,40,Neutral,Sitting,Left Hand Up,None
+person1,151,65,Neutral,Sitting,Left Hand Up,None
+person1,145,195,Neutral,Sitting,Right Hand Up,None
+person1,154,318,Neutral,Sitting,Down,None
+person1,172,372,Neutral,Walking,Down,None
+person1,185,448,Neutral,Walking,Down,None
+person1,66,544,Neutral,Walking,Down,None
+person1,216,580,None,Walking,Down,None
+person1,66,561,None,Walking,Down,None
+person1,256,562,None,Walking,Both Hands Up,None
+person1,66,549,None,Walking,Down,None
+person1,553,614,None,Sitting,Down,None
+person1,66,709,None,None,Down,None
+person1,66,680,None,None,Down,None
+person1,66,680,None,None,Down,None
+person1,370,450,None,Walking,Down,None
+person1,376,442,None,Walking,Down,None
+person1,384,438,Sad,Walking,Down,None
+person1,392,435,Sad,Walking,Down,None
+person1,409,441,Sad,Walking,Down,None
+person1,409,472,Sad,Walking,Down,None
+person1,416,500,Sad,Walking,Down,None
+person1,421,510,Sad,Walking,Right Hand Up,None
+person1,416,511,Sad,Walking,Right Hand Up,None
+person1,405,503,Sad,Walking,Right Hand Up,None
+person1,401,493,None,Walking,Down,Holding Bottle
+person1,392,476,Sad,Walking,Down,None
+person1,376,458,Sad,Walking,Down,None
+person1,362,448,Sad,Walking,Right Hand Up,None
+person1,353,429,Sad,Walking,Right Hand Up,None
+person1,342,397,Sad,Walking,Down,None
+person1,339,366,Sad,Walking,Down,None
+person1,329,334,None,Walking,Right Hand Up,Calling on Phone
+person1,321,323,Sad,Walking,Right Hand Up,None
+person1,312,311,Sad,Walking,Right Hand Up,None
+person1,306,297,Sad,Walking,Right Hand Up,None
+person1,299,283,Sad,Walking,Right Hand Up,None
+person1,299,285,Sad,Walking,Down,None
+person1,299,305,Sad,Walking,Down,None
+person1,66,307,None,Walking,Right Hand Up,None
+person1,309,353,Sad,Walking,Down,None
+person1,307,385,Sad,Walking,Right Hand Up,None
+person1,306,421,Sad,Walking,Right Hand Up,None
+person1,309,468,Sad,Walking,Right Hand Up,None
+person1,305,502,Sad,Standing,Right Hand Up,None
+person1,312,514,None,Standing,Right Hand Up,None
+person1,330,499,Sad,Standing,Right Hand Up,None
+person1,340,499,Neutral,Walking,Right Hand Up,None
+person1,342,512,Sad,Sitting,Right Hand Up,None
+person1,66,535,Sad,Sitting,Right Hand Up,None
+person1,341,562,Neutral,Sitting,Right Hand Up,None
+person1,349,565,Sad,Standing,Right Hand Up,None
+person1,66,556,Neutral,Standing,Right Hand Up,None
+person1,66,538,Neutral,Standing,Right Hand Up,None
+person1,66,531,Neutral,Standing,Right Hand Up,None
+person1,374,512,Neutral,Walking,Right Hand Up,None
+person1,381,505,Neutral,Standing,Right Hand Up,None
+person1,381,505,Neutral,Standing,Right Hand Up,None
+person1,382,508,Neutral,Sitting,Right Hand Up,None
+person1,381,512,Neutral,Sitting,Right Hand Up,None
+person1,381,515,Neutral,Sitting,Right Hand Up,None
+person1,384,517,Neutral,Sitting,Right Hand Up,None
+person1,385,516,Neutral,Sitting,Right Hand Up,None
+person1,374,504,Neutral,Sitting,Right Hand Up,None
+person1,376,491,Neutral,Walking,Right Hand Up,None
+person1,376,472,Neutral,Walking,Right Hand Up,None
+person1,362,454,Neutral,Walking,Right Hand Up,None
+person1,353,433,Neutral,Standing,Right Hand Up,None
+person1,346,413,Happy,Standing,Right Hand Up,None
+person1,342,384,Happy,Sitting,Right Hand Up,None
+person1,337,364,Happy,Standing,Right Hand Up,None
+person1,336,355,Happy,Standing,Right Hand Up,None
+person1,334,364,Neutral,Standing,Right Hand Up,None
+person1,335,372,Happy,Standing,Right Hand Up,None
+person1,336,378,Neutral,Standing,Right Hand Up,None
+person1,337,383,Neutral,Standing,Both Hands Up,None
+person1,336,382,Neutral,Standing,Both Hands Up,Holding Phone
+person1,339,381,Neutral,Standing,Both Hands Up,None
+person1,337,382,Neutral,Standing,Both Hands Up,Calling on Phone
+person1,335,383,Neutral,Standing,Down,Calling on Phone
+person1,336,384,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,335,384,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,337,385,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,339,385,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,341,387,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,341,388,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,339,388,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,339,388,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,337,389,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,337,390,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,336,391,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,337,391,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,339,391,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,337,391,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,337,392,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,335,392,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,334,393,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,334,393,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,334,393,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,330,394,Neutral,Sitting,Left Hand Up,Calling on Phone
+person1,329,395,Neutral,Sitting,Left Hand Up,Calling on Phone
+person1,330,396,Neutral,Sitting,Left Hand Up,Calling on Phone
+person1,330,394,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,332,391,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,332,389,None,Standing,Left Hand Up,Calling on Phone
+person1,332,387,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,333,385,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,333,385,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,335,384,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,335,381,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,336,378,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,340,380,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,340,380,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,337,381,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,340,378,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,340,377,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,340,377,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,339,377,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,339,378,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,340,380,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,341,381,Neutral,Sitting,Left Hand Up,Calling on Phone
+person1,341,383,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,340,384,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,342,385,Neutral,Sitting,Left Hand Up,Calling on Phone
+person1,340,386,Neutral,Sitting,Left Hand Up,Calling on Phone
+person1,340,386,Neutral,Sitting,Left Hand Up,Calling on Phone
+person1,342,386,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,339,386,Neutral,Sitting,Left Hand Up,Calling on Phone
+person1,339,386,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,339,387,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,337,389,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,337,392,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,336,393,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,332,394,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,333,395,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,332,398,Neutral,Standing,Left Hand Up,Calling on Phone
+person1,323,403,Neutral,Standing,Left Hand Up,None
+person1,308,406,Neutral,Standing,Left Hand Up,Holding Phone
+person1,292,404,Neutral,Standing,Down,None
+person1,278,396,Neutral,Standing,Down,None
+person1,262,389,Neutral,Standing,Down,None
+person1,242,381,Neutral,Standing,Down,None
+person1,224,372,Neutral,Standing,Down,None
+person1,210,372,None,Standing,Down,None
+person1,194,306,Neutral,Standing,Down,None
+person1,178,274,Neutral,Standing,Down,None
+person1,164,238,Sad,Standing,Down,None
+person1,148,204,Happy,Standing,Down,None
+person1,135,133,Happy,Standing,Down,None
+person1,134,133,None,Standing,Down,None
+person1,705,133,None,Standing,Down,None
+person1,679,133,None,Standing,Down,None
+person1,673,133,None,Standing,Down,None
+person1,673,133,None,Standing,Down,None
+person1,698,133,None,Standing,Down,None
+person1,145,29,Neutral,Sitting,Both Hands Up,None
+person1,146,53,Neutral,Walking,Down,None
+person1,146,51,None,Sitting,Both Hands Up,None
+person1,145,36,None,Walking,Both Hands Up,None
+person1,148,55,None,Walking,Both Hands Up,Reading Book
+person1,673,74,None,Walking,Down,None
+person1,645,83,None,Walking,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,671,None,None,Down,None
+person1,66,78,Sad,Sitting,Down,None
+person1,139,62,Sad,Sitting,Down,Reading Book
+person1,66,98,Sad,Sitting,Down,None
+person1,142,135,Sad,Sitting,Down,None
+person1,143,152,Sad,Sitting,Down,Holding Phone
+person1,144,158,Sad,Sitting,Down,Calling on Phone
+person1,145,157,Sad,Sitting,Down,None
+person1,146,156,Sad,Sitting,Down,None
+person1,146,152,Sad,Sitting,Left Hand Up,None
+person1,146,151,Neutral,Sitting,Left Hand Up,Holding Phone
+person1,146,152,Sad,Sitting,Down,None
+person1,146,154,Sad,Sitting,Left Hand Up,None
+person1,147,152,Neutral,Sitting,Both Hands Up,None
+person1,147,151,Neutral,Sitting,Both Hands Up,None
+person1,148,150,Neutral,Sitting,Left Hand Up,None
+person1,147,147,Neutral,Sitting,Left Hand Up,None
+person1,148,138,Neutral,Sitting,Down,None
+person1,148,132,Neutral,Sitting,Down,None
+person1,149,131,Neutral,Sitting,Down,None
+person1,151,156,Neutral,Sitting,Down,None
+person1,151,160,Neutral,Sitting,Down,None
+person1,150,159,Neutral,Sitting,Down,None
+person1,151,166,Neutral,Sitting,Down,None
+person1,150,168,Neutral,Sitting,Down,None
+person1,149,148,Neutral,Sitting,Down,None
+person1,149,147,Neutral,Sitting,Down,None
+person1,148,145,Neutral,Sitting,Down,None
+person1,148,158,Neutral,Sitting,Both Hands Up,Holding Phone
+person1,140,185,None,Sitting,Down,None
+person1,142,198,Neutral,Sitting,Both Hands Up,None
+person1,147,199,Neutral,Sitting,Both Hands Up,None
+person1,147,196,Neutral,Sitting,Both Hands Up,None
+person1,147,199,Neutral,Sitting,Both Hands Up,None
+person1,147,198,Neutral,Sitting,Both Hands Up,None
+person1,147,195,Neutral,Sitting,Both Hands Up,None
+person1,147,193,Neutral,Sitting,Down,None
+person1,147,193,Neutral,Sitting,Both Hands Up,None
+person1,148,192,Neutral,Sitting,Both Hands Up,None
+person1,147,191,Neutral,Sitting,Both Hands Up,None
+person1,66,190,Neutral,Sitting,Down,None
+person1,149,191,Neutral,Sitting,Down,None
+person1,148,174,Sad,Sitting,Down,None
+person1,148,151,Happy,Sitting,Down,None
+person1,150,123,Sad,Sitting,Down,None
+person1,66,93,Sad,Sitting,Down,None
+person1,150,88,Sad,Sitting,Down,None
+person1,151,84,Sad,Sitting,Down,None
+person1,150,81,Sad,Sitting,Down,None
+person1,149,84,Sad,Sitting,Down,None
+person1,150,79,None,Sitting,Down,None
+person1,151,80,None,Sitting,Down,None
+person1,150,81,None,Sitting,Down,None
+person1,153,83,None,Sitting,Down,None
+person1,154,86,Sad,Sitting,Both Hands Up,None
+person1,153,92,None,Sitting,Both Hands Up,None
+person1,66,98,Sad,Sitting,Down,None
+person1,66,111,Sad,Sitting,Down,None
+person1,153,129,Sad,Sitting,Down,None
+person1,152,142,Sad,Sitting,Down,None
+person1,151,151,None,Sitting,Left Hand Up,None
+person1,151,163,None,Sitting,Both Hands Up,Calling on Phone
+person1,153,163,None,Sitting,Both Hands Up,None
+person1,153,168,None,Sitting,Both Hands Up,None
+person1,153,168,None,Sitting,Down,Calling on Phone
+person1,153,173,None,Sitting,Both Hands Up,Calling on Phone
+person1,152,175,None,Sitting,Both Hands Up,Holding Phone
+person1,145,176,None,Sitting,Both Hands Up,None
+person1,144,186,None,Walking,Down,None
+person1,143,185,None,Walking,Down,Calling on Phone
+person1,142,193,None,Sitting,Down,None
+person1,142,191,None,Sitting,Down,None
+person1,142,190,None,Sitting,Down,Calling on Phone
+person1,140,188,None,Walking,Down,None
+person1,142,187,None,Sitting,Down,None
+person1,135,205,None,Sitting,Down,Calling on Phone
+person1,139,200,None,Sitting,Down,None
+person1,136,217,None,Sitting,Down,None
+person1,137,172,None,Sitting,Left Hand Up,Calling on Phone
+person1,142,236,None,Sitting,Down,Calling on Phone
+person1,140,232,None,Sitting,Down,None
+person1,142,202,None,Sitting,Down,None
+person1,144,188,None,Walking,Down,Calling on Phone
+person1,143,180,None,Sitting,Down,None
+person1,142,174,None,Sitting,Down,Calling on Phone
+person1,150,172,None,Sitting,Both Hands Up,None
+person1,151,174,Neutral,Sitting,Both Hands Up,Calling on Phone
+person1,151,175,Neutral,Sitting,Both Hands Up,Calling on Phone
+person1,152,175,None,Sitting,Both Hands Up,None
+person1,152,176,None,Sitting,Down,None
+person1,153,172,Neutral,Sitting,Down,None
+person1,154,173,Sad,Sitting,Down,None
+person1,154,179,Sad,Sitting,Down,None
+person1,151,179,Sad,Sitting,Down,None
+person1,149,179,Sad,Sitting,Down,None
+person1,149,165,None,Sitting,Down,None
+person1,145,166,None,Sitting,Down,None
+person1,148,174,Sad,Sitting,Right Hand Up,Calling on Phone
+person1,148,187,Sad,Sitting,Both Hands Up,None
+person1,148,187,Sad,Sitting,Right Hand Up,None
+person1,148,189,Sad,Sitting,Right Hand Up,Calling on Phone
+person1,148,192,Sad,Sitting,Right Hand Up,None
+person1,148,194,Sad,Sitting,Right Hand Up,Calling on Phone
+person1,148,195,Sad,Sitting,Right Hand Up,None
+person1,149,194,Sad,Sitting,Right Hand Up,None
+person1,149,194,None,Sitting,Right Hand Up,Calling on Phone
+person1,148,190,None,Sitting,Right Hand Up,None
+person1,149,188,None,Sitting,Both Hands Up,None
+person1,149,188,None,Sitting,Down,None
+person1,149,185,None,Sitting,Both Hands Up,None
+person1,148,189,None,Sitting,Down,Calling on Phone
+person1,148,188,None,Sitting,Down,None
+person1,149,187,None,Sitting,Both Hands Up,None
+person1,149,187,None,Sitting,Down,None
+person1,149,187,Sad,Sitting,Right Hand Up,Calling on Phone
+person1,150,187,Sad,Sitting,Down,Calling on Phone
+person1,150,186,Sad,Sitting,Down,None
+person1,150,186,Sad,Sitting,Down,None
+person1,149,158,Sad,Sitting,Both Hands Up,None
+person1,148,158,Sad,Sitting,Down,None
+person1,149,165,Sad,Sitting,Down,None
+person1,150,167,Sad,Sitting,Down,None
+person1,150,167,Sad,Sitting,Both Hands Up,None
+person1,149,166,Sad,Sitting,Both Hands Up,Calling on Phone
+person1,149,166,Sad,Sitting,Both Hands Up,Holding Phone
+person1,150,170,Sad,Sitting,Both Hands Up,None
+person1,150,172,None,Sitting,Down,None
+person1,147,173,None,Sitting,Right Hand Up,Calling on Phone
+person1,148,179,None,Sitting,Right Hand Up,None
+person1,146,179,None,Sitting,Both Hands Up,None
+person1,147,180,None,Sitting,Both Hands Up,None
+person1,148,179,None,Sitting,Both Hands Up,None
+person1,149,179,None,Sitting,Both Hands Up,None
+person1,143,179,None,Sitting,Right Hand Up,Calling on Phone
+person1,144,169,None,Sitting,Down,None
+person1,147,163,Sad,Sitting,Down,None
+person1,147,144,Sad,Sitting,Down,None
+person1,66,123,Sad,Sitting,Down,None
+person1,149,105,Sad,Sitting,Down,Reading Book
+person1,149,100,Sad,Sitting,Down,None
+person1,66,101,Sad,Sitting,Down,None
+person1,66,95,Neutral,Sitting,Down,None
+person1,150,94,Neutral,Sitting,Down,None
+person1,150,81,Neutral,Sitting,Down,None
+person1,147,79,Sad,Sitting,Down,Reading Book
+person1,147,78,Sad,Sitting,Down,Reading Book
+person1,146,78,Sad,Sitting,Down,Reading Book
+person1,145,83,Sad,Sitting,Down,Reading Book
+person1,66,83,Sad,Sitting,Down,Reading Book
+person1,66,83,Sad,Sitting,Down,Reading Book
+person1,66,83,Sad,Sitting,Down,Reading Book
+person1,66,84,Sad,Sitting,Down,Reading Book
+person1,66,98,Sad,Sitting,Down,Reading Book
+person1,148,115,Sad,Sitting,Down,Holding Phone
+person1,149,121,Sad,Sitting,Down,None
+person1,149,123,Sad,Sitting,Down,Reading Book
+person1,148,126,Sad,Sitting,Down,Reading Book
+person1,147,134,Sad,Sitting,Down,None
+person1,147,142,Sad,Sitting,Down,Holding Phone
+person1,147,149,Sad,Sitting,Down,Holding Phone
+person1,146,151,Sad,Sitting,Down,None
+person1,146,151,Sad,Sitting,Down,None
+person1,147,149,Sad,Sitting,Down,None
+person1,149,148,Neutral,Sitting,Down,None
+person1,157,183,Neutral,Sitting,Down,None
+person1,166,266,Neutral,Sitting,Down,None
+person1,176,320,Neutral,Sitting,Down,None
+person1,184,353,Neutral,Sitting,Down,Holding Phone
+person1,188,349,Neutral,Sitting,Down,None
+person1,188,359,Neutral,Sitting,Down,None
+person1,187,359,Neutral,Sitting,Down,None
+person1,186,355,Neutral,Sitting,Down,None
+person1,181,361,Neutral,Sitting,Down,None
+person1,180,368,Neutral,Sitting,Down,None
+person1,180,366,Neutral,Sitting,Down,None
+person1,178,353,Neutral,Sitting,Down,None
+person1,173,307,Neutral,Sitting,Down,Holding Phone
+person1,166,253,Neutral,Sitting,Down,None
+person1,162,224,Neutral,Sitting,Down,None
+person1,161,216,Neutral,Sitting,Down,None
+person1,161,225,Neutral,Sitting,Down,None
+person1,161,230,Neutral,Sitting,Down,None
+person1,161,228,Neutral,Sitting,Down,None
+person1,161,211,Neutral,Sitting,Down,None
+person1,160,190,Neutral,Sitting,Down,None
+person1,160,152,Neutral,Sitting,Down,None
+person1,158,115,Neutral,Sitting,Down,None
+person1,156,85,Neutral,Sitting,Down,None
+person1,155,49,Neutral,Sitting,Down,Reading Book
+person1,155,43,Neutral,Sitting,Down,None
+person1,154,27,Neutral,Sitting,Down,None
+person1,154,44,None,Sitting,Left Hand Up,None
+person1,154,44,None,Walking,Left Hand Up,None
+person1,155,41,None,Sitting,Both Hands Up,None
+person1,154,39,None,Sitting,Right Hand Up,None
+person1,66,-39,None,None,Down,None
+person1,157,6,None,Sitting,Down,None
+person1,66,7,Neutral,Sitting,Down,None
+person1,159,60,Neutral,Sitting,Down,Reading Book
+person1,157,79,Neutral,Sitting,Down,Reading Book
+person1,162,65,Neutral,Sitting,Down,None
+person1,163,53,Neutral,Sitting,Left Hand Up,None
+person1,162,37,Neutral,Sitting,Left Hand Up,None
+person1,66,-17,None,None,Down,None
+person1,66,-80,None,None,Down,None
+person1,66,-143,None,None,Down,None
+person1,66,-118,None,None,Down,None
+person1,66,-82,None,None,Down,None
+person1,718,64,None,Sitting,Down,None
+person1,149,51,Neutral,Sitting,Right Hand Up,None
+person1,150,107,Neutral,Sitting,Down,None
+person1,159,159,Neutral,Walking,Down,None
+person1,162,199,Neutral,Walking,Down,None
+person1,161,222,Neutral,Sitting,Down,None
+person1,155,212,Neutral,Walking,Down,None
+person1,149,204,Neutral,Walking,Down,None
+person1,151,253,Neutral,Walking,Down,None
+person1,163,347,Neutral,Walking,Down,None
+person1,179,384,Neutral,Walking,Down,Holding Phone
+person1,203,390,Neutral,Walking,Down,Holding Phone
+person1,223,384,Neutral,Sitting,Down,None
+person1,242,392,Neutral,Sitting,Both Hands Up,Calling on Phone
+person1,254,411,Neutral,Sitting,Down,None
+person1,246,411,Neutral,Walking,Down,None
+person1,217,377,Neutral,Walking,Down,None
+person1,180,239,Neutral,Sitting,Down,None
+person1,152,88,None,Sitting,Down,None
+person1,146,30,Neutral,Walking,Down,None
+person1,142,40,None,Walking,Down,None
+person1,66,47,None,Walking,Down,None
+person1,66,47,None,Walking,Down,None
+person1,661,101,None,Sitting,Down,None
+person1,186,60,None,Sitting,Right Hand Up,None
+person1,66,55,None,Sitting,Right Hand Up,None
+person1,66,47,None,Sitting,Down,None
+person1,66,56,None,Sitting,Down,None
+person1,143,38,None,Sitting,Down,None
+person1,143,23,Sad,Sitting,Down,None
+person1,66,41,Sad,Sitting,Down,None
+person1,169,168,Sad,Sitting,Down,None
+person1,202,312,Sad,Standing,Down,None
+person1,226,367,Sad,Walking,Down,None
+person1,253,380,Sad,Sitting,Down,Calling on Phone
+person1,267,366,Sad,Sitting,Both Hands Up,None
+person1,284,369,Sad,Sitting,Both Hands Up,None
+person1,301,378,None,Sitting,Down,None
+person1,313,401,None,Sitting,Down,None
+person1,318,413,None,Sitting,Down,None
+person1,324,397,None,Walking,Down,None
+person1,329,391,None,Sitting,Down,None
+person1,335,388,None,Sitting,Right Hand Up,None
+person1,324,385,Sad,Sitting,Both Hands Up,None
+person1,314,402,Sad,Sitting,Down,None
+person1,311,412,Sad,Sitting,Right Hand Up,None
+person1,307,414,Sad,Sitting,Right Hand Up,None
+person1,310,404,Sad,Sitting,Right Hand Up,None
+person1,309,360,Sad,Sitting,Right Hand Up,None
+person1,309,334,Sad,Sitting,Right Hand Up,None
+person1,312,328,Sad,Sitting,Right Hand Up,None
+person1,310,331,Sad,Sitting,Right Hand Up,None
+person1,314,343,Sad,Walking,Right Hand Up,None
+person1,322,384,Sad,Walking,Right Hand Up,None
+person1,322,431,None,Walking,Right Hand Up,Calling on Phone
+person1,328,451,None,Walking,Right Hand Up,Calling on Phone
+person1,330,460,Sad,Walking,Right Hand Up,None
+person1,329,454,Sad,Walking,Right Hand Up,Calling on Phone
+person1,333,448,None,Walking,Right Hand Up,Calling on Phone
+person1,334,447,Sad,Walking,Right Hand Up,None
+person1,330,440,None,Standing,Right Hand Up,Calling on Phone
+person1,330,437,None,Standing,Right Hand Up,Calling on Phone
+person1,333,436,None,Standing,Right Hand Up,Calling on Phone
+person1,333,435,None,Standing,Right Hand Up,Calling on Phone
+person1,333,436,None,Standing,Right Hand Up,Calling on Phone
+person1,334,435,None,Standing,Right Hand Up,Calling on Phone
+person1,333,436,Sad,Standing,Right Hand Up,None
+person1,333,435,None,Standing,Right Hand Up,Calling on Phone
+person1,333,436,None,Standing,Right Hand Up,Calling on Phone
+person1,333,436,None,Standing,Right Hand Up,Calling on Phone
+person1,333,436,None,Standing,Right Hand Up,Calling on Phone
+person1,330,436,None,Standing,Right Hand Up,Calling on Phone
+person1,333,436,None,Standing,Right Hand Up,Calling on Phone
+person1,333,435,None,Standing,Right Hand Up,Calling on Phone
+person1,332,434,None,Standing,Right Hand Up,Calling on Phone
+person1,332,432,Neutral,Standing,Right Hand Up,None
+person1,332,429,None,Standing,Right Hand Up,Calling on Phone
+person1,334,426,None,Standing,Right Hand Up,Calling on Phone
+person1,332,423,None,Standing,Right Hand Up,Calling on Phone
+person1,333,413,None,Standing,Right Hand Up,Calling on Phone
+person1,334,401,None,Standing,Right Hand Up,Calling on Phone
+person1,332,395,None,Standing,Right Hand Up,Calling on Phone
+person1,334,396,None,Standing,Right Hand Up,Calling on Phone
+person1,332,401,None,Standing,Right Hand Up,Calling on Phone
+person1,330,403,None,Standing,Right Hand Up,Calling on Phone
+person1,329,405,None,Standing,Right Hand Up,Calling on Phone
+person1,330,404,None,Standing,Right Hand Up,Calling on Phone
+person1,330,401,None,Standing,Right Hand Up,Calling on Phone
+person1,332,393,None,Standing,Right Hand Up,Calling on Phone
+person1,333,387,None,Standing,Right Hand Up,Calling on Phone
+person1,333,386,None,Standing,Right Hand Up,Calling on Phone
+person1,333,389,None,Standing,Right Hand Up,Calling on Phone
+person1,332,393,None,Standing,Right Hand Up,Calling on Phone
+person1,328,411,Neutral,Standing,Right Hand Up,None
+person1,322,428,Sad,Standing,Right Hand Up,None
+person1,325,436,Neutral,Standing,Right Hand Up,Calling on Phone
+person1,324,437,Sad,Standing,Right Hand Up,None
+person1,323,440,Neutral,Standing,Right Hand Up,None
+person1,324,438,Neutral,Standing,Right Hand Up,None
+person1,323,437,Neutral,Standing,Right Hand Up,None
+person1,327,434,Neutral,Standing,Right Hand Up,None
+person1,330,431,None,Standing,Right Hand Up,None
+person1,332,423,Neutral,Standing,Right Hand Up,None
+person1,332,413,Neutral,Standing,Right Hand Up,None
+person1,334,412,None,Standing,Right Hand Up,Calling on Phone
+person1,336,408,None,Standing,Right Hand Up,Calling on Phone
+person1,335,407,None,Standing,Right Hand Up,Calling on Phone
+person1,335,408,None,Standing,Right Hand Up,Calling on Phone
+person1,334,409,None,Standing,Right Hand Up,Calling on Phone
+person1,334,409,None,Standing,Right Hand Up,Calling on Phone
+person1,333,408,Neutral,Standing,Right Hand Up,None
+person1,336,408,Neutral,Standing,Right Hand Up,None
+person1,337,408,Neutral,Standing,Right Hand Up,None
+person1,336,408,Neutral,Standing,Right Hand Up,None
+person1,336,409,None,Standing,Right Hand Up,Calling on Phone
+person1,334,409,Neutral,Standing,Right Hand Up,None
+person1,336,409,Neutral,Standing,Right Hand Up,None
+person1,334,410,None,Standing,Right Hand Up,Calling on Phone
+person1,333,409,None,Standing,Right Hand Up,Calling on Phone
+person1,333,407,None,Standing,Right Hand Up,Calling on Phone
+person1,333,406,None,Standing,Right Hand Up,Calling on Phone
+person1,335,404,None,Standing,Right Hand Up,Calling on Phone
+person1,334,404,None,Standing,Right Hand Up,Calling on Phone
+person1,334,404,None,Standing,Right Hand Up,Calling on Phone
+person1,335,404,None,Standing,Right Hand Up,Calling on Phone
+person1,336,402,None,Standing,Right Hand Up,Calling on Phone
+person1,337,396,None,Standing,Right Hand Up,Calling on Phone
+person1,339,395,None,Standing,Right Hand Up,Calling on Phone
+person1,342,398,None,Standing,Right Hand Up,Calling on Phone
+person1,342,412,Neutral,Standing,Right Hand Up,None
+person1,340,423,Neutral,Standing,Right Hand Up,None
+person1,342,427,Neutral,Standing,Right Hand Up,None
+person1,340,430,Neutral,Standing,Right Hand Up,None
+person1,340,433,Neutral,Standing,Right Hand Up,None
+person1,340,435,Neutral,Standing,Right Hand Up,None
+person1,340,439,Neutral,Standing,Right Hand Up,None
+person1,336,440,Neutral,Standing,Right Hand Up,None
+person1,336,439,Neutral,Standing,Right Hand Up,None
+person1,336,412,None,Standing,Right Hand Up,Calling on Phone
+person1,334,392,None,Standing,Right Hand Up,Calling on Phone
+person1,337,378,None,Standing,Right Hand Up,Calling on Phone
+person1,337,377,None,Standing,Right Hand Up,Calling on Phone
+person1,335,386,None,Standing,Right Hand Up,Calling on Phone
+person1,333,391,None,Standing,Right Hand Up,Calling on Phone
+person1,335,393,None,Standing,Right Hand Up,Calling on Phone
+person1,335,394,None,Standing,Right Hand Up,Calling on Phone
+person1,335,394,None,Standing,Right Hand Up,Calling on Phone
+person1,333,395,None,Standing,Right Hand Up,Calling on Phone
+person1,335,395,None,Standing,Right Hand Up,Calling on Phone
+person1,334,396,None,Standing,Right Hand Up,Calling on Phone
+person1,333,397,None,Standing,Right Hand Up,Calling on Phone
+person1,332,397,None,Standing,Right Hand Up,Calling on Phone
+person1,329,399,None,Standing,Right Hand Up,Calling on Phone
+person1,330,401,None,Standing,Right Hand Up,Calling on Phone
+person1,329,409,Neutral,Standing,Right Hand Up,None
+person1,330,419,None,Standing,Right Hand Up,Calling on Phone
+person1,330,430,Neutral,Standing,Right Hand Up,None
+person1,327,435,Neutral,Standing,Right Hand Up,None
+person1,327,436,Neutral,Standing,Right Hand Up,None
+person1,329,437,Neutral,Standing,Right Hand Up,None
+person1,328,438,Neutral,Standing,Right Hand Up,None
+person1,328,436,Neutral,Standing,Right Hand Up,None
+person1,328,434,None,Standing,Right Hand Up,Calling on Phone
+person1,328,433,Neutral,Standing,Right Hand Up,None
+person1,327,429,None,Standing,Right Hand Up,Calling on Phone
+person1,323,429,Neutral,Standing,Right Hand Up,None
+person1,314,431,Neutral,Standing,Right Hand Up,None
+person1,307,435,Neutral,Standing,Down,None
+person1,292,429,Neutral,Standing,Down,None
+person1,272,394,Neutral,Standing,Down,None
+person1,254,371,Sad,Standing,Down,Holding Phone
+person1,235,351,Sad,Standing,Down,None
+person1,211,333,Sad,Standing,Down,None
+person1,192,302,Sad,Standing,Down,Holding Phone
+person1,172,266,Happy,Standing,Down,None
+person1,148,188,Happy,Sitting,Down,None
+person1,129,122,None,Walking,Down,None
+person1,133,61,Sad,Sitting,Down,Reading Book
+person1,140,39,Sad,Sitting,Down,Reading Book
+person1,147,39,None,Sitting,Down,None
+person1,147,39,None,Sitting,Down,None
+person1,146,39,None,Sitting,Down,None
+person1,145,29,Sad,Walking,Right Hand Up,None
+person1,145,34,None,Walking,Down,None
+person1,66,-29,None,None,Left Hand Up,None
+person1,66,-15,None,None,Down,None
+person1,66,-15,None,None,Down,None
+person1,66,-15,None,None,Down,None
+person1,66,-15,None,None,Down,None
+person1,66,-15,None,None,Down,None
+person1,66,-15,None,None,Down,None
+person1,66,-15,None,None,Down,None
+person1,66,-15,None,None,Down,None
+person1,66,-15,None,None,Down,None
+person1,66,-15,None,None,Down,None
+person1,66,-15,None,None,Down,None
+person1,143,19,Sad,Standing,Down,Reading Book
+person1,143,18,Sad,Walking,Left Hand Up,Reading Book
+person1,143,19,Neutral,Walking,Left Hand Up,None
+person1,143,23,Neutral,Walking,Left Hand Up,None
+person1,146,34,Neutral,Sitting,Left Hand Up,Reading Book
+person1,66,89,Neutral,Sitting,Down,None
+person1,157,146,Neutral,Sitting,Down,None
+person1,162,165,Neutral,Walking,Down,None
+person1,163,174,Neutral,Sitting,Down,None
+person1,163,167,Neutral,Sitting,Down,None
+person1,160,143,Neutral,Sitting,Down,None
+person1,66,91,Sad,Sitting,Down,Reading Book
+person1,150,62,Sad,Sitting,Down,None

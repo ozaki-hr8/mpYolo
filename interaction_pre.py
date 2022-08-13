@@ -38,7 +38,7 @@ mp_drawing = mp.solutions.drawing_utils
 mp_holistic =  mp.solutions.holistic
 
 #Book
-# class_name ="Holding Book"
+class_name ="Holding Book"
 # class_name ="Reading Book"
 # class_name ="None"
 
@@ -54,8 +54,7 @@ mp_holistic =  mp.solutions.holistic
 
 #Keybord
 # class_name ="Working on Computer"
-# class_name ="Reading Book"
-class_name ="None"
+# class_name ="None"
 
 #hrcode
 
