@@ -511,9 +511,11 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         writer.writerow(log)
                     ispaceImg = cv2.imread("ispace_frontier.png")
                     cv2.circle(ispaceImg, (personz+66, 671-nosexreal), 10, pcolor, -1)
-                    cv2.putText(ispaceImg, action_class, (personz+76, 661-nosexreal),
+                    cv2.putText(ispaceImg, action_class, (personz+76, 651-nosexreal),
                                 cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 2, cv2.LINE_AA)
-                    cv2.putText(ispaceImg, interaction_class_all, (personz+76, 681-nosexreal),
+                    cv2.putText(ispaceImg, interaction_class_all, (personz+76, 671-nosexreal),
+                                cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 2, cv2.LINE_AA)
+                    cv2.putText(ispaceImg, hand_gesture, (personz+76, 691-nosexreal),
                                 cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 2, cv2.LINE_AA)
                     cv2.imshow('iSpace', ispaceImg)
                     
