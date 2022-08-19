@@ -104,7 +104,7 @@ pip install -r requirements.txt
 
 pip3 install mediapipe
 
-pip3 install scikit-learn
+pip3 install scikit-learn==1.1.1
 
 pip3 install pyrealsense2
 
