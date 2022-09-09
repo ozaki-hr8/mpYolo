@@ -84,7 +84,7 @@ https://user-images.githubusercontent.com/69960076/180616635-90c07aea-c4b1-49c9-
 
 interaction_rs.py 
 
-**インタラクションクライアント・サーバシステム**
+**インタラクション認識　クライアント・サーバシステム**
 
 interaction_server.py interaction_clients.py dataset_rs.py
 
@@ -92,7 +92,7 @@ interaction_server.py interaction_clients.py dataset_rs.py
 
 estimateTarget.py dataset_rs.py
 
-**人の認識情報統合統合**
+**人の認識情報統合**
 
 sii2023.py dataset_rs.py
 
