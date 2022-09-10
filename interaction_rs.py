@@ -43,15 +43,17 @@ def get_distance(x1, y1, x2, y2):
 mp_drawing = mp.solutions.drawing_utils
 mp_holistic =  mp.solutions.holistic
 
+with open('pkl/action_3d.pkl', 'rb') as f:
+    model1 = pickle.load(f)
+with open('pkl/cellphone_3d.pkl', 'rb') as f2:
+    model2 = pickle.load(f2)
+with open('pkl/book_3d.pkl', 'rb') as f3:
+    model3 = pickle.load(f3)
+with open('pkl/bottle_3d.pkl', 'rb') as f4:
+    model4 = pickle.load(f4)
+with open('pkl/keyboard_3d.pkl', 'rb') as f5:
+    model5 = pickle.load(f5)
 
-with open('pkl/cellphone_3d.pkl', 'rb') as f:
-    model2 = pickle.load(f)
-with open('pkl/bottle_3d.pkl', 'rb') as f3:
-    model4 = pickle.load(f3)
-with open('pkl/keyboard_3d.pkl', 'rb') as f4:
-    model5 = pickle.load(f4)
-with open('pkl/book_3d.pkl', 'rb') as f2:
-    model3 = pickle.load(f2)
 
 # class Person:
 #     def __init__(self, hand_gesture,expression,pointing):
@@ -371,8 +373,11 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         X3 = pd.DataFrame([row2])
                         X4 = pd.DataFrame([row4])
                         X2 =pd.DataFrame([rowp])
-                        body_language_class= model2.predict(X)[0]
-                        body_language_prob = model2.predict_proba(X)[0]
+                        # body_language_class= model2.predict(X)[0]
+                        # body_language_prob = model2.predict_proba(X)[0]
+                        # for action
+                        body_language_class= model1.predict(X2)[0]
+                        body_language_prob = model1.predict_proba(X2)[0]
 
                         # body_language_class2 = model3.predict(X2)[0]
                         # body_language_prob2 = model3.predict_proba(X2)[0]
