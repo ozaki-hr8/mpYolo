@@ -326,7 +326,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                 nosexreal =0
                 personz = 0  
                 if view_img:
-                    im0 =cv2.cvtColor(im0, cv2.COLOR_BGR2RGB)
+                    im0 = cv2.cvtColor(im0, cv2.COLOR_BGR2RGB)
                     results = holistic.process(im0)
                     im0 = cv2.cvtColor(im0, cv2.COLOR_RGB2BGR)
                     # copy_image = im0.copy()
@@ -401,6 +401,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         # pose coordinates
                         pose_row = list(np.array(
                             [[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in pose]).flatten())
+                        # relative coordinates based on nose
                         for rpi in range(4, 132):
                             rpj = 0 if rpi % 4 == 0 else 1 if rpi % 4 == 1 else 2 if rpi % 4 == 2 else 3
                             if rpj != 3:
