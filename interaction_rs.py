@@ -270,13 +270,13 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                                 h = float(xyxy[3] - xyxy[1]) / hval
                                 z = round(dataset.depth_frame.get_distance(round(wval*(x+w/2)), round(hval*(y+h/2)))*100)
                                 #73 book 66 key 39 bottle
-                            if obj == '10': #book
+                            if obj == '73': #book
                                 x2 = float(xyxy[0]) / wval
                                 y2 = float(xyxy[1]) / hval
                                 w2 = float(xyxy[2] - xyxy[0]) / wval
                                 h2 = float(xyxy[3] - xyxy[1]) / hval
                                 z2 = round(dataset.depth_frame.get_distance(round(wval*(x2+w2/2)), round(hval*(y2+h2/2)))*100)
-                            if obj == '44': #cup
+                            if obj == '39': #cup
                                 x4 = float(xyxy[0]) / wval
                                 y4 = float(xyxy[1]) / hval
                                 w4 = float(xyxy[2] - xyxy[0]) / wval
@@ -386,13 +386,11 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                                 , (155,22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
                     cv2.putText(im0, body_language_class
                                 , (150,90), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 3, cv2.LINE_AA)
-
                     # Display Probability
                     cv2.putText(im0, 'Probability'
                                 , (15,22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
                     cv2.putText(im0, str(round(body_language_prob[np.argmax(body_language_prob)],2))
                                 , (10,90), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 3, cv2.LINE_AA)
-
                     cv2.imshow('mpYolo', im0)
                         # cv2.waitKey(1)  # 1 millisecond
                 #hrcode
