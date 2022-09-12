@@ -9,6 +9,8 @@ import cv2
 import torch
 import torch.backends.cudnn as cudnn
 from PIL import Image, ImageOps 
+import mediapipe as mp
+import pandas as pd
 
 FILE = Path(__file__).absolute()
 sys.path.append(FILE.parents[0].as_posix())  # add yolov5/ to path
@@ -19,6 +21,10 @@ from utils.general import check_img_size, check_requirements, check_imshow, colo
     apply_classifier, scale_coords, xyxy2xywh, strip_optimizer, set_logging, increment_path, save_one_box
 from utils.plots import colors, plot_one_box
 from utils.torch_utils import select_device, load_classifier, time_sync
+import pickle
+
+with open('pkl/action_2d.pkl', 'rb') as f:
+    modelAction = pickle.load(f)
 
 
 @torch.no_grad()
@@ -54,6 +60,9 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
     # Directories
     save_dir = increment_path(Path(project) / name, exist_ok=exist_ok)  # increment run
     (save_dir / 'labels' if save_txt else save_dir).mkdir(parents=True, exist_ok=True)  # make dir
+
+    mp_drawing = mp.solutions.drawing_utils
+    mp_holistic =  mp.solutions.holistic    # Holistic model
 
     # Initialize
     set_logging()
@@ -133,61 +142,107 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
             s += '%gx%g ' % img.shape[2:]  # print string
             gn = torch.tensor(im0.shape)[[1, 0, 1, 0]]  # normalization gain whwh
             imc = im0.copy() if save_crop else im0  # for save_crop
-            if len(det):
+            # if len(det):
                 # Rescale boxes from img_size to im0 size
-                det[:, :4] = scale_coords(img.shape[2:], det[:, :4], im0.shape).round()
-                print(det) #output[topleft(x), topleft(y), bottomright(x), bottomright(y), confidence score, class number]
-                
-                detx1 = int(det[0][0].numpy())
-                dety1 = int(det[0][1].numpy())
-                detx2 = int(det[0][2].numpy())
-                dety2 = int(det[0][3].numpy())
-                
-                print(detx1)
-                print(dety1)
-                print(detx2)
-                print(dety2)
-                
-                im0 = np.array(im0)
-                im1 = im0[dety1:dety2, detx1:detx2]
-                
-                gray = cv2.cvtColor(im1, cv2.COLOR_BGR2GRAY)
-                edges = cv2.Canny(gray, 60, 80)
-                edges = cv2.dilate(edges, None, iterations=1)
-                edges = cv2.erode(edges, None, iterations=1)
-                
-                cv2.imshow("im1", im1)
-                
-                ################################
-                #  直線検出
-                ################################
-                lines = cv2.HoughLinesP(edges, 1, np.pi/180, 100, minLineLength=100, maxLineGap=3000)
-                if lines is None:
-                    print("######  no lines  #####")
-                else:
-                    lines = lines.tolist()
-                    for x1,y1,x2,y2 in lines[0]:
-                        cv2.line(im0,(x1+detx1,y1+dety1),(x2+detx1,y2+dety1),(0,0,255),4)
+            det[:, :4] = scale_coords(img.shape[2:], det[:, :4], im0.shape).round()
+            print(det) #output[topleft(x), topleft(y), bottomright(x), bottomright(y), confidence score, class number]
+            detx1 = int(det[0][0].numpy())
+            dety1 = int(det[0][1].numpy())
+            detx2 = int(det[0][2].numpy())
+            dety2 = int(det[0][3].numpy())
+            # detx11 = int(det[1][0].numpy())
+            # dety11 = int(det[1][1].numpy())
+            # detx21 = int(det[1][2].numpy())
+            # dety21 = int(det[1][3].numpy())
+            
+            print(detx1)
+            print(dety1)
+            print(detx2)
+            print(dety2)
+            
+            im0 = np.array(im0)
+            # im1 = im0[dety1:dety2, detx1:detx2]
+            # im2 = im0[dety11:dety21, detx11:detx21]
+            pose_series=[0 for i in range(132)]
+            pose_row_pre=[0 for i in range(132)]
+            with mp_holistic.Holistic(min_detection_confidence=0.5, min_tracking_confidence=0.5) as holistic:
+                if view_img:
+                    im0[dety1:dety2, detx1:detx2] =cv2.cvtColor(im0[dety1:dety2, detx1:detx2], cv2.COLOR_BGR2RGB)
+                    results = holistic.process(im0[dety1:dety2, detx1:detx2])
+                    im0[dety1:dety2, detx1:detx2] = cv2.cvtColor(im0[dety1:dety2, detx1:detx2], cv2.COLOR_RGB2BGR)
+                    mp_drawing.draw_landmarks(im0[dety1:dety2, detx1:detx2],results.pose_landmarks, mp_holistic.POSE_CONNECTIONS,
+                                            mp_drawing.DrawingSpec(color=(245,117,66),thickness=2,circle_radius=4),
+                                            mp_drawing.DrawingSpec(color=(245,66,230),thickness=2,circle_radius=2)
+                                            )
 
-                # Print results
-                for c in det[:, -1].unique():
-                    n = (det[:, -1] == c).sum()  # detections per class
-                    s += f"{n} {names[int(c)]}{'s' * (n > 1)}, "  # add to string
+            body_language_class=None
+            # gray = cv2.cvtColor(im0[dety1:dety2, detx1:detx2], cv2.COLOR_BGR2GRAY)
+            # edges = cv2.Canny(gray, 60, 80)
+            # edges = cv2.dilate(edges, None, iterations=1)
+            # edges = cv2.erode(edges, None, iterations=1)
+
+            try:
+                pose = results.pose_landmarks.landmark
+                pose_row = list(np.array([[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in pose]).flatten())
+                for rpi in range (4,132):
+                    rpj=0 if rpi%4==0 else 1 if rpi%4==1 else 2 if rpi%4==2 else 3
+                    if rpj!=3:
+                        pose_row[rpi]=pose_row[rpj]-pose_row[rpi]
+                pose_row[0]=pose_row[1]=pose_row[2]=0
+                for i4 in range (len(pose_row)):
+                    pose_series[i4]=pose_row[i4]-pose_row_pre[i4]
+
+                pose_row_pre=pose_row
+                X = pd.DataFrame([pose_row_pre])
+
+                body_language_class= modelAction.predict(X)[0]
+                body_language_prob = modelAction.predict_proba(X)[0]
+            except:
+                pass
+
+            cv2.putText(im0[dety1:dety2, detx1:detx2], 'Action'
+                        , (155,22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
+            cv2.putText(im0[dety1:dety2, detx1:detx2], body_language_class
+                        , (150,90), cv2.FONT_HERSHEY_SIMPLEX, 1.4, (255, 255, 255), 3, cv2.LINE_AA)
+
+            # gray2 = cv2.cvtColor(im2, cv2.COLOR_BGR2GRAY)
+            # edges2 = cv2.Canny(gray2, 60, 80)
+            # edges2 = cv2.dilate(edges2, None, iterations=1)
+            # edges2 = cv2.erode(edges2, None, iterations=1)
+            
+            # cv2.imshow("im1", im1)
+            # cv2.imshow("im2", im2)
+            
+            ################################
+            #  直線検出
+            ################################
+            # lines = cv2.HoughLinesP(edges, 1, np.pi/180, 100, minLineLength=100, maxLineGap=3000)
+            # if lines is None:
+            #     print("######  no lines  #####")
+            # else:
+            #     lines = lines.tolist()
+            #     for x1,y1,x2,y2 in lines[0]:
+            #         cv2.line(im0,(x1+detx1,y1+dety1),(x2+detx1,y2+dety1),(0,0,255),4)
+
+            # Print results
+            for c in det[:, -1].unique():
+                n = (det[:, -1] == c).sum()  # detections per class
+                s += f"{n} {names[int(c)]}{'s' * (n > 1)}, "  # add to string
 
                 # Write results
-                for *xyxy, conf, cls in reversed(det):
-                    if save_txt:  # Write to file
-                        xywh = (xyxy2xywh(torch.tensor(xyxy).view(1, 4)) / gn).view(-1).tolist()  # normalized xywh
-                        line = (cls, *xywh, conf) if save_conf else (cls, *xywh)  # label format
-                        with open(txt_path + '.txt', 'a') as f:
-                            f.write(('%g ' * len(line)).rstrip() % line + '\n')
+                # for *xyxy, conf, cls in reversed(det):
+                #     if save_txt:  # Write to file
+                #         xywh = (xyxy2xywh(torch.tensor(xyxy).view(1, 4)) / gn).view(-1).tolist()  # normalized xywh
+                #         line = (cls, *xywh, conf) if save_conf else (cls, *xywh)  # label format
+                #         with open(txt_path + '.txt', 'a') as f:
+                #             f.write(('%g ' * len(line)).rstrip() % line + '\n')
 
-                    if save_img or save_crop or view_img:  # Add bbox to image
-                        c = int(cls)  # integer class
-                        label = None if hide_labels else (names[c] if hide_conf else f'{names[c]} {conf:.2f}')
-                        plot_one_box(xyxy, im0, label=label, color=colors(c, True))
-                        if save_crop:
-                            save_one_box(xyxy, imc, file=save_dir / 'crops' / names[c] / f'{p.stem}.jpg', BGR=True)
+                #     if save_img or save_crop or view_img:  # Add bbox to image
+                #         c = int(cls)  # integer class
+                #         label = None if hide_labels else (names[c] if hide_conf else f'{names[c]} {conf:.2f}')
+                #         plot_one_box(xyxy, im0, label=label, color=colors(c, True))
+                #         if save_crop:
+                #             save_one_box(xyxy, imc, file=save_dir / 'crops' / names[c] / f'{p.stem}.jpg', BGR=True)
 
             # Print time (inference + NMS)
             print(f'{s}Done. ({t2 - t1:.3f}s)')
