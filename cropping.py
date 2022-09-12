@@ -146,63 +146,93 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                 # Rescale boxes from img_size to im0 size
             det[:, :4] = scale_coords(img.shape[2:], det[:, :4], im0.shape).round()
             print(det) #output[topleft(x), topleft(y), bottomright(x), bottomright(y), confidence score, class number]
-            detx1 = int(det[0][0].numpy())
-            dety1 = int(det[0][1].numpy())
-            detx2 = int(det[0][2].numpy())
-            dety2 = int(det[0][3].numpy())
-            # detx11 = int(det[1][0].numpy())
-            # dety11 = int(det[1][1].numpy())
-            # detx21 = int(det[1][2].numpy())
-            # dety21 = int(det[1][3].numpy())
-            
-            print(detx1)
-            print(dety1)
-            print(detx2)
-            print(dety2)
-            
-            im0 = np.array(im0)
-            # im1 = im0[dety1:dety2, detx1:detx2]
-            # im2 = im0[dety11:dety21, detx11:detx21]
-            pose_series=[0 for i in range(132)]
-            pose_row_pre=[0 for i in range(132)]
-            with mp_holistic.Holistic(min_detection_confidence=0.5, min_tracking_confidence=0.5) as holistic:
-                if view_img:
-                    im0[dety1:dety2, detx1:detx2] =cv2.cvtColor(im0[dety1:dety2, detx1:detx2], cv2.COLOR_BGR2RGB)
-                    results = holistic.process(im0[dety1:dety2, detx1:detx2])
-                    im0[dety1:dety2, detx1:detx2] = cv2.cvtColor(im0[dety1:dety2, detx1:detx2], cv2.COLOR_RGB2BGR)
-                    mp_drawing.draw_landmarks(im0[dety1:dety2, detx1:detx2],results.pose_landmarks, mp_holistic.POSE_CONNECTIONS,
-                                            mp_drawing.DrawingSpec(color=(245,117,66),thickness=2,circle_radius=4),
-                                            mp_drawing.DrawingSpec(color=(245,66,230),thickness=2,circle_radius=2)
-                                            )
-
             body_language_class=None
+            try:
+                detx1 = int(det[0][0].numpy())
+                dety1 = int(det[0][1].numpy())
+                detx2 = int(det[0][2].numpy())
+                dety2 = int(det[0][3].numpy())
+                detx11 = int(det[1][0].numpy())
+                dety11 = int(det[1][1].numpy())
+                detx21 = int(det[1][2].numpy())
+                dety21 = int(det[1][3].numpy())
+                
+                print(detx1)
+                print(dety1)
+                print(detx2)
+                print(dety2)
+                
+                im0 = np.array(im0)
+                # im1 = im0[dety1:dety2, detx1:detx2]
+                # im2 = im0[dety11:dety21, detx11:detx21]
+                pose_series=[0 for i in range(132)]
+                pose_row_pre=[0 for i in range(132)]
+                pose_series2=[0 for i in range(132)]
+                pose_row_pre2=[0 for i in range(132)]
+                with mp_holistic.Holistic(min_detection_confidence=0.5, min_tracking_confidence=0.5) as holistic:
+                    if view_img:
+                        im0[dety1:dety2, detx1:detx2] =cv2.cvtColor(im0[dety1:dety2, detx1:detx2], cv2.COLOR_BGR2RGB)
+                        results = holistic.process(im0[dety1:dety2, detx1:detx2])
+                        im0[dety1:dety2, detx1:detx2] = cv2.cvtColor(im0[dety1:dety2, detx1:detx2], cv2.COLOR_RGB2BGR)
+                        mp_drawing.draw_landmarks(im0[dety1:dety2, detx1:detx2],results.pose_landmarks, mp_holistic.POSE_CONNECTIONS,
+                                                mp_drawing.DrawingSpec(color=(245,117,66),thickness=2,circle_radius=4),
+                                                mp_drawing.DrawingSpec(color=(245,66,230),thickness=2,circle_radius=2)
+                                                )
+
+                        im0[dety11:dety21, detx11:detx21]=cv2.cvtColor(im0[dety11:dety21, detx11:detx21], cv2.COLOR_BGR2RGB)
+                        results2 = holistic.process(im0[dety11:dety21, detx11:detx21])
+                        im0[dety11:dety21, detx11:detx21] = cv2.cvtColor(im0[dety11:dety21, detx11:detx21], cv2.COLOR_RGB2BGR)
+                        mp_drawing.draw_landmarks(im0[dety11:dety21, detx11:detx21],results.pose_landmarks, mp_holistic.POSE_CONNECTIONS,
+                                                mp_drawing.DrawingSpec(color=(245,117,66),thickness=2,circle_radius=4),
+                                                mp_drawing.DrawingSpec(color=(245,66,230),thickness=2,circle_radius=2)
+                                                )
+
+                
             # gray = cv2.cvtColor(im0[dety1:dety2, detx1:detx2], cv2.COLOR_BGR2GRAY)
             # edges = cv2.Canny(gray, 60, 80)
             # edges = cv2.dilate(edges, None, iterations=1)
             # edges = cv2.erode(edges, None, iterations=1)
 
-            try:
+            
                 pose = results.pose_landmarks.landmark
+                pose2 = results2.pose_landmarks.landmark
                 pose_row = list(np.array([[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in pose]).flatten())
+                pose_row2 = list(np.array([[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in pose2]).flatten())
                 for rpi in range (4,132):
                     rpj=0 if rpi%4==0 else 1 if rpi%4==1 else 2 if rpi%4==2 else 3
                     if rpj!=3:
                         pose_row[rpi]=pose_row[rpj]-pose_row[rpi]
                 pose_row[0]=pose_row[1]=pose_row[2]=0
+                for rpi in range (4,132):
+                    rpj=0 if rpi%4==0 else 1 if rpi%4==1 else 2 if rpi%4==2 else 3
+                    if rpj!=3:
+                        pose_row2[rpi]=pose_row2[rpj]-pose_row2[rpi]
+                pose_row2[0]=pose_row2[1]=pose_row2[2]=0
+
                 for i4 in range (len(pose_row)):
                     pose_series[i4]=pose_row[i4]-pose_row_pre[i4]
+                for i4 in range (len(pose_row2)):
+                    pose_series2[i4]=pose_row2[i4]-pose_row_pre2[i4]
 
                 pose_row_pre=pose_row
+                pose_row_pre2=pose_row2
                 X = pd.DataFrame([pose_row_pre])
+                X2 = pd.DataFrame([pose_row_pre2])
 
                 body_language_class= modelAction.predict(X)[0]
-                body_language_prob = modelAction.predict_proba(X)[0]
+                body_language_class2= modelAction.predict(X2)[0]
+                # body_language_prob = modelAction.predict_proba(X)[0]
             except:
                 pass
 
             cv2.putText(im0[dety1:dety2, detx1:detx2], 'Action'
                         , (155,22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
             cv2.putText(im0[dety1:dety2, detx1:detx2], body_language_class
+                        , (150,90), cv2.FONT_HERSHEY_SIMPLEX, 1.4, (255, 255, 255), 3, cv2.LINE_AA)
+
+            cv2.putText(im0[dety11:dety21, detx11:detx21], 'Action'
+                        , (155,22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
+            cv2.putText(im0[dety11:dety21, detx11:detx21], body_language_class2
                         , (150,90), cv2.FONT_HERSHEY_SIMPLEX, 1.4, (255, 255, 255), 3, cv2.LINE_AA)
 
             # gray2 = cv2.cvtColor(im2, cv2.COLOR_BGR2GRAY)
