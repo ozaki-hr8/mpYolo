@@ -34,6 +34,9 @@ import pickle
 with open('pkl/action_2d.pkl', 'rb') as f:
     modelAction = pickle.load(f)
 
+mp_drawing = mp.solutions.drawing_utils
+mp_holistic =  mp.solutions.holistic
+
 
 @torch.no_grad()
 def run(weights='yolov5s.pt',  # model.pt path(s)
@@ -70,9 +73,6 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
     save_dir = increment_path(Path(project) / name, exist_ok=exist_ok)  # increment run
     (save_dir / 'labels' if save_txt else save_dir).mkdir(parents=True, exist_ok=True)  # make dir
 
-    mp_drawing = mp.solutions.drawing_utils
-    mp_holistic =  mp.solutions.holistic    # Holistic model
-
     # Initialize
     set_logging()
     device = select_device(device)
@@ -80,7 +80,8 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
 
     # Load model
     w = weights[0] if isinstance(weights, list) else weights
-    classify, pt, onnx = False, w.endswith('.pt'), w.endswith('.onnx')  # inference type
+    classify, suffix = False, Path(w).suffix.lower()
+    pt, onnx, tflite, pb, saved_model = (suffix == x for x in ['.pt', '.onnx', '.tflite', '.pb', ''])  # backend
     stride, names = 64, [f'class{i}' for i in range(1000)]  # assign defaults
     if pt:
         model = attempt_load(weights, map_location=device)  # load FP32 model
@@ -95,226 +96,223 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
         check_requirements(('onnx', 'onnxruntime'))
         import onnxruntime
         session = onnxruntime.InferenceSession(w, None)
+    else:  # TensorFlow models
+        check_requirements(('tensorflow>=2.4.1',))
+        import tensorflow as tf
+        if pb:  # https://www.tensorflow.org/guide/migrate#a_graphpb_or_graphpbtxt
+            def wrap_frozen_graph(gd, inputs, outputs):
+                x = tf.compat.v1.wrap_function(lambda: tf.compat.v1.import_graph_def(gd, name=""), [])  # wrapped import
+                return x.prune(tf.nest.map_structure(x.graph.as_graph_element, inputs),
+                               tf.nest.map_structure(x.graph.as_graph_element, outputs))
+
+            graph_def = tf.Graph().as_graph_def()
+            graph_def.ParseFromString(open(w, 'rb').read())
+            frozen_func = wrap_frozen_graph(gd=graph_def, inputs="x:0", outputs="Identity:0")
+        elif saved_model:
+            model = tf.keras.models.load_model(w)
+        elif tflite:
+            interpreter = tf.lite.Interpreter(model_path=w)  # load TFLite model
+            interpreter.allocate_tensors()  # allocate
+            input_details = interpreter.get_input_details()  # inputs
+            output_details = interpreter.get_output_details()  # outputs
     imgsz = check_img_size(imgsz, s=stride)  # check image size
 
     # Dataloader
     if webcam:
         view_img = check_imshow()
         cudnn.benchmark = True  # set True to speed up constant image size inference
-        dataset = LoadStreams(source, img_size=imgsz, stride=stride)
+        dataset = LoadStreams(source, img_size=imgsz, stride=stride, auto=pt)
         bs = len(dataset)  # batch_size
     else:
-        dataset = LoadImages(source, img_size=imgsz, stride=stride)
+        dataset = LoadImages(source, img_size=imgsz, stride=stride, auto=pt)
         bs = 1  # batch_size
     vid_path, vid_writer = [None] * bs, [None] * bs
 
     # Run inference
     if pt and device.type != 'cpu':
-        model(torch.zeros(1, 3, imgsz, imgsz).to(device).type_as(next(model.parameters())))  # run once
+        model(torch.zeros(1, 3, *imgsz).to(device).type_as(next(model.parameters())))  # run once
     t0 = time.time()
-    for path, img, im0s, vid_cap in dataset:
-        if pt:
-            img = torch.from_numpy(img).to(device)
-            img = img.half() if half else img.float()  # uint8 to fp16/32
-        elif onnx:
-            img = img.astype('float32')
-        img /= 255.0  # 0 - 255 to 0.0 - 1.0
-        if len(img.shape) == 3:
-            img = img[None]  # expand for batch dim
-
-        # Inference
-        t1 = time_sync()
-        if pt:
-            visualize = increment_path(save_dir / Path(path).stem, mkdir=True) if visualize else False
-            pred = model(img, augment=augment, visualize=visualize)[0]
-        elif onnx:
-            pred = torch.tensor(session.run([session.get_outputs()[0].name], {session.get_inputs()[0].name: img}))
-
-        # NMS
-        pred = non_max_suppression(pred, conf_thres, iou_thres, classes, agnostic_nms, max_det=max_det)
-        t2 = time_sync()
-
-        # Second-stage classifier (optional)
-        if classify:
-            pred = apply_classifier(pred, modelc, img, im0s)
-
-        # Process predictions
-        for i, det in enumerate(pred):  # detections per image
-            if webcam:  # batch_size >= 1
-                p, s, im0, frame = path[i], f'{i}: ', im0s[i].copy(), dataset.count
+    with mp_holistic.Holistic(min_detection_confidence=0.5, min_tracking_confidence=0.5) as holistic:
+        for path, img, im0s, vid_cap in dataset:
+            if onnx:
+                img = img.astype('float32')
             else:
-                p, s, im0, frame = path, '', im0s.copy(), getattr(dataset, 'frame', 0)
+                img = torch.from_numpy(img).to(device)
+                img = img.half() if half else img.float()  # uint8 to fp16/32
+            img = img / 255.0  # 0 - 255 to 0.0 - 1.0
+            if len(img.shape) == 3:
+                img = img[None]  # expand for batch dim
 
-            p = Path(p)  # to Path
-            save_path = str(save_dir / p.name)  # img.jpg
-            txt_path = str(save_dir / 'labels' / p.stem) + ('' if dataset.mode == 'image' else f'_{frame}')  # img.txt
-            s += '%gx%g ' % img.shape[2:]  # print string
-            gn = torch.tensor(im0.shape)[[1, 0, 1, 0]]  # normalization gain whwh
-            imc = im0.copy() if save_crop else im0  # for save_crop
-            # if len(det):
-                # Rescale boxes from img_size to im0 size
-            det[:, :4] = scale_coords(img.shape[2:], det[:, :4], im0.shape).round()
-            print(det) #output[topleft(x), topleft(y), bottomright(x), bottomright(y), confidence score, class number]
-            body_language_class=None
-            body_language_class2=None
-            # detx1,dety1,detx2,dety2,detx11,dety11,detx21,dety21=0,0,0,0,0,0,0,0
-            try:
-                detx1 = int(det[0][0].cpu().numpy())
-                dety1 = int(det[0][1].cpu().numpy())
-                detx2 = int(det[0][2].cpu().numpy())
-                dety2 = int(det[0][3].cpu().numpy())
-                detx11 = int(det[1][0].cpu().numpy())
-                dety11 = int(det[1][1].cpu().numpy())
-                detx21 = int(det[1][2].cpu().numpy())
-                dety21 = int(det[1][3].cpu().numpy())
-                
-                print(detx1)
-                print(dety1)
-                print(detx2)
-                print(dety2)
-                
-                im0 = np.array(im0)
-                # im1 = im0[dety1:dety2, detx1:detx2]
-                # im2 = im0[dety11:dety21, detx11:detx21]
-                pose_series=[0 for i in range(132)]
-                pose_row_pre=[0 for i in range(132)]
-                pose_series2=[0 for i in range(132)]
-                pose_row_pre2=[0 for i in range(132)]
-                with mp_holistic.Holistic(min_detection_confidence=0.5, min_tracking_confidence=0.5) as holistic:
-                    if view_img:
-                        im0[dety1:dety2, detx1:detx2] =cv2.cvtColor(im0[dety1:dety2, detx1:detx2], cv2.COLOR_BGR2RGB)
-                        results = holistic.process(im0[dety1:dety2, detx1:detx2])
-                        im0[dety1:dety2, detx1:detx2] = cv2.cvtColor(im0[dety1:dety2, detx1:detx2], cv2.COLOR_RGB2BGR)
-                        mp_drawing.draw_landmarks(im0[dety1:dety2, detx1:detx2],results.pose_landmarks, mp_holistic.POSE_CONNECTIONS,
+            # Inference
+            t1 = time_sync()
+            if pt:
+                visualize = increment_path(save_dir / Path(path).stem, mkdir=True) if visualize else False
+                pred = model(img, augment=augment, visualize=visualize)[0]
+            elif onnx:
+                pred = torch.tensor(session.run([session.get_outputs()[0].name], {session.get_inputs()[0].name: img}))
+            else:  # tensorflow model (tflite, pb, saved_model)
+                imn = img.permute(0, 2, 3, 1).cpu().numpy()  # image in numpy
+                if pb:
+                    pred = frozen_func(x=tf.constant(imn)).numpy()
+                elif saved_model:
+                    pred = model(imn, training=False).numpy()
+                elif tflite:
+                    if tfl_int8:
+                        scale, zero_point = input_details[0]['quantization']
+                        imn = (imn / scale + zero_point).astype(np.uint8)
+                    interpreter.set_tensor(input_details[0]['index'], imn)
+                    interpreter.invoke()
+                    pred = interpreter.get_tensor(output_details[0]['index'])
+                    if tfl_int8:
+                        scale, zero_point = output_details[0]['quantization']
+                        pred = (pred.astype(np.float32) - zero_point) * scale
+                pred[..., 0] *= imgsz[1]  # x
+                pred[..., 1] *= imgsz[0]  # y
+                pred[..., 2] *= imgsz[1]  # w
+                pred[..., 3] *= imgsz[0]  # h
+                pred = torch.tensor(pred)
+
+            # NMS
+            pred = non_max_suppression(pred, conf_thres, iou_thres, classes, agnostic_nms, max_det=max_det)
+            t2 = time_sync()
+
+            # Second-stage classifier (optional)
+            if classify:
+                pred = apply_classifier(pred, modelc, img, im0s)
+
+            # Process predictions
+            for i, det in enumerate(pred):  # detections per image
+                if webcam:  # batch_size >= 1
+                    p, s, im0, frame = path[i], f'{i}: ', im0s[i].copy(), dataset.count
+                else:
+                    p, s, im0, frame = path, '', im0s.copy(), getattr(dataset, 'frame', 0)
+
+                p = Path(p)  # to Path
+                save_path = str(save_dir / p.name)  # img.jpg
+                txt_path = str(save_dir / 'labels' / p.stem) + ('' if dataset.mode == 'image' else f'_{frame}')  # img.txt
+                s += '%gx%g ' % img.shape[2:]  # print string
+                gn = torch.tensor(im0.shape)[[1, 0, 1, 0]]  # normalization gain whwh
+                imc = im0.copy() if save_crop else im0  # for save_crop
+                if len(det):
+                    # Rescale boxes from img_size to im0 size
+                    det[:, :4] = scale_coords(img.shape[2:], det[:, :4], im0.shape).round()
+                    # body_language_class=None
+                    # body_language_class2=None
+                    print(det)
+                    for j in range (len(det)):
+                        if(det[j][5]==0.00000e+00):
+                            detx1 = int(det[j][0].cpu().numpy())
+                            dety1 = int(det[j][1].cpu().numpy())
+                            detx2 = int(det[j][2].cpu().numpy())
+                            dety2 = int(det[j][3].cpu().numpy())
+
+                            if view_img:
+                                im0[dety1:dety2, detx1:detx2]=cv2.cvtColor(im0[dety1:dety2, detx1:detx2], cv2.COLOR_BGR2RGB)
+                                results = holistic.process(im0[dety1:dety2, detx1:detx2])
+                                im0[dety1:dety2, detx1:detx2] = cv2.cvtColor(im0[dety1:dety2, detx1:detx2], cv2.COLOR_RGB2BGR)
+                                mp_drawing.draw_landmarks(im0[dety1:dety2, detx1:detx2],results.pose_landmarks, mp_holistic.POSE_CONNECTIONS,
                                                 mp_drawing.DrawingSpec(color=(245,117,66),thickness=2,circle_radius=4),
                                                 mp_drawing.DrawingSpec(color=(245,66,230),thickness=2,circle_radius=2)
                                                 )
+                            # im0[dety11:dety21, detx11:detx21]=cv2.cvtColor(im0[dety11:dety21, detx11:detx21], cv2.COLOR_BGR2RGB)
+                            # results2 = holistic.process(im0[dety11:dety21, detx11:detx21])
+                            # im0[dety11:dety21, detx11:detx21] = cv2.cvtColor(im0[dety11:dety21, detx11:detx21], cv2.COLOR_RGB2BGR)
+                            # mp_drawing.draw_landmarks(im0[dety11:dety21, detx11:detx21],results2.pose_landmarks, mp_holistic.POSE_CONNECTIONS,
+                            #                         mp_drawing.DrawingSpec(color=(245,117,66),thickness=2,circle_radius=4),
+                            #                         mp_drawing.DrawingSpec(color=(245,66,230),thickness=2,circle_radius=2)
+                            #                         )
+                    
+                        # pose = results.pose_landmarks.landmark
+                        # pose2 = results2.pose_landmarks.landmark
+                        # pose_row = list(np.array([[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in pose]).flatten())
+                        # pose_row2 = list(np.array([[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in pose2]).flatten())
+                        # for rpi in range (4,132):
+                        #     rpj=0 if rpi%4==0 else 1 if rpi%4==1 else 2 if rpi%4==2 else 3
+                        #     if rpj!=3:
+                        #         pose_row[rpi]=pose_row[rpj]-pose_row[rpi]
+                        # pose_row[0]=pose_row[1]=pose_row[2]=0
+                        # for rpi in range (4,132):
+                        #     rpj=0 if rpi%4==0 else 1 if rpi%4==1 else 2 if rpi%4==2 else 3
+                        #     if rpj!=3:
+                        #         pose_row2[rpi]=pose_row2[rpj]-pose_row2[rpi]
+                        # pose_row2[0]=pose_row2[1]=pose_row2[2]=0
 
-                        im0[dety11:dety21, detx11:detx21]=cv2.cvtColor(im0[dety11:dety21, detx11:detx21], cv2.COLOR_BGR2RGB)
-                        results2 = holistic.process(im0[dety11:dety21, detx11:detx21])
-                        im0[dety11:dety21, detx11:detx21] = cv2.cvtColor(im0[dety11:dety21, detx11:detx21], cv2.COLOR_RGB2BGR)
-                        mp_drawing.draw_landmarks(im0[dety11:dety21, detx11:detx21],results2.pose_landmarks, mp_holistic.POSE_CONNECTIONS,
-                                                mp_drawing.DrawingSpec(color=(245,117,66),thickness=2,circle_radius=4),
-                                                mp_drawing.DrawingSpec(color=(245,66,230),thickness=2,circle_radius=2)
-                                                )
+                        # for i4 in range (len(pose_row)):
+                        #     pose_series[i4]=pose_row[i4]-pose_row_pre[i4]
+                        # for i4 in range (len(pose_row2)):
+                        #     pose_series2[i4]=pose_row2[i4]-pose_row_pre2[i4]
 
-                
-            # gray = cv2.cvtColor(im0[dety1:dety2, detx1:detx2], cv2.COLOR_BGR2GRAY)
-            # edges = cv2.Canny(gray, 60, 80)
-            # edges = cv2.dilate(edges, None, iterations=1)
-            # edges = cv2.erode(edges, None, iterations=1)
+                        # pose_row_pre=pose_row
+                        # pose_row_pre2=pose_row2
+                        # X = pd.DataFrame([pose_row_pre])
+                        # X2 = pd.DataFrame([pose_row_pre2])
 
-            
-                pose = results.pose_landmarks.landmark
-                pose2 = results2.pose_landmarks.landmark
-                pose_row = list(np.array([[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in pose]).flatten())
-                pose_row2 = list(np.array([[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in pose2]).flatten())
-                for rpi in range (4,132):
-                    rpj=0 if rpi%4==0 else 1 if rpi%4==1 else 2 if rpi%4==2 else 3
-                    if rpj!=3:
-                        pose_row[rpi]=pose_row[rpj]-pose_row[rpi]
-                pose_row[0]=pose_row[1]=pose_row[2]=0
-                for rpi in range (4,132):
-                    rpj=0 if rpi%4==0 else 1 if rpi%4==1 else 2 if rpi%4==2 else 3
-                    if rpj!=3:
-                        pose_row2[rpi]=pose_row2[rpj]-pose_row2[rpi]
-                pose_row2[0]=pose_row2[1]=pose_row2[2]=0
+                        # body_language_class= modelAction.predict(X)[0]
+                        # body_language_class2= modelAction.predict(X2)[0]
+                        # body_language_prob = modelAction.predict_proba(X)[0]
+                    # except:
+                    #     pass
 
-                for i4 in range (len(pose_row)):
-                    pose_series[i4]=pose_row[i4]-pose_row_pre[i4]
-                for i4 in range (len(pose_row2)):
-                    pose_series2[i4]=pose_row2[i4]-pose_row_pre2[i4]
+                    # cv2.putText(im0[dety1:dety2, detx1:detx2], 'Action'
+                    #             , (155,22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
+                    # cv2.putText(im0[dety1:dety2, detx1:detx2], body_language_class
+                    #             , (150,90), cv2.FONT_HERSHEY_SIMPLEX, 1.4, (255, 255, 255), 3, cv2.LINE_AA)
 
-                pose_row_pre=pose_row
-                pose_row_pre2=pose_row2
-                X = pd.DataFrame([pose_row_pre])
-                X2 = pd.DataFrame([pose_row_pre2])
+                    # cv2.putText(im0[dety11:dety21, detx11:detx21], 'Action'
+                    #             , (155,22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
+                    # cv2.putText(im0[dety11:dety21, detx11:detx21], body_language_class2
+                    #             , (150,90), cv2.FONT_HERSHEY_SIMPLEX, 1.4, (255, 255, 255), 3, cv2.LINE_AA)
 
-                body_language_class= modelAction.predict(X)[0]
-                body_language_class2= modelAction.predict(X2)[0]
-                # body_language_prob = modelAction.predict_proba(X)[0]
-            except:
-                pass
+                    # Print results
+                    for c in det[:, -1].unique():
+                        n = (det[:, -1] == c).sum()  # detections per class
+                        s += f"{n} {names[int(c)]}{'s' * (n > 1)}, "  # add to string
 
-            cv2.putText(im0[dety1:dety2, detx1:detx2], 'Action'
-                        , (155,22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
-            cv2.putText(im0[dety1:dety2, detx1:detx2], body_language_class
-                        , (150,90), cv2.FONT_HERSHEY_SIMPLEX, 1.4, (255, 255, 255), 3, cv2.LINE_AA)
+                        # Write results
+                        for *xyxy, conf, cls in reversed(det):
+                            if save_txt:  # Write to file
+                                xywh = (xyxy2xywh(torch.tensor(xyxy).view(1, 4)) / gn).view(-1).tolist()  # normalized xywh
+                                line = (cls, *xywh, conf) if save_conf else (cls, *xywh)  # label format
+                                with open(txt_path + '.txt', 'a') as f:
+                                    f.write(('%g ' * len(line)).rstrip() % line + '\n')
 
-            cv2.putText(im0[dety11:dety21, detx11:detx21], 'Action'
-                        , (155,22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
-            cv2.putText(im0[dety11:dety21, detx11:detx21], body_language_class2
-                        , (150,90), cv2.FONT_HERSHEY_SIMPLEX, 1.4, (255, 255, 255), 3, cv2.LINE_AA)
+                            if save_img or save_crop or view_img:  # Add bbox to image
+                                c = int(cls)  # integer class
+                                label = None if hide_labels else (names[c] if hide_conf else f'{names[c]} {conf:.2f}')
+                                im0 = plot_one_box(xyxy, im0, label=label, color=colors(c, True), line_width=line_thickness)
+                                if save_crop:
+                                    save_one_box(xyxy, imc, file=save_dir / 'crops' / names[c] / f'{p.stem}.jpg', BGR=True)
 
-            # gray2 = cv2.cvtColor(im2, cv2.COLOR_BGR2GRAY)
-            # edges2 = cv2.Canny(gray2, 60, 80)
-            # edges2 = cv2.dilate(edges2, None, iterations=1)
-            # edges2 = cv2.erode(edges2, None, iterations=1)
-            
-            # cv2.imshow("im1", im1)
-            # cv2.imshow("im2", im2)
-            
-            ################################
-            #  直線検出
-            ################################
-            # lines = cv2.HoughLinesP(edges, 1, np.pi/180, 100, minLineLength=100, maxLineGap=3000)
-            # if lines is None:
-            #     print("######  no lines  #####")
-            # else:
-            #     lines = lines.tolist()
-            #     for x1,y1,x2,y2 in lines[0]:
-            #         cv2.line(im0,(x1+detx1,y1+dety1),(x2+detx1,y2+dety1),(0,0,255),4)
+                # Print time (inference + NMS)
+                print(f'{s}Done. ({t2 - t1:.3f}s)')
 
-            # Print results
-            for c in det[:, -1].unique():
-                n = (det[:, -1] == c).sum()  # detections per class
-                s += f"{n} {names[int(c)]}{'s' * (n > 1)}, "  # add to string
+                # Stream results
+                if view_img:
+                    cv2.imshow(str(p), im0)
+                    cv2.waitKey(1)  # 1 millisecond
 
-                # Write results
-                # for *xyxy, conf, cls in reversed(det):
-                #     if save_txt:  # Write to file
-                #         xywh = (xyxy2xywh(torch.tensor(xyxy).view(1, 4)) / gn).view(-1).tolist()  # normalized xywh
-                #         line = (cls, *xywh, conf) if save_conf else (cls, *xywh)  # label format
-                #         with open(txt_path + '.txt', 'a') as f:
-                #             f.write(('%g ' * len(line)).rstrip() % line + '\n')
-
-                #     if save_img or save_crop or view_img:  # Add bbox to image
-                #         c = int(cls)  # integer class
-                #         label = None if hide_labels else (names[c] if hide_conf else f'{names[c]} {conf:.2f}')
-                #         plot_one_box(xyxy, im0, label=label, color=colors(c, True))
-                #         if save_crop:
-                #             save_one_box(xyxy, imc, file=save_dir / 'crops' / names[c] / f'{p.stem}.jpg', BGR=True)
-
-            # Print time (inference + NMS)
-            print(f'{s}Done. ({t2 - t1:.3f}s)')
-
-            # Stream results
-            if view_img:
-                cv2.imshow(str(p), im0)
-                cv2.waitKey(1)  # 1 millisecond
-
-            # Save results (image with detections)
-            if save_img:
-                if dataset.mode == 'image':
-                    cv2.imwrite(save_path, im0)
-                else:  # 'video' or 'stream'
-                    if vid_path[i] != save_path:  # new video
-                        vid_path[i] = save_path
-                        if isinstance(vid_writer[i], cv2.VideoWriter):
-                            vid_writer[i].release()  # release previous video writer
-                        if vid_cap:  # video
-                            fps = vid_cap.get(cv2.CAP_PROP_FPS)
-                            w = int(vid_cap.get(cv2.CAP_PROP_FRAME_WIDTH))
-                            h = int(vid_cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
-                        else:  # stream
-                            fps, w, h = 30, im0.shape[1], im0.shape[0]
-                            save_path += '.mp4'
-                        vid_writer[i] = cv2.VideoWriter(save_path, cv2.VideoWriter_fourcc(*'mp4v'), fps, (w, h))
-                    vid_writer[i].write(im0)
+                # Save results (image with detections)
+                if save_img:
+                    if dataset.mode == 'image':
+                        cv2.imwrite(save_path, im0)
+                    else:  # 'video' or 'stream'
+                        if vid_path[i] != save_path:  # new video
+                            vid_path[i] = save_path
+                            if isinstance(vid_writer[i], cv2.VideoWriter):
+                                vid_writer[i].release()  # release previous video writer
+                            if vid_cap:  # video
+                                fps = vid_cap.get(cv2.CAP_PROP_FPS)
+                                w = int(vid_cap.get(cv2.CAP_PROP_FRAME_WIDTH))
+                                h = int(vid_cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+                            else:  # stream
+                                fps, w, h = 30, im0.shape[1], im0.shape[0]
+                                save_path += '.mp4'
+                            vid_writer[i] = cv2.VideoWriter(save_path, cv2.VideoWriter_fourcc(*'mp4v'), fps, (w, h))
+                        vid_writer[i].write(im0)
 
     if save_txt or save_img:
         s = f"\n{len(list(save_dir.glob('labels/*.txt')))} labels saved to {save_dir / 'labels'}" if save_txt else ''
-        print(f"Results saved to {save_dir}{s}")
+        print(f"Results saved to {colorstr('bold', save_dir)}{s}")
 
     if update:
         strip_optimizer(weights)  # update model (to fix SourceChangeWarning)
@@ -326,7 +324,7 @@ def parse_opt():
     parser = argparse.ArgumentParser()
     parser.add_argument('--weights', nargs='+', type=str, default='yolov5s.pt', help='model.pt path(s)')
     parser.add_argument('--source', type=str, default='data/images', help='file/dir/URL/glob, 0 for webcam')
-    parser.add_argument('--imgsz', '--img', '--img-size', type=int, default=640, help='inference size (pixels)')
+    parser.add_argument('--imgsz', '--img', '--img-size', nargs='+', type=int, default=[640], help='inference size h,w')
     parser.add_argument('--conf-thres', type=float, default=0.25, help='confidence threshold')
     parser.add_argument('--iou-thres', type=float, default=0.45, help='NMS IoU threshold')
     parser.add_argument('--max-det', type=int, default=1000, help='maximum detections per image')
@@ -348,7 +346,9 @@ def parse_opt():
     parser.add_argument('--hide-labels', default=False, action='store_true', help='hide labels')
     parser.add_argument('--hide-conf', default=False, action='store_true', help='hide confidences')
     parser.add_argument('--half', action='store_true', help='use FP16 half-precision inference')
+    parser.add_argument('--tfl-int8', action='store_true', help='INT8 quantized TFLite model')
     opt = parser.parse_args()
+    opt.imgsz *= 2 if len(opt.imgsz) == 1 else 1  # expand
     return opt
 
 
