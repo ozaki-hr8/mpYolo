@@ -182,10 +182,18 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
 
             # Process predictions
             for i, det in enumerate(pred):  # detections per image
+                detx1List, dety1List, detx2List, dety2List = [], [], [], []
                 if webcam:  # batch_size >= 1
                     p, s, im0, frame = path[i], f'{i}: ', im0s[i].copy(), dataset.count
                 else:
                     p, s, im0, frame = path, '', im0s.copy(), getattr(dataset, 'frame', 0)
+
+                for j in range (len(det)):
+                    if(det[j][5]==0.00000e+00):
+                        detx1List.append(int(det[j][0].cpu().numpy()))
+                        dety1List.append(int(det[j][1].cpu().numpy()))
+                        detx2List.append(int(det[j][2].cpu().numpy()))
+                        dety2List.append(int(det[j][3].cpu().numpy()))
 
                 p = Path(p)  # to Path
                 save_path = str(save_dir / p.name)  # img.jpg
@@ -199,21 +207,36 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     # body_language_class=None
                     # body_language_class2=None
                     print(det)
-                    for j in range (len(det)):
-                        if(det[j][5]==0.00000e+00):
-                            detx1 = int(det[j][0].cpu().numpy())
-                            dety1 = int(det[j][1].cpu().numpy())
-                            detx2 = int(det[j][2].cpu().numpy())
-                            dety2 = int(det[j][3].cpu().numpy())
+                    # for j in range (len(det)):
+                    #     if(det[j][5]==0.00000e+00):
 
-                            if view_img:
-                                im0[dety1:dety2, detx1:detx2]=cv2.cvtColor(im0[dety1:dety2, detx1:detx2], cv2.COLOR_BGR2RGB)
-                                results = holistic.process(im0[dety1:dety2, detx1:detx2])
-                                im0[dety1:dety2, detx1:detx2] = cv2.cvtColor(im0[dety1:dety2, detx1:detx2], cv2.COLOR_RGB2BGR)
-                                mp_drawing.draw_landmarks(im0[dety1:dety2, detx1:detx2],results.pose_landmarks, mp_holistic.POSE_CONNECTIONS,
-                                                mp_drawing.DrawingSpec(color=(245,117,66),thickness=2,circle_radius=4),
-                                                mp_drawing.DrawingSpec(color=(245,66,230),thickness=2,circle_radius=2)
-                                                )
+                    if view_img:
+                        # for k in range (len(detx1List)):
+                        try:
+                            im0[dety1List[0]:dety2List[0], detx1List[0]:detx2List[0]]=cv2.cvtColor(im0[dety1List[0]:dety2List[0], detx1List[0]:detx2List[0]], cv2.COLOR_BGR2RGB)
+                            results = holistic.process(im0[dety1List[0]:dety2List[0], detx1List[0]:detx2List[0]])
+                            im0[dety1List[0]:dety2List[0], detx1List[0]:detx2List[0]] = cv2.cvtColor(im0[dety1List[0]:dety2List[0], detx1List[0]:detx2List[0]], cv2.COLOR_RGB2BGR)
+                            mp_drawing.draw_landmarks(im0[dety1List[0]:dety2List[0], detx1List[0]:detx2List[0]],results.pose_landmarks, mp_holistic.POSE_CONNECTIONS,
+                                            mp_drawing.DrawingSpec(color=(245,117,66),thickness=2,circle_radius=4),
+                                            mp_drawing.DrawingSpec(color=(245,66,230),thickness=2,circle_radius=2)
+                                            )
+                            
+                            im0[dety1List[1]:dety2List[1], detx1List[1]:detx2List[1]]=cv2.cvtColor(im0[dety1List[1]:dety2List[1], detx1List[1]:detx2List[1]], cv2.COLOR_BGR2RGB)
+                            results = holistic.process(im0[dety1List[1]:dety2List[1], detx1List[1]:detx2List[1]])
+                            im0[dety1List[1]:dety2List[1], detx1List[1]:detx2List[1]] = cv2.cvtColor(im0[dety1List[1]:dety2List[1], detx1List[1]:detx2List[1]], cv2.COLOR_RGB2BGR)
+                            mp_drawing.draw_landmarks(im0[dety1List[1]:dety2List[1], detx1List[1]:detx2List[1]],results.pose_landmarks, mp_holistic.POSE_CONNECTIONS,
+                                            mp_drawing.DrawingSpec(color=(245,117,66),thickness=2,circle_radius=4),
+                                            mp_drawing.DrawingSpec(color=(245,66,230),thickness=2,circle_radius=2)
+                                            )
+                            im0[dety1List[2]:dety2List[2], detx1List[2]:detx2List[2]]=cv2.cvtColor(im0[dety1List[2]:dety2List[2], detx1List[2]:detx2List[2]], cv2.COLOR_BGR2RGB)
+                            results = holistic.process(im0[dety1List[2]:dety2List[2], detx1List[2]:detx2List[2]])
+                            im0[dety1List[2]:dety2List[2], detx1List[2]:detx2List[2]] = cv2.cvtColor(im0[dety1List[2]:dety2List[2], detx1List[2]:detx2List[2]], cv2.COLOR_RGB2BGR)
+                            mp_drawing.draw_landmarks(im0[dety1List[2]:dety2List[2], detx1List[2]:detx2List[2]],results.pose_landmarks, mp_holistic.POSE_CONNECTIONS,
+                                            mp_drawing.DrawingSpec(color=(245,117,66),thickness=2,circle_radius=4),
+                                            mp_drawing.DrawingSpec(color=(245,66,230),thickness=2,circle_radius=2)
+                                            )
+                        except:
+                            pass
                             # im0[dety11:dety21, detx11:detx21]=cv2.cvtColor(im0[dety11:dety21, detx11:detx21], cv2.COLOR_BGR2RGB)
                             # results2 = holistic.process(im0[dety11:dety21, detx11:detx21])
                             # im0[dety11:dety21, detx11:detx21] = cv2.cvtColor(im0[dety11:dety21, detx11:detx21], cv2.COLOR_RGB2BGR)
