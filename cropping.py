@@ -1,14 +1,22 @@
+# YOLOv5 🚀 by Ultralytics, GPL-3.0 license
+"""
+Run inference on images, videos, directories, streams, etc.
+
+Usage:
+    $ python path/to/detect.py --source path/to/img.jpg --weights yolov5s.pt --img 640
+"""
+
 import argparse
 import sys
 import time
 from pathlib import Path
 
-from scipy.spatial import distance as dist
+from scipy.spatial import distance as dist#add
 import numpy as np
 import cv2
 import torch
 import torch.backends.cudnn as cudnn
-from PIL import Image, ImageOps 
+from PIL import Image, ImageOps #add
 import mediapipe as mp
 import pandas as pd
 
@@ -52,6 +60,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
         hide_labels=False,  # hide labels
         hide_conf=False,  # hide confidences
         half=False,  # use FP16 half-precision inference
+        tfl_int8=False,  # INT8 quantized TFLite model
         ):
     save_img = not nosave and not source.endswith('.txt')  # save inference images
     webcam = source.isnumeric() or source.endswith('.txt') or source.lower().startswith(
@@ -147,15 +156,17 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
             det[:, :4] = scale_coords(img.shape[2:], det[:, :4], im0.shape).round()
             print(det) #output[topleft(x), topleft(y), bottomright(x), bottomright(y), confidence score, class number]
             body_language_class=None
+            body_language_class2=None
+            # detx1,dety1,detx2,dety2,detx11,dety11,detx21,dety21=0,0,0,0,0,0,0,0
             try:
-                detx1 = int(det[0][0].numpy())
-                dety1 = int(det[0][1].numpy())
-                detx2 = int(det[0][2].numpy())
-                dety2 = int(det[0][3].numpy())
-                detx11 = int(det[1][0].numpy())
-                dety11 = int(det[1][1].numpy())
-                detx21 = int(det[1][2].numpy())
-                dety21 = int(det[1][3].numpy())
+                detx1 = int(det[0][0].cpu().numpy())
+                dety1 = int(det[0][1].cpu().numpy())
+                detx2 = int(det[0][2].cpu().numpy())
+                dety2 = int(det[0][3].cpu().numpy())
+                detx11 = int(det[1][0].cpu().numpy())
+                dety11 = int(det[1][1].cpu().numpy())
+                detx21 = int(det[1][2].cpu().numpy())
+                dety21 = int(det[1][3].cpu().numpy())
                 
                 print(detx1)
                 print(dety1)
@@ -182,7 +193,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         im0[dety11:dety21, detx11:detx21]=cv2.cvtColor(im0[dety11:dety21, detx11:detx21], cv2.COLOR_BGR2RGB)
                         results2 = holistic.process(im0[dety11:dety21, detx11:detx21])
                         im0[dety11:dety21, detx11:detx21] = cv2.cvtColor(im0[dety11:dety21, detx11:detx21], cv2.COLOR_RGB2BGR)
-                        mp_drawing.draw_landmarks(im0[dety11:dety21, detx11:detx21],results.pose_landmarks, mp_holistic.POSE_CONNECTIONS,
+                        mp_drawing.draw_landmarks(im0[dety11:dety21, detx11:detx21],results2.pose_landmarks, mp_holistic.POSE_CONNECTIONS,
                                                 mp_drawing.DrawingSpec(color=(245,117,66),thickness=2,circle_radius=4),
                                                 mp_drawing.DrawingSpec(color=(245,66,230),thickness=2,circle_radius=2)
                                                 )
