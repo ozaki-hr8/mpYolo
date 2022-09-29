@@ -188,7 +188,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                 else:
                     p, s, im0, frame = path, '', im0s.copy(), getattr(dataset, 'frame', 0)
 
-                for j in range (len(det)):
+                for j in range(len(det)):
                     if(det[j][5]==0.00000e+00):
                         detx1List.append(int(det[j][0].cpu().numpy()))
                         dety1List.append(int(det[j][1].cpu().numpy()))
@@ -204,88 +204,18 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                 if len(det):
                     # Rescale boxes from img_size to im0 size
                     det[:, :4] = scale_coords(img.shape[2:], det[:, :4], im0.shape).round()
-                    # body_language_class=None
-                    # body_language_class2=None
-                    print(det)
-                    # for j in range (len(det)):
-                    #     if(det[j][5]==0.00000e+00):
-
                     if view_img:
-                        # for k in range (len(detx1List)):
                         try:
-                            im0[dety1List[0]:dety2List[0], detx1List[0]:detx2List[0]]=cv2.cvtColor(im0[dety1List[0]:dety2List[0], detx1List[0]:detx2List[0]], cv2.COLOR_BGR2RGB)
-                            results = holistic.process(im0[dety1List[0]:dety2List[0], detx1List[0]:detx2List[0]])
-                            im0[dety1List[0]:dety2List[0], detx1List[0]:detx2List[0]] = cv2.cvtColor(im0[dety1List[0]:dety2List[0], detx1List[0]:detx2List[0]], cv2.COLOR_RGB2BGR)
-                            mp_drawing.draw_landmarks(im0[dety1List[0]:dety2List[0], detx1List[0]:detx2List[0]],results.pose_landmarks, mp_holistic.POSE_CONNECTIONS,
-                                            mp_drawing.DrawingSpec(color=(245,117,66),thickness=2,circle_radius=4),
-                                            mp_drawing.DrawingSpec(color=(245,66,230),thickness=2,circle_radius=2)
-                                            )
-                            
-                            im0[dety1List[1]:dety2List[1], detx1List[1]:detx2List[1]]=cv2.cvtColor(im0[dety1List[1]:dety2List[1], detx1List[1]:detx2List[1]], cv2.COLOR_BGR2RGB)
-                            results = holistic.process(im0[dety1List[1]:dety2List[1], detx1List[1]:detx2List[1]])
-                            im0[dety1List[1]:dety2List[1], detx1List[1]:detx2List[1]] = cv2.cvtColor(im0[dety1List[1]:dety2List[1], detx1List[1]:detx2List[1]], cv2.COLOR_RGB2BGR)
-                            mp_drawing.draw_landmarks(im0[dety1List[1]:dety2List[1], detx1List[1]:detx2List[1]],results.pose_landmarks, mp_holistic.POSE_CONNECTIONS,
-                                            mp_drawing.DrawingSpec(color=(245,117,66),thickness=2,circle_radius=4),
-                                            mp_drawing.DrawingSpec(color=(245,66,230),thickness=2,circle_radius=2)
-                                            )
-                            im0[dety1List[2]:dety2List[2], detx1List[2]:detx2List[2]]=cv2.cvtColor(im0[dety1List[2]:dety2List[2], detx1List[2]:detx2List[2]], cv2.COLOR_BGR2RGB)
-                            results = holistic.process(im0[dety1List[2]:dety2List[2], detx1List[2]:detx2List[2]])
-                            im0[dety1List[2]:dety2List[2], detx1List[2]:detx2List[2]] = cv2.cvtColor(im0[dety1List[2]:dety2List[2], detx1List[2]:detx2List[2]], cv2.COLOR_RGB2BGR)
-                            mp_drawing.draw_landmarks(im0[dety1List[2]:dety2List[2], detx1List[2]:detx2List[2]],results.pose_landmarks, mp_holistic.POSE_CONNECTIONS,
-                                            mp_drawing.DrawingSpec(color=(245,117,66),thickness=2,circle_radius=4),
-                                            mp_drawing.DrawingSpec(color=(245,66,230),thickness=2,circle_radius=2)
-                                            )
+                            for k in range (len(detx1List)):
+                                im0[dety1List[k]:dety2List[k], detx1List[k]:detx2List[k]]=cv2.cvtColor(im0[dety1List[k]:dety2List[k], detx1List[k]:detx2List[k]], cv2.COLOR_BGR2RGB)
+                                results = holistic.process(im0[dety1List[k]:dety2List[k], detx1List[k]:detx2List[k]])
+                                im0[dety1List[k]:dety2List[k], detx1List[k]:detx2List[k]] = cv2.cvtColor(im0[dety1List[k]:dety2List[k], detx1List[k]:detx2List[k]], cv2.COLOR_RGB2BGR)
+                                mp_drawing.draw_landmarks(im0[dety1List[k]:dety2List[k], detx1List[k]:detx2List[k]],results.pose_landmarks, mp_holistic.POSE_CONNECTIONS,
+                                                mp_drawing.DrawingSpec(color=(245,117,66),thickness=2,circle_radius=4),
+                                                mp_drawing.DrawingSpec(color=(245,66,230),thickness=2,circle_radius=2)
+                                                )
                         except:
                             pass
-                            # im0[dety11:dety21, detx11:detx21]=cv2.cvtColor(im0[dety11:dety21, detx11:detx21], cv2.COLOR_BGR2RGB)
-                            # results2 = holistic.process(im0[dety11:dety21, detx11:detx21])
-                            # im0[dety11:dety21, detx11:detx21] = cv2.cvtColor(im0[dety11:dety21, detx11:detx21], cv2.COLOR_RGB2BGR)
-                            # mp_drawing.draw_landmarks(im0[dety11:dety21, detx11:detx21],results2.pose_landmarks, mp_holistic.POSE_CONNECTIONS,
-                            #                         mp_drawing.DrawingSpec(color=(245,117,66),thickness=2,circle_radius=4),
-                            #                         mp_drawing.DrawingSpec(color=(245,66,230),thickness=2,circle_radius=2)
-                            #                         )
-                    
-                        # pose = results.pose_landmarks.landmark
-                        # pose2 = results2.pose_landmarks.landmark
-                        # pose_row = list(np.array([[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in pose]).flatten())
-                        # pose_row2 = list(np.array([[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in pose2]).flatten())
-                        # for rpi in range (4,132):
-                        #     rpj=0 if rpi%4==0 else 1 if rpi%4==1 else 2 if rpi%4==2 else 3
-                        #     if rpj!=3:
-                        #         pose_row[rpi]=pose_row[rpj]-pose_row[rpi]
-                        # pose_row[0]=pose_row[1]=pose_row[2]=0
-                        # for rpi in range (4,132):
-                        #     rpj=0 if rpi%4==0 else 1 if rpi%4==1 else 2 if rpi%4==2 else 3
-                        #     if rpj!=3:
-                        #         pose_row2[rpi]=pose_row2[rpj]-pose_row2[rpi]
-                        # pose_row2[0]=pose_row2[1]=pose_row2[2]=0
-
-                        # for i4 in range (len(pose_row)):
-                        #     pose_series[i4]=pose_row[i4]-pose_row_pre[i4]
-                        # for i4 in range (len(pose_row2)):
-                        #     pose_series2[i4]=pose_row2[i4]-pose_row_pre2[i4]
-
-                        # pose_row_pre=pose_row
-                        # pose_row_pre2=pose_row2
-                        # X = pd.DataFrame([pose_row_pre])
-                        # X2 = pd.DataFrame([pose_row_pre2])
-
-                        # body_language_class= modelAction.predict(X)[0]
-                        # body_language_class2= modelAction.predict(X2)[0]
-                        # body_language_prob = modelAction.predict_proba(X)[0]
-                    # except:
-                    #     pass
-
-                    # cv2.putText(im0[dety1:dety2, detx1:detx2], 'Action'
-                    #             , (155,22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
-                    # cv2.putText(im0[dety1:dety2, detx1:detx2], body_language_class
-                    #             , (150,90), cv2.FONT_HERSHEY_SIMPLEX, 1.4, (255, 255, 255), 3, cv2.LINE_AA)
-
-                    # cv2.putText(im0[dety11:dety21, detx11:detx21], 'Action'
-                    #             , (155,22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
-                    # cv2.putText(im0[dety11:dety21, detx11:detx21], body_language_class2
-                    #             , (150,90), cv2.FONT_HERSHEY_SIMPLEX, 1.4, (255, 255, 255), 3, cv2.LINE_AA)
-
                     # Print results
                     for c in det[:, -1].unique():
                         n = (det[:, -1] == c).sum()  # detections per class
