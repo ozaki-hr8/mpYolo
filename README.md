@@ -95,20 +95,3 @@ estimateTarget.py dataset_rs.py
 **人の認識情報統合**
 
 sii2023.py dataset_rs.py
-
-**Requirements**
-
-conda install pip (sudo apt install python3-pip)
-
-pip install -r requirements.txt
-
-pip3 install mediapipe
-
-pip3 install scikit-learn==1.1.1
-
-pip3 install pyrealsense2
-
-**実行**
-
-python3 server.py --source 0 --save-txt
-python3 clients.py --source 0 --save-txt
