@@ -16,10 +16,10 @@ y = df['class'] # target value
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=1234)
 
 pipelines = {
-    'lr':make_pipeline(StandardScaler(), LogisticRegression()),
-    'rc':make_pipeline(StandardScaler(), RidgeClassifier()),
+    # 'lr':make_pipeline(StandardScaler(), LogisticRegression()),
+    # 'rc':make_pipeline(StandardScaler(), RidgeClassifier()),
     'rf':make_pipeline(StandardScaler(), RandomForestClassifier()),
-    'gb':make_pipeline(StandardScaler(), GradientBoostingClassifier()),
+    # 'gb':make_pipeline(StandardScaler(), GradientBoostingClassifier()),
 }
 
 

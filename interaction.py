@@ -294,69 +294,67 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                                             mp_drawing.DrawingSpec(color=(245,117,66),thickness=2,circle_radius=4),
                                             mp_drawing.DrawingSpec(color=(245,66,230),thickness=2,circle_radius=2)
                                             )
-                    # try:
-                    body_class=[]
-                    body_prob=[]
-                    obj_row=list(np.array([x, y]).flatten())
-                    obj_shape=list(np.array([w, h]).flatten())
-                    # obj_row2=list(np.array([x2, y2, w2, h2]).flatten())
-                    # obj_row4=list(np.array([x4, y4, w4, h4]).flatten())
-                    pose = results.pose_landmarks.landmark
-                    pose_row = list(np.array([[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in pose]).flatten())
-                    for rpi in range (4,132):
-                        rpj=0 if rpi%4==0 else 1 if rpi%4==1 else 2 if rpi%4==2 else 3
-                        if rpj!=3:
-                            pose_row[rpi]=pose_row[rpj]-pose_row[rpi]
-                    distance_so= list()
-                    for landmark in pose:
-                        # pose_3d=np.array([landmark.x,landmark.y,dataset.depth_frame.get_distance(round(wval*landmark.x), round(hval*landmark.y))*100])
-                        pose_2d=np.array([landmark.x,landmark.y])
-                        object_2d=np.array([float(x+w/2), float(y+h/2)])
-                        distance_so.append(np.linalg.norm(pose_2d-object_2d))
-                    nosex = round(wval*pose[mp_holistic.PoseLandmark.NOSE.value].x)
-                    nosey = round(hval*pose[mp_holistic.PoseLandmark.NOSE.value].y)
-                    coords_person = [nosex, nosey]
+                    try:
+                        body_class=[]
+                        body_prob=[]
+                        obj_row=list(np.array([x, y]).flatten())
+                        obj_shape=list(np.array([w, h]).flatten())
+                        # obj_row2=list(np.array([x2, y2, w2, h2]).flatten())
+                        # obj_row4=list(np.array([x4, y4, w4, h4]).flatten())
+                        pose = results.pose_landmarks.landmark
+                        pose_row = list(np.array([[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in pose]).flatten())
+                        for rpi in range (4,132):
+                            rpj=0 if rpi%4==0 else 1 if rpi%4==1 else 2 if rpi%4==2 else 3
+                            if rpj!=3:
+                                pose_row[rpi]=pose_row[rpj]-pose_row[rpi]
+                        distance_so= list()
+                        for landmark in pose:
+                            # pose_3d=np.array([landmark.x,landmark.y,dataset.depth_frame.get_distance(round(wval*landmark.x), round(hval*landmark.y))*100])
+                            pose_2d=np.array([landmark.x,landmark.y])
+                            object_2d=np.array([float(x+w/2), float(y+h/2)])
+                            distance_so.append(np.linalg.norm(pose_2d-object_2d))
+                        nosex = round(wval*pose[mp_holistic.PoseLandmark.NOSE.value].x)
+                        nosey = round(hval*pose[mp_holistic.PoseLandmark.NOSE.value].y)
+                        coords_person = [nosex, nosey]
 
-                    # distance from previous frame pose landmark
-                    for i4 in range (len(pose_row)):
-                        distance_s[i4]=pose_row[i4]-pose_row_pre[i4]
-                    pose_row[0]=pose_row[1]=pose_row[2]=0
-                    row = pose_row+obj_row+coords_person+distance_s+distance_so+obj_shape
-                    # row2 = pose_row+obj_row2+objdist2
-                    # row4 = pose_row+obj_row4+objdist4
-                    print(len(row))
-                    print(len(row))
-                    X = pd.DataFrame([row])
-                    # X3 = pd.DataFrame([row2])
-                    # X4 = pd.DataFrame([row4])
-                    X2 =pd.DataFrame([pose_row])
+                        # distance from previous frame pose landmark
+                        for i4 in range (len(pose_row)):
+                            distance_s[i4]=pose_row[i4]-pose_row_pre[i4]
+                        pose_row[0]=pose_row[1]=pose_row[2]=0
+                        row = pose_row+obj_row+coords_person+distance_s+distance_so+obj_shape
+                        # row2 = pose_row+obj_row2+objdist2
+                        # row4 = pose_row+obj_row4+objdist4
+                        X = pd.DataFrame([row])
+                        # X3 = pd.DataFrame([row2])
+                        # X4 = pd.DataFrame([row4])
+                        X2 =pd.DataFrame([pose_row])
 
-                    body_language_class= model2.predict(X)[0]
-                    body_language_prob = model2.predict_proba(X)[0]
-                    if(body_language_class!="None"):
-                        body_class.append(model2.predict(X)[0])
-                        body_prob.append(round(body_language_prob[np.argmax(body_language_prob)],2))
-                    
-                    # body_language_class3 = model4.predict(X4)[0]
-                    # body_language_prob3 = model4.predict_proba(X4)[0]
-                    # if(body_language_class3!="None"):
-                    #     body_class.append(model4.predict(X4)[0])
-                    #     body_prob.append(round(body_language_prob3[np.argmax(body_language_prob3)],2))
+                        body_language_class= model2.predict(X)[0]
+                        body_language_prob = model2.predict_proba(X)[0]
+                        if(body_language_class!="None"):
+                            body_class.append(model2.predict(X)[0])
+                            body_prob.append(round(body_language_prob[np.argmax(body_language_prob)],2))
+                        
+                        # body_language_class3 = model4.predict(X4)[0]
+                        # body_language_prob3 = model4.predict_proba(X4)[0]
+                        # if(body_language_class3!="None"):
+                        #     body_class.append(model4.predict(X4)[0])
+                        #     body_prob.append(round(body_language_prob3[np.argmax(body_language_prob3)],2))
 
-                    # body_language_class4 = model5.predict(X3)[0]
-                    # body_language_prob4 = model5.predict_proba(X3)[0]
-                    # if(body_language_class4!="None"):
-                    #     body_class.append(model5.predict(X3)[0])
-                    #     body_prob.append(round(body_language_prob4[np.argmax(body_language_prob4)],2))
-                    # print(body_class, body_prob)
-                    if(body_class):
-                        body_language_prob_all=max(body_prob)
-                        body_language_class_all=body_class[body_prob.index(max(body_prob))]
+                        # body_language_class4 = model5.predict(X3)[0]
+                        # body_language_prob4 = model5.predict_proba(X3)[0]
+                        # if(body_language_class4!="None"):
+                        #     body_class.append(model5.predict(X3)[0])
+                        #     body_prob.append(round(body_language_prob4[np.argmax(body_language_prob4)],2))
+                        # print(body_class, body_prob)
+                        if(body_class):
+                            body_language_prob_all=max(body_prob)
+                            body_language_class_all=body_class[body_prob.index(max(body_prob))]
 
-                    # body_language_class2 = model3.predict(X2)[0]
-                    # body_language_prob2 = model3.predict_proba(X2)[0]
-                    # except:
-                    #     pass
+                        # body_language_class2 = model3.predict(X2)[0]
+                        # body_language_prob2 = model3.predict_proba(X2)[0]
+                    except:
+                        pass
 
 
                     im0 = cv2.copyMakeBorder(im0, 260, 0, 0, 0, cv2.BORDER_CONSTANT, value=[245, 117, 16])
