@@ -10,7 +10,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.metrics import accuracy_score # Accuracy metrics
 import pickle
 
-df = pd.read_csv('training_csv/action_2d.csv') 
+df = pd.read_csv('training_csv/cellphone2dj.csv') 
 X = df.drop('class', axis=1) # features
 y = df['class'] # target value
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=1234)
@@ -22,6 +22,7 @@ pipelines = {
     'gb':make_pipeline(StandardScaler(), GradientBoostingClassifier()),
 }
 
+
 fit_models = {}
 for algo, pipeline in pipelines.items():
     model = pipeline.fit(X_train, y_train)
@@ -31,5 +32,5 @@ for algo, model in fit_models.items():
     yhat = model.predict(X_test)
     print(algo, accuracy_score(y_test, yhat))
 
-with open('pkl/action_2d.pkl', 'wb') as f:
+with open('pkl/cellphone2dj.pkl', 'wb') as f:
     pickle.dump(fit_models['rf'], f)
