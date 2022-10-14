@@ -182,7 +182,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
 
             # Process predictions
             for i, det in enumerate(pred):  # detections per image
-                detx1List, dety1List, detx2List, dety2List = [], [], [], []
+                detx1List, dety1List, detx2List, dety2List, resultsList = [], [], [], [], []
                 if webcam:  # batch_size >= 1
                     p, s, im0, frame = path[i], f'{i}: ', im0s[i].copy(), dataset.count
                 else:
@@ -208,9 +208,10 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         try:
                             for k in range (len(detx1List)):
                                 im0[dety1List[k]:dety2List[k], detx1List[k]:detx2List[k]]=cv2.cvtColor(im0[dety1List[k]:dety2List[k], detx1List[k]:detx2List[k]], cv2.COLOR_BGR2RGB)
-                                results = holistic.process(im0[dety1List[k]:dety2List[k], detx1List[k]:detx2List[k]])
+                                resultsList.append(holistic.process(im0[dety1List[k]:dety2List[k], detx1List[k]:detx2List[k]]))
                                 im0[dety1List[k]:dety2List[k], detx1List[k]:detx2List[k]] = cv2.cvtColor(im0[dety1List[k]:dety2List[k], detx1List[k]:detx2List[k]], cv2.COLOR_RGB2BGR)
-                                mp_drawing.draw_landmarks(im0[dety1List[k]:dety2List[k], detx1List[k]:detx2List[k]],results.pose_landmarks, mp_holistic.POSE_CONNECTIONS,
+                            for k2 in range (len(detx1List)):
+                                mp_drawing.draw_landmarks(im0[dety1List[k2]:dety2List[k2], detx1List[k2]:detx2List[k2]],resultsList[k2].pose_landmarks, mp_holistic.POSE_CONNECTIONS,
                                                 mp_drawing.DrawingSpec(color=(245,117,66),thickness=2,circle_radius=4),
                                                 mp_drawing.DrawingSpec(color=(245,66,230),thickness=2,circle_radius=2)
                                                 )
