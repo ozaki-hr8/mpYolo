@@ -39,12 +39,12 @@ mp_holistic =  mp.solutions.holistic
 
 #Book
 # class_name ="Holding Book"
-class_name ="Reading Book"
+# class_name ="Reading Book"
 # class_name ="None"
 
 #Botttle
 # class_name ="Holding Bottle"
-# class_name ="Drinking"
+class_name ="Drinking"
 # class_name ="None"
 
 #Phone
@@ -248,22 +248,22 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                             #     y = float(xyxy[1]) / hval
                             #     w = float(xyxy[2] - xyxy[0]) / wval
                             #     h = float(xyxy[3] - xyxy[1]) / hval
-                            if obj == '73': #book
-                                x = float(xyxy[0]) / wval
-                                y = float(xyxy[1]) / hval
-                                w = float(xyxy[2] - xyxy[0]) / wval
-                                h = float(xyxy[3] - xyxy[1]) / hval
+                            # if obj == '73': #book
+                            #     x = float(xyxy[0]) / wval
+                            #     y = float(xyxy[1]) / hval
+                            #     w = float(xyxy[2] - xyxy[0]) / wval
+                            #     h = float(xyxy[3] - xyxy[1]) / hval
                             #     z = round(dataset.depth_frame.get_distance(round(wval*(x+w/2)), round(hval*(y+h/2)))*100)
                             # if obj == '66': #keyboard
                             #     x = float(xyxy[0]) / wval
                             #     y = float(xyxy[1]) / hval
                             #     w = float(xyxy[2] - xyxy[0]) / wval
                             #     h3= float(xyxy[3] - xyxy[1]) / hval
-                            # if obj == '39': #bottle
-                            #     x = float(xyxy[0]) / wval
-                            #     y = float(xyxy[1]) / hval
-                            #     w = float(xyxy[2] - xyxy[0]) / wval
-                            #     h = float(xyxy[3] - xyxy[1]) / hval
+                            if obj == '39': #bottle
+                                x = float(xyxy[0]) / wval
+                                y = float(xyxy[1]) / hval
+                                w = float(xyxy[2] - xyxy[0]) / wval
+                                h = float(xyxy[3] - xyxy[1]) / hval
                             #hrcode
 
                         if save_img or save_crop or view_img:  # Add bbox to image
@@ -325,7 +325,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         row = pose_row+coords_object+coords_person+distance_s+distance_so+shape_object
                         row.insert(0,class_name)
 
-                        with open('training_csv/train_book2dj.csv',mode='a' ,newline='') as f:
+                        with open('training_csv/train_bottle2dj.csv',mode='a' ,newline='') as f:
                             if(x!=0):
                                 csv_writer =csv.writer(f, delimiter=',',quotechar='"',quoting=csv.QUOTE_MINIMAL)
                                 csv_writer.writerow(row)
