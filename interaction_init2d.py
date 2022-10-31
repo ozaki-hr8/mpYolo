@@ -45,7 +45,7 @@ with mp_holistic.Holistic(min_detection_confidence=0.5, min_tracking_confidence=
                 landmarks += ['distance_po{}'.format(val)]
             landmarks+=obj_shape
 
-            with open('training_csv/train_bottle2dj.csv',mode='w' ,newline='') as f:
+            with open('training_csv/train_keyboard2dj.csv',mode='w' ,newline='') as f:
                 csv_writer =csv.writer(f, delimiter=',',quotechar='"',quoting=csv.QUOTE_MINIMAL)
                 csv_writer.writerow(landmarks)
             break
