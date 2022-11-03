@@ -134,6 +134,8 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
     t0 = time.time()
     distance_s=[0 for i in range(132)]
     pose_row_pre=[0 for i in range(132)]
+    distance_s2=[0 for i in range(132)]
+    pose_row_pre2=[0 for i in range(132)]
     with mp_holistic.Holistic(min_detection_confidence=0.5, min_tracking_confidence=0.5) as holistic:
         for path, img, im0s, vid_cap in dataset:
             if onnx:
@@ -244,6 +246,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                 print(f'{s}Done. ({t2 - t1:.3f}s)')
 
                 body_language_class = "None"
+                body_language_class2 = "None"
                 body_language_prob = (0,0,0)
 
                 if view_img:
@@ -289,16 +292,15 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                             if rpj!=3:
                                 pose_row2[rpi]=pose_row2[rpj]-pose_row2[rpi]
                         distance_so= list()
+                        distance_so2= list()
                         for landmark in pose1:
-                            # pose_3d=np.array([landmark.x,landmark.y,dataset.depth_frame.get_distance(round(wval*landmark.x), round(hval*landmark.y))*100])
                             pose_2d=np.array([landmark.x,landmark.y])
                             object_2d=np.array([float(x+w/2), float(y+h/2)])
                             distance_so.append(np.linalg.norm(pose_2d-object_2d))
                         for landmark in pose2:
-                            # pose_3d=np.array([landmark.x,landmark.y,dataset.depth_frame.get_distance(round(wval*landmark.x), round(hval*landmark.y))*100])
-                            pose_2d=np.array([landmark.x,landmark.y])
-                            object_2d=np.array([float(x+w/2), float(y+h/2)])
-                            distance_so.append(np.linalg.norm(pose_2d-object_2d))
+                            pose_2d2=np.array([landmark.x,landmark.y])
+                            object_2d2=np.array([float(x+w/2), float(y+h/2)])
+                            distance_so2.append(np.linalg.norm(pose_2d-object_2d))
                         nosex = round(wval*pose1[mp_holistic.PoseLandmark.NOSE.value].x)
                         nosey = round(hval*pose1[mp_holistic.PoseLandmark.NOSE.value].y)
                         coords_person = [nosex, nosey]
@@ -314,46 +316,19 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         for i4 in range (len(pose_row2)):
                             distance_s[i4]=pose_row2[i4]-pose_row_pre[i4]
                         pose_row2[0]=pose_row2[1]=pose_row2[2]=0
-                        row2 = pose_row2+obj_row+coords_person+distance_s+distance_so+obj_shape
-                        # row2 = pose_row+obj_row2+objdist2
-                        # row4 = pose_row+obj_row4+objdist4
+                        row2 = pose_row2+obj_row+coords_person2+distance_s2+distance_so2+obj_shape
                         X = pd.DataFrame([row])
-                        # X3 = pd.DataFrame([row2])
-                        # X4 = pd.DataFrame([row4])
                         X2 =pd.DataFrame([row2])
 
                         body_language_class= model2.predict(X)[0]
-                        body_language_prob = model2.predict_proba(X)[0]
-
-                        body_language_clas2= model2.predict(X2)[0]
-                        body_language_prob2 = model2.predict_proba(X2)[0]
-                            # if(body_language_class!="None"):
-                            #     body_class.append(model2.predict(X)[0])
-                            #     body_prob.append(round(body_language_prob[np.argmax(body_language_prob)],2))
-                            
-                            # body_language_class3 = model4.predict(X4)[0]
-                            # body_language_prob3 = model4.predict_proba(X4)[0]
-                            # if(body_language_class3!="None"):
-                            #     body_class.append(model4.predict(X4)[0])
-                            #     body_prob.append(round(body_language_prob3[np.argmax(body_language_prob3)],2))
-
-                            # body_language_class4 = model5.predict(X3)[0]
-                            # body_language_prob4 = model5.predict_proba(X3)[0]
-                            # if(body_language_class4!="None"):
-                            #     body_class.append(model5.predict(X3)[0])
-                            #     body_prob.append(round(body_language_prob4[np.argmax(body_language_prob4)],2))
-                            # print(body_class, body_prob)
-                            # if(body_class):
-                            #     body_language_prob_all=max(body_prob)
-                            #     body_language_class_all=body_class[body_prob.index(max(body_prob))]
-
-                            # body_language_class2 = model3.predict(X2)[0]
-                            # body_language_prob2 = model3.predict_proba(X2)[0]
+                        body_language_class2= model2.predict(X2)[0]
                     except:
                         pass
 
-                    cv2.putText(im0[dety1List[0]:dety2List[0], detx1List[0]:detx2List[0]], body_language_class
-                        , (150,90), cv2.FONT_HERSHEY_SIMPLEX, 1.4, (255, 255, 255), 3, cv2.LINE_AA)
+                    cv2.putText(im0[dety1List[0]:dety2List[0], detx1List[0]:detx2List[0]], body_language_class2
+                        , (150,90), cv2.FONT_HERSHEY_SIMPLEX, 1.4, (0, 0, 0), 3, cv2.LINE_AA)
+                    cv2.putText(im0[dety1List[1]:dety2List[1], detx1List[1]:detx2List[1]], body_language_class
+                        , (150,90), cv2.FONT_HERSHEY_SIMPLEX, 1.4, (0, 0, 0), 3, cv2.LINE_AA)
 
 
                 # Stream results
