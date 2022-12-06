@@ -322,13 +322,14 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
 
                         body_language_class= model2.predict(X)[0]
                         body_language_class2= model2.predict(X2)[0]
+                    
+
+                        cv2.putText(im0[dety1List[0]:dety2List[0], detx1List[0]:detx2List[0]], body_language_class2
+                            , (150,90), cv2.FONT_HERSHEY_SIMPLEX, 1.4, (25, 25, 25), 3, cv2.LINE_AA)
+                        cv2.putText(im0[dety1List[1]:dety2List[1], detx1List[1]:detx2List[1]], body_language_class
+                            , (150,90), cv2.FONT_HERSHEY_SIMPLEX, 1.4, (25, 25, 25), 3, cv2.LINE_AA)
                     except:
                         pass
-
-                    cv2.putText(im0[dety1List[0]:dety2List[0], detx1List[0]:detx2List[0]], body_language_class2
-                        , (150,90), cv2.FONT_HERSHEY_SIMPLEX, 1.4, (0, 0, 0), 3, cv2.LINE_AA)
-                    cv2.putText(im0[dety1List[1]:dety2List[1], detx1List[1]:detx2List[1]], body_language_class
-                        , (150,90), cv2.FONT_HERSHEY_SIMPLEX, 1.4, (0, 0, 0), 3, cv2.LINE_AA)
 
 
                 # Stream results
