@@ -11,7 +11,7 @@ emx,emy  = 0 ,0
 
 
 s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-s.bind(("172.31.141.183", 1235))
+s.bind(("172.31.181.126", 1235))
 s.listen(maxclients)
 
 
@@ -27,7 +27,7 @@ def loop_handler(connection, address):
 def ip():
     while True:
         action1, action2, nosex1, nosex2, nosez1, nosez2, prob1, prob2 = "None", "None", 0, 0, 0, 0, 0, 0
-        
+
         # 鼻のランドマークを認識した時に情報反映
         if(humanState == None):
             continue
@@ -39,11 +39,11 @@ def ip():
         nosex, nosey, nosez = coords.split(', ')
         nosex = int(nosex)
         nosez = int(nosez)
-        if(address2 == '172.31.137.48'):  # hr1からの通信
+        if(address2 == '172.31.177.26'):  # hr1からの通信
             action1 = action
             nosex1, nosez1 = nosex, nosez
             prob1 = prob
-        elif(address2 == '172.31.131.30'):  # hr2からの通信
+        elif(address2 == '172.31.181.230'):  # hr2からの通信
             action2 = action
             nosex2, nosez2 = nosex, nosez
             prob2 = prob
