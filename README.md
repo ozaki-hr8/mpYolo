@@ -54,7 +54,7 @@ detect_drawing_rs_reverse.py　dataset_rs.py
 
 **mpの認識情報及び物体とのインタラクション認識の検索，通知**
 
-detect_itg_rst_ub.py(2次元) detect_drawing_rs_rst.py(3次元)　result_itg.csv search_itg.py
+detect_itg_rst.py(2次元) detect_drawing_rs_rst.py(3次元)　result_itg.csv search_itg.py
 
 **学習用クライアント・サーバシステム**
 
@@ -95,3 +95,7 @@ estimateTarget.py dataset_rs.py
 **人の認識情報統合**
 
 sii2023.py dataset_rs.py
+
+**複数人骨格認識**
+
+cropping.py(骨格のみ) detect_cropping(動作推論) 
