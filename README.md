@@ -86,7 +86,7 @@ interaction_rs.py
 
 **インタラクション認識　クライアント・サーバシステム**
 
-interaction_server.py interaction_clients.py dataset_rs.py
+interaction_server.py interaction_client.py dataset_rs.py
 
 **ターゲット物体推定**
 
