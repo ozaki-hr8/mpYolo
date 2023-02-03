@@ -98,4 +98,4 @@ sii2023.py dataset_rs.py
 
 **複数人骨格認識**
 
-cropping.py(骨格のみ)　detect_cropping(動作推論) 
+cropping.py(骨格のみ) detect_cropping(動作推論) 
