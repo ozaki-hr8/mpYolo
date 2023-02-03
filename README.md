@@ -70,7 +70,7 @@ action_init.py action_pre.py
 
 **Interaction学習**
 
-interaction_init.py interaction_pre.py
+interaction_init.py interaction_pre.py(for Realsense) interaction_init.py interaction_pre.py(for 2D webcam)
 
 **2次元でのインタラクション認識**
 
@@ -86,7 +86,7 @@ interaction_rs.py
 
 **インタラクション認識　クライアント・サーバシステム**
 
-interaction_server.py interaction_clients.py dataset_rs.py
+interaction_server.py interaction_client.py dataset_rs.py
 
 **ターゲット物体推定**
 
@@ -94,11 +94,12 @@ estimateTarget.py dataset_rs.py
 
 **人の認識情報統合**
 
-sii2023.py dataset_rs.py
+utilization.py dataset_rs.py
 
 **複数人骨格認識**
 
 cropping.py(骨格のみ) detect_cropping(動作推論) 
 
 **実験用(表示確認)**
+
 interaction_architecture(object, object+pose, pose)
