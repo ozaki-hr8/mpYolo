@@ -36,6 +36,17 @@ import pandas as pd
 
 import math
 
+with open('pkl/action_2d.pkl', 'rb') as f0:
+    model_action = pickle.load(f0)
+with open('pkl/cellphone_2dj.pkl', 'rb') as f1:
+    model_cellphone = pickle.load(f1)
+with open('pkl/bottle_2d.pkl', 'rb') as f2:
+    model4 = pickle.load(f2)
+with open('pkl/book_2dj.pkl', 'rb') as f3:
+    model_book = pickle.load(f3)
+with open('pkl/keyboard_2d.pkl', 'rb') as f4:
+    model_keyboard = pickle.load(f4)
+
 def get_distance(x1, y1, x2, y2):
     d = math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2)
     return d
@@ -95,16 +106,6 @@ def predict_action(model_var, results, wval, hval, pose_row_pre, distance_s, act
 
 mp_drawing = mp.solutions.drawing_utils
 mp_holistic =  mp.solutions.holistic
-
-
-with open('pkl/cellphone2dj.pkl', 'rb') as f:
-    model_cellphone = pickle.load(f)
-with open('pkl/bottle_2d.pkl', 'rb') as f3:
-    model4 = pickle.load(f3)
-with open('pkl/book_2d.pkl', 'rb') as f4:
-    model5 = pickle.load(f4)
-with open('pkl/action_2d.pkl', 'rb') as f2:
-    model_action = pickle.load(f2)
 #hrcode
 
 @torch.no_grad()
@@ -309,6 +310,11 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                                 y2 = float(xyxy[1]) / hval
                                 w2 = float(xyxy[2] - xyxy[0]) / wval
                                 h2 = float(xyxy[3] - xyxy[1]) / hval
+                            if obj == '66': #keyboard
+                                x3 = float(xyxy[0]) / wval
+                                y3 = float(xyxy[1]) / hval
+                                w3 = float(xyxy[2] - xyxy[0]) / wval
+                                h3 = float(xyxy[3] - xyxy[1]) / hval
                             if obj == '39': #cup
                                 x4 = float(xyxy[0]) / wval
                                 y4 = float(xyxy[1]) / hval
@@ -341,10 +347,9 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                                             mp_drawing.DrawingSpec(color=(245,66,230),thickness=2,circle_radius=2)
                                             )
                     # try:
-                    
                     action_class, action_prob = predict_action(model_action,results, wval,hval,pose_row_pre, distance_s, action_class, action_prob)
                     predict_interaction(x,y,w,h,model_cellphone,results, wval,hval,pose_row_pre, distance_s, interaction_class_out, interaction_prob_out)
-                    # predict_interaction(x,y,w,h,model_cellphone,results, wval,hval,pose_row_pre, distance_s, body_class, body_prob)
+                    predict_interaction(x2,y2,w2,h2,model_book,results, wval,hval,pose_row_pre, distance_s, interaction_class_out, interaction_prob_out)
                     if(interaction_class_out):
                         body_language_prob_all=max(interaction_prob_out)
                         body_language_class_all=interaction_class_out[interaction_prob_out.index(max(interaction_prob_out))]
