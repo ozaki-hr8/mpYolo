@@ -36,6 +36,17 @@ import pandas as pd
 
 import math
 
+with open('pkl/action_2d.pkl', 'rb') as f0:
+    model_action = pickle.load(f0)
+with open('pkl/cellphone_2dj.pkl', 'rb') as f1:
+    model_cellphone = pickle.load(f1)
+with open('pkl/bottle_2d.pkl', 'rb') as f2:
+    model4 = pickle.load(f2)
+with open('pkl/book_2dj.pkl', 'rb') as f3:
+    model_book = pickle.load(f3)
+with open('pkl/keyboard_2d.pkl', 'rb') as f4:
+    model_keyboard = pickle.load(f4)
+
 def get_distance(x1, y1, x2, y2):
     d = math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2)
     return d
@@ -74,9 +85,7 @@ def predict_interaction(x_var, y_var, w_var, h_var, model_var, results, wval, hv
         interaction_class_out.append(model_var.predict(X)[0])
         interaction_prob_out.append(round(interaction_prob[np.argmax(interaction_prob)],2))
 
-def predict_action(model_var, results, wval, hval, pose_row_pre, distance_s, action_class_out, action_prob_out):
-    action_class = "None"
-    action_prob = (0,0,0)
+def predict_action(model_var, results, wval, hval, pose_row_pre, distance_s, action_class, action_prob):
 
     pose = results.pose_landmarks.landmark
     pose_row = list(np.array([[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in pose]).flatten())
@@ -84,11 +93,6 @@ def predict_action(model_var, results, wval, hval, pose_row_pre, distance_s, act
         rpj=0 if rpi%4==0 else 1 if rpi%4==1 else 2 if rpi%4==2 else 3
         if rpj!=3:
             pose_row[rpi]=pose_row[rpj]-pose_row[rpi]
-    for landmark in pose:
-        pose_2d=np.array([landmark.x,landmark.y])
-    nosex = round(wval*pose[mp_holistic.PoseLandmark.NOSE.value].x)
-    nosey = round(hval*pose[mp_holistic.PoseLandmark.NOSE.value].y)
-    coords_person = [nosex, nosey]
 
     # distance from previous frame pose landmark
     for i4 in range (len(pose_row)):
@@ -96,24 +100,13 @@ def predict_action(model_var, results, wval, hval, pose_row_pre, distance_s, act
     pose_row[0]=pose_row[1]=pose_row[2]=0
     X = pd.DataFrame([pose_row])
 
-    action_class= model_var.predict(X)[0]
+    action_class = model_var.predict(X)[0]
     action_prob = model_var.predict_proba(X)[0]
-    if(action_class!="None"):
-        action_class_out.append(model_var.predict(X)[0])
-        action_prob_out.append(round(action_prob[np.argmax(action_prob)],2))
+    action_prob = round(action_prob[np.argmax(action_prob)],2)
+    return action_class, action_prob
 
 mp_drawing = mp.solutions.drawing_utils
 mp_holistic =  mp.solutions.holistic
-
-with open('pkl/action_3d.pkl', 'rb') as f0:
-    model_action = pickle.load(f0)
-with open('pkl/cellphone2dj.pkl', 'rb') as f:
-    model_cellphone = pickle.load(f)
-with open('pkl/bottle_2d.pkl', 'rb') as f2:
-    model_bottle = pickle.load(f2)
-with open('pkl/book_2d.pkl', 'rb') as f3:
-    model_book = pickle.load(f3)
-
 #hrcode
 
 @torch.no_grad()
@@ -309,26 +302,26 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                                 y0 = float(xyxy[1]) / hval
                                 w0 = float(xyxy[2] - xyxy[0]) / wval
                                 h0 = float(xyxy[3] - xyxy[1]) / hval
-                                z0 = round(dataset.depth_frame.get_distance(round(wval*(x+w/2)), round(hval*(y+h/2)))*100)
                             if obj == '67': #cell phone
                                 x = float(xyxy[0]) / wval
                                 y = float(xyxy[1]) / hval
                                 w = float(xyxy[2] - xyxy[0]) / wval
                                 h = float(xyxy[3] - xyxy[1]) / hval
-                                z = round(dataset.depth_frame.get_distance(round(wval*(x+w/2)), round(hval*(y+h/2)))*100)
-                                #73 book 66 key 39 bottle
                             if obj == '73': #book
                                 x2 = float(xyxy[0]) / wval
                                 y2 = float(xyxy[1]) / hval
                                 w2 = float(xyxy[2] - xyxy[0]) / wval
                                 h2 = float(xyxy[3] - xyxy[1]) / hval
-                                z2 = round(dataset.depth_frame.get_distance(round(wval*(x2+w2/2)), round(hval*(y2+h2/2)))*100)
+                            if obj == '66': #keyboard
+                                x3 = float(xyxy[0]) / wval
+                                y3 = float(xyxy[1]) / hval
+                                w3 = float(xyxy[2] - xyxy[0]) / wval
+                                h3 = float(xyxy[3] - xyxy[1]) / hval
                             if obj == '39': #cup
                                 x4 = float(xyxy[0]) / wval
                                 y4 = float(xyxy[1]) / hval
                                 w4 = float(xyxy[2] - xyxy[0]) / wval
                                 h4 = float(xyxy[3] - xyxy[1]) / hval
-                                z4 = round(dataset.depth_frame.get_distance(round(wval*(x4+w4/2)), round(hval*(y4+h4/2)))*100)
                             #hrcode
 
                         if save_img or save_crop or view_img:  # Add bbox to image
@@ -344,6 +337,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                 # Stream results
                 #hrcode
                 if view_img:
+                    action_class, action_prob, interaction_class_out, interaction_prob_out, body_language_class_all, body_language_prob_all= "None",  0.0, [], [], "None", 0.0
                     hval = im0.shape[0]
                     wval = im0.shape[1]
                     print(hval,wval)
@@ -355,10 +349,9 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                                             mp_drawing.DrawingSpec(color=(245,66,230),thickness=2,circle_radius=2)
                                             )
                     try:
-                        action_class_out, interaction_class_out, action_prob_out, interaction_prob_out=[], [], [], []
-                        predict_action(model_action,results, wval,hval,action_class_out, action_prob_out)
+                        action_class, action_prob = predict_action(model_action,results, wval,hval,pose_row_pre, distance_s, action_class, action_prob)
                         predict_interaction(x,y,w,h,model_cellphone,results, wval,hval,pose_row_pre, distance_s, interaction_class_out, interaction_prob_out)
-                        # predict_interaction(x,y,w,h,model_cellphone,results, wval,hval,pose_row_pre, distance_s, body_class, body_prob)
+                        predict_interaction(x2,y2,w2,h2,model_book,results, wval,hval,pose_row_pre, distance_s, interaction_class_out, interaction_prob_out)
                         if(interaction_class_out):
                             body_language_prob_all=max(interaction_prob_out)
                             body_language_class_all=interaction_class_out[interaction_prob_out.index(max(interaction_prob_out))]
@@ -382,13 +375,13 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
 
                     cv2.putText(im0, 'Action'
                                 , (155,22+120), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
-                    cv2.putText(im0, action_class_out
+                    cv2.putText(im0, action_class
                                 , (150,90+120), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 3, cv2.LINE_AA)
 
                     # Display Probability
                     cv2.putText(im0, 'Probability'
                                 , (15,22+120), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
-                    cv2.putText(im0, str(round(action_prob_out[np.argmax(action_prob_out)],2))
+                    cv2.putText(im0, str(action_prob)
                                 , (10,90+120), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 3, cv2.LINE_AA)
 
                     cv2.imshow('mpYolo', im0)
