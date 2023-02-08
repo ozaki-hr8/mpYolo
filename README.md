@@ -82,7 +82,7 @@ https://user-images.githubusercontent.com/69960076/180616635-90c07aea-c4b1-49c9-
 
 **3次元でのインタラクション認識**
 
-interaction_rs.py interaction_rs_renew.py(認識に使うのは2次元pkl)
+interaction_rs.py interaction_rs_2d.py(認識に使うのは2次元pkl)
 
 **インタラクション認識　クライアント・サーバシステム**
 
@@ -102,4 +102,4 @@ cropping.py(骨格のみ) detect_cropping(動作推論)
 
 **実験用(表示確認)**
 
-interaction_architecture(object, object+pose, pose)
+demo/architecture.py(object, object+pose, pose)
