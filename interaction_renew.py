@@ -102,6 +102,7 @@ def predict_action(model_var, results, wval, hval, pose_row_pre, distance_s, act
 
     action_class = model_var.predict(X)[0]
     action_prob = model_var.predict_proba(X)[0]
+    action_prob = round(action_prob[np.argmax(action_prob)],2)
     return action_class, action_prob
 
 mp_drawing = mp.solutions.drawing_utils
@@ -346,15 +347,15 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                                             mp_drawing.DrawingSpec(color=(245,117,66),thickness=2,circle_radius=4),
                                             mp_drawing.DrawingSpec(color=(245,66,230),thickness=2,circle_radius=2)
                                             )
-                    # try:
-                    action_class, action_prob = predict_action(model_action,results, wval,hval,pose_row_pre, distance_s, action_class, action_prob)
-                    predict_interaction(x,y,w,h,model_cellphone,results, wval,hval,pose_row_pre, distance_s, interaction_class_out, interaction_prob_out)
-                    predict_interaction(x2,y2,w2,h2,model_book,results, wval,hval,pose_row_pre, distance_s, interaction_class_out, interaction_prob_out)
-                    if(interaction_class_out):
-                        body_language_prob_all=max(interaction_prob_out)
-                        body_language_class_all=interaction_class_out[interaction_prob_out.index(max(interaction_prob_out))]
-                    # except:
-                    #     pass
+                    try:
+                        action_class, action_prob = predict_action(model_action,results, wval,hval,pose_row_pre, distance_s, action_class, action_prob)
+                        predict_interaction(x,y,w,h,model_cellphone,results, wval,hval,pose_row_pre, distance_s, interaction_class_out, interaction_prob_out)
+                        predict_interaction(x2,y2,w2,h2,model_book,results, wval,hval,pose_row_pre, distance_s, interaction_class_out, interaction_prob_out)
+                        if(interaction_class_out):
+                            body_language_prob_all=max(interaction_prob_out)
+                            body_language_class_all=interaction_class_out[interaction_prob_out.index(max(interaction_prob_out))]
+                    except:
+                        pass
 
 
                     im0 = cv2.copyMakeBorder(im0, 260, 0, 0, 0, cv2.BORDER_CONSTANT, value=[245, 117, 16])
@@ -379,7 +380,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     # Display Probability
                     cv2.putText(im0, 'Probability'
                                 , (15,22+120), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
-                    cv2.putText(im0, str(round(action_prob[np.argmax(action_prob)],2))
+                    cv2.putText(im0, str(action_prob)
                                 , (10,90+120), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 3, cv2.LINE_AA)
 
                     cv2.imshow('mpYolo', im0)
