@@ -38,11 +38,11 @@ import math
 
 with open('pkl/action_2d.pkl', 'rb') as f0:
     model_action = pickle.load(f0)
-with open('pkl/cellphone_2dj.pkl', 'rb') as f1:
+with open('pkl/cellphone_2d.pkl', 'rb') as f1:
     model_cellphone = pickle.load(f1)
 with open('pkl/bottle_2d.pkl', 'rb') as f2:
     model4 = pickle.load(f2)
-with open('pkl/book_2dj.pkl', 'rb') as f3:
+with open('pkl/book_2d.pkl', 'rb') as f3:
     model_book = pickle.load(f3)
 with open('pkl/keyboard_2d.pkl', 'rb') as f4:
     model_keyboard = pickle.load(f4)
@@ -98,7 +98,8 @@ def predict_action(model_var, results, wval, hval, pose_row_pre, distance_s, act
     for i4 in range (len(pose_row)):
         distance_s[i4]=pose_row[i4]-pose_row_pre[i4]
     pose_row[0]=pose_row[1]=pose_row[2]=0
-    X = pd.DataFrame([pose_row])
+    row = pose_row + distance_s
+    X = pd.DataFrame([row])
 
     action_class = model_var.predict(X)[0]
     action_prob = model_var.predict_proba(X)[0]

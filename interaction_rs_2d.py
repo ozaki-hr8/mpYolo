@@ -38,11 +38,11 @@ import math
 
 with open('pkl/action_2d2.pkl', 'rb') as f0:
     model_action = pickle.load(f0)
-with open('pkl/cellphone_2dj.pkl', 'rb') as f1:
+with open('pkl/cellphone_2d.pkl', 'rb') as f1:
     model_cellphone = pickle.load(f1)
 with open('pkl/bottle_2d.pkl', 'rb') as f2:
     model4 = pickle.load(f2)
-with open('pkl/book_2dj.pkl', 'rb') as f3:
+with open('pkl/book_2d.pkl', 'rb') as f3:
     model_book = pickle.load(f3)
 with open('pkl/keyboard_2d.pkl', 'rb') as f4:
     model_keyboard = pickle.load(f4)

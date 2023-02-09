@@ -31,7 +31,7 @@ from utils.plots import colors, plot_one_box
 from utils.torch_utils import select_device, load_classifier, time_sync
 import pickle
 
-with open('pkl/cellphone2dj.pkl', 'rb') as f:
+with open('pkl/cellphone_2d.pkl', 'rb') as f:
     model2 = pickle.load(f)
 
 mp_drawing = mp.solutions.drawing_utils

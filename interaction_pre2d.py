@@ -325,7 +325,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         row = pose_row+coords_object+coords_person+distance_s+distance_so+shape_object
                         row.insert(0,class_name)
 
-                        with open('training_csv/bottle2djx.csv',mode='a' ,newline='') as f:
+                        with open('training_csv/bottle2d.csv',mode='a' ,newline='') as f:
                             # if(x!=0):
                             csv_writer =csv.writer(f, delimiter=',',quotechar='"',quoting=csv.QUOTE_MINIMAL)
                             csv_writer.writerow(row)
