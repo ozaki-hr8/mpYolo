@@ -349,9 +349,9 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     try:
                         action_class, action_prob = predict_action(model_action,results, wval,hval,pose_row_pre, distance_s, action_class, action_prob)
                         predict_interaction(x,y,w,h,model_cellphone,results, wval,hval,pose_row_pre, distance_s, interaction_class_out, interaction_prob_out)
-                        predict_interaction(x2,y2,w2,h2,model_book,results, wval,hval,pose_row_pre, distance_s, interaction_class_out, interaction_prob_out)
-                        predict_interaction(x3,y3,w3,h3,model_keyboard,results, wval,hval,pose_row_pre, distance_s, interaction_class_out, interaction_prob_out)
-                        predict_interaction(x4,y4,w4,h4,model_bottle,results, wval,hval,pose_row_pre, distance_s, interaction_class_out, interaction_prob_out)
+                        # predict_interaction(x2,y2,w2,h2,model_book,results, wval,hval,pose_row_pre, distance_s, interaction_class_out, interaction_prob_out)
+                        # predict_interaction(x3,y3,w3,h3,model_keyboard,results, wval,hval,pose_row_pre, distance_s, interaction_class_out, interaction_prob_out)
+                        # predict_interaction(x4,y4,w4,h4,model_bottle,results, wval,hval,pose_row_pre, distance_s, interaction_class_out, interaction_prob_out)
                         if(interaction_class_out):
                             body_language_prob_all=max(interaction_prob_out)
                             body_language_class_all=interaction_class_out[interaction_prob_out.index(max(interaction_prob_out))]

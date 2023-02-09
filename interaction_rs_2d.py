@@ -93,12 +93,15 @@ def predict_action(model_var, results, wval, hval, pose_row_pre, distance_s, act
         rpj=0 if rpi%4==0 else 1 if rpi%4==1 else 2 if rpi%4==2 else 3
         if rpj!=3:
             pose_row[rpi]=pose_row[rpj]-pose_row[rpi]
+    nosex = round(wval*pose[mp_holistic.PoseLandmark.NOSE.value].x)
+    nosey = round(hval*pose[mp_holistic.PoseLandmark.NOSE.value].y)
+    coords_person = [nosex, nosey]
 
     # distance from previous frame pose landmark
     for i4 in range (len(pose_row)):
         distance_s[i4]=pose_row[i4]-pose_row_pre[i4]
     pose_row[0]=pose_row[1]=pose_row[2]=0
-    row = pose_row + distance_s
+    row = pose_row +coords_person+ distance_s
     X = pd.DataFrame([row])
 
     action_class = model_var.predict(X)[0]
@@ -350,9 +353,9 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     try:
                         action_class, action_prob = predict_action(model_action,results, wval,hval,pose_row_pre, distance_s, action_class, action_prob)
                         predict_interaction(x,y,w,h,model_cellphone,results, wval,hval,pose_row_pre, distance_s, interaction_class_out, interaction_prob_out)
-                        predict_interaction(x2,y2,w2,h2,model_book,results, wval,hval,pose_row_pre, distance_s, interaction_class_out, interaction_prob_out)
-                        predict_interaction(x3,y3,w3,h3,model_keyboard,results, wval,hval,pose_row_pre, distance_s, interaction_class_out, interaction_prob_out)
-                        predict_interaction(x4,y4,w4,h4,model_bottle,results, wval,hval,pose_row_pre, distance_s, interaction_class_out, interaction_prob_out)
+                        # predict_interaction(x2,y2,w2,h2,model_book,results, wval,hval,pose_row_pre, distance_s, interaction_class_out, interaction_prob_out)
+                        # predict_interaction(x3,y3,w3,h3,model_keyboard,results, wval,hval,pose_row_pre, distance_s, interaction_class_out, interaction_prob_out)
+                        # predict_interaction(x4,y4,w4,h4,model_bottle,results, wval,hval,pose_row_pre, distance_s, interaction_class_out, interaction_prob_out)
                         if(interaction_class_out):
                             body_language_prob_all=max(interaction_prob_out)
                             body_language_class_all=interaction_class_out[interaction_prob_out.index(max(interaction_prob_out))]

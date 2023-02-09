@@ -28,11 +28,11 @@ with mp_holistic.Holistic(min_detection_confidence=0.5, min_tracking_confidence=
             landmarks = ['class']
             for val in range(1, num_coords+1):
                 landmarks += ['x{}'.format(val), 'y{}'.format(val), 'z{}'.format(val), 'v{}'.format(val)]
-
+            landmarks+=['personx','persony']
             for val in range(1, num_coords+1):
                 landmarks += ['pose_series_x{}'.format(val), 'pose_series_y{}'.format(val), 'pose_series_z{}'.format(val), 'pose_series_v{}'.format(val)]
 
-            with open('training_csv/action_2d2.csv',mode='w' ,newline='') as f:
+            with open('training_csv/action_2d.csv',mode='w' ,newline='') as f:
                 csv_writer =csv.writer(f, delimiter=',',quotechar='"',quoting=csv.QUOTE_MINIMAL)
                 csv_writer.writerow(landmarks)
             break
