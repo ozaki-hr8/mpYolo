@@ -273,6 +273,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
 
             # Process predictions
             for i, det in enumerate(pred):  # detections per image
+                x0=y0=w0=h0=0
                 x=y=w=h=0
                 x2=y2=w2=h2=0
                 x3=y3=w3=h3=0
