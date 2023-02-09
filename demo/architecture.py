@@ -288,7 +288,6 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                 if view_img:
                     hval = im0.shape[0]
                     wval = im0.shape[1]
-                    print(hval,wval)
                     im1 =cv2.cvtColor(im0, cv2.COLOR_BGR2RGB)
                     results = holistic.process(im1)
                     im1 = cv2.cvtColor(im1, cv2.COLOR_RGB2BGR)

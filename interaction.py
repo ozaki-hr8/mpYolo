@@ -41,7 +41,7 @@ with open('pkl/action_2d.pkl', 'rb') as f0:
 with open('pkl/cellphone_2d.pkl', 'rb') as f1:
     model_cellphone = pickle.load(f1)
 with open('pkl/bottle_2d.pkl', 'rb') as f2:
-    model4 = pickle.load(f2)
+    model_bottle = pickle.load(f2)
 with open('pkl/book_2d.pkl', 'rb') as f3:
     model_book = pickle.load(f3)
 with open('pkl/keyboard_2d.pkl', 'rb') as f4:
@@ -294,7 +294,6 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                             rst = ('%g ' * len(line)).rstrip() % line + '\n'
                             rstlist = rst.split()
                             obj = rstlist[0]
-                            # print(rstlist)
                             hval = im0.shape[0]
                             wval = im0.shape[1]
                             if obj == '0': 
@@ -302,7 +301,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                                 y0 = float(xyxy[1]) / hval
                                 w0 = float(xyxy[2] - xyxy[0]) / wval
                                 h0 = float(xyxy[3] - xyxy[1]) / hval
-                            if obj == '67': #cell phone
+                            if obj == '67': #cell phone      
                                 x = float(xyxy[0]) / wval
                                 y = float(xyxy[1]) / hval
                                 w = float(xyxy[2] - xyxy[0]) / wval
@@ -340,7 +339,6 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     action_class, action_prob, interaction_class_out, interaction_prob_out, body_language_class_all, body_language_prob_all= "None",  0.0, [], [], "None", 0.0
                     hval = im0.shape[0]
                     wval = im0.shape[1]
-                    print(hval,wval)
                     im0 =cv2.cvtColor(im0, cv2.COLOR_BGR2RGB)
                     results = holistic.process(im0)
                     im0 = cv2.cvtColor(im0, cv2.COLOR_RGB2BGR)
@@ -352,6 +350,8 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         action_class, action_prob = predict_action(model_action,results, wval,hval,pose_row_pre, distance_s, action_class, action_prob)
                         predict_interaction(x,y,w,h,model_cellphone,results, wval,hval,pose_row_pre, distance_s, interaction_class_out, interaction_prob_out)
                         predict_interaction(x2,y2,w2,h2,model_book,results, wval,hval,pose_row_pre, distance_s, interaction_class_out, interaction_prob_out)
+                        predict_interaction(x3,y3,w3,h3,model_keyboard,results, wval,hval,pose_row_pre, distance_s, interaction_class_out, interaction_prob_out)
+                        predict_interaction(x4,y4,w4,h4,model_bottle,results, wval,hval,pose_row_pre, distance_s, interaction_class_out, interaction_prob_out)
                         if(interaction_class_out):
                             body_language_prob_all=max(interaction_prob_out)
                             body_language_class_all=interaction_class_out[interaction_prob_out.index(max(interaction_prob_out))]
