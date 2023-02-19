@@ -8,8 +8,8 @@
 
 
 # Train/val/test sets as 1) dir: path/to/imgs, 2) file: path/to/imgs.txt, or 3) list: [path/to/imgs1, path/to/imgs2, ..]
-train: data/train/images  # train images (relative to 'path') 118287 images
-val: data/valid/images  # train images (relative to 'path') 5000 images
+train: data/ispace/train/images  # train images (relative to 'path') 118287 images
+val: data/ispace/valid/images  # train images (relative to 'path') 5000 images
 
 # Classes
 nc: 80  # number of classes

@@ -30,6 +30,7 @@ data/*
 !data/images/bus.jpg
 !data/*.sh
 !data/convert
+!data/fix.py
 !data/ispace.yaml
 
 results*.csv
