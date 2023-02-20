@@ -11,7 +11,7 @@ emx,emy  = 0 ,0
 
 
 s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-s.bind(("172.31.181.126", 1235))
+s.bind(("172.31.177.255", 1235))
 s.listen(maxclients)
 
 
