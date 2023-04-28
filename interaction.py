@@ -98,7 +98,12 @@ def predict_action(model_var, results, wval, hval, pose_row_pre, distance_s, act
     for i4 in range (len(pose_row)):
         distance_s[i4]=pose_row[i4]-pose_row_pre[i4]
     pose_row[0]=pose_row[1]=pose_row[2]=0
-    row = pose_row + distance_s
+
+    nosex = round(wval*pose[mp_holistic.PoseLandmark.NOSE.value].x)
+    nosey = round(hval*pose[mp_holistic.PoseLandmark.NOSE.value].y)
+    coords_person = [nosex, nosey]
+
+    row = pose_row + coords_person + distance_s
     X = pd.DataFrame([row])
 
     action_class = model_var.predict(X)[0]
