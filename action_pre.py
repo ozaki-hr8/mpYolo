@@ -141,7 +141,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
         model(torch.zeros(1, 3, *imgsz).to(device).type_as(next(model.parameters())))  # run once
     t0 = time.time()
 
-    pose_series=[0 for i in range(132)]
+    distance_s=[0 for i in range(132)]
     pose_row_pre=[0 for i in range(132)]
     with mp_holistic.Holistic(min_detection_confidence=0.5, min_tracking_confidence=0.5) as holistic:
         for path, depth, distance, depth_scale, img, im0s, vid_cap in dataset:
@@ -253,17 +253,18 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                                 pose_row[rpi]=pose_row[rpj]-pose_row[rpi]
                         pose_row[0]=pose_row[1]=pose_row[2]=0
 
-                        nosex = round(wval*pose[mp_holistic.PoseLandmark.NOSE.value].x)
-                        nosey = round(hval*pose[mp_holistic.PoseLandmark.NOSE.value].y)
-                        personz = round(dataset.depth_frame.get_distance(nosex, nosey)*100)
-
                         # distance from previous frame pose landmark
                         for i4 in range (len(pose_row)):
-                            pose_series[i4]=pose_row[i4]-pose_row_pre[i4]
+                            distance_s[i4]=pose_row[i4]-pose_row_pre[i4]
+
+                        nosex = round(wval*pose[mp_holistic.PoseLandmark.NOSE.value].x)
+                        nosey = round(hval*pose[mp_holistic.PoseLandmark.NOSE.value].y)
+                        nosez = round(dataset.depth_frame.get_distance(nosex, nosey)*100)
+                        coords_person = [nosex, nosey, nosez]
 
                         pose_row_pre=pose_row
 
-                        row = pose_row+[personz]+pose_series
+                        row = pose_row+coords_person+distance_s
                         row.insert(0,class_name)
 
                         with open('training_csv/action_3d.csv',mode='a' ,newline='') as f:

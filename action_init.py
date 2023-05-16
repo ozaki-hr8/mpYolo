@@ -8,8 +8,6 @@ mp_holistic =  mp.solutions.holistic
 
 cap = cv2.VideoCapture(4)
 
-class_name ="Walking"
-
 with mp_holistic.Holistic(min_detection_confidence=0.5, min_tracking_confidence=0.5) as holistic:
     while cap.isOpened():
         ret, frame = cap.read()
@@ -31,7 +29,7 @@ with mp_holistic.Holistic(min_detection_confidence=0.5, min_tracking_confidence=
             for val in range(1, num_coords+1):
                 landmarks += ['x{}'.format(val), 'y{}'.format(val), 'z{}'.format(val), 'v{}'.format(val)]
 
-            landmarks+=['personz']
+            landmarks+=['personx','persony','personz']
 
             for val in range(1, num_coords+1):
                 landmarks += ['pose_series_x{}'.format(val), 'pose_series_y{}'.format(val), 'pose_series_z{}'.format(val), 'pose_series_v{}'.format(val)]
