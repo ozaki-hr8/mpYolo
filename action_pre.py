@@ -260,11 +260,11 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         nosex = round(wval*pose[mp_holistic.PoseLandmark.NOSE.value].x)
                         nosey = round(hval*pose[mp_holistic.PoseLandmark.NOSE.value].y)
                         nosez = round(dataset.depth_frame.get_distance(nosex, nosey)*100)
-                        coords_person = [nosex, nosey, nosez]
+                        coords_human = [nosex, nosey, nosez]
 
                         pose_row_pre=pose_row
 
-                        row = pose_row+coords_person+distance_s
+                        row = pose_row+coords_human+distance_s
                         row.insert(0,class_name)
 
                         with open('training_csv/action_3d.csv',mode='a' ,newline='') as f:

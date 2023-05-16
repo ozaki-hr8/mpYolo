@@ -259,11 +259,11 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
 
                         nosex = round(wval*pose[mp_holistic.PoseLandmark.NOSE.value].x)
                         nosey = round(hval*pose[mp_holistic.PoseLandmark.NOSE.value].y)
-                        coords_person = [nosex, nosey]
+                        coords_human = [nosex, nosey]
 
                         pose_row_pre=pose_row
 
-                        row = pose_row+coords_person+distance_s
+                        row = pose_row+coords_human+distance_s
                         row.insert(0,class_name)
 
                         with open('training_csv/action_2d.csv',mode='a' ,newline='') as f:

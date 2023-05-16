@@ -302,20 +302,20 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                             distance_so2.append(np.linalg.norm(pose_2d-object_2d))
                         nosex = round(wval*pose1[mp_holistic.PoseLandmark.NOSE.value].x)
                         nosey = round(hval*pose1[mp_holistic.PoseLandmark.NOSE.value].y)
-                        coords_person = [nosex, nosey]
+                        coords_human = [nosex, nosey]
                         nosex2 = round(wval*pose2[mp_holistic.PoseLandmark.NOSE.value].x)
                         nosey2 = round(hval*pose2[mp_holistic.PoseLandmark.NOSE.value].y)
-                        coords_person2 = [nosex2, nosey2]
+                        coords_human2 = [nosex2, nosey2]
 
                         # distance from previous frame pose landmark
                         for i4 in range (len(pose_row1)):
                             distance_s[i4]=pose_row1[i4]-pose_row_pre[i4]
                         pose_row1[0]=pose_row1[1]=pose_row1[2]=0
-                        row = pose_row1+obj_row+coords_person+distance_s+distance_so+obj_shape
+                        row = pose_row1+obj_row+coords_human+distance_s+distance_so+obj_shape
                         for i4 in range (len(pose_row2)):
                             distance_s[i4]=pose_row2[i4]-pose_row_pre[i4]
                         pose_row2[0]=pose_row2[1]=pose_row2[2]=0
-                        row2 = pose_row2+obj_row+coords_person2+distance_s2+distance_so2+obj_shape
+                        row2 = pose_row2+obj_row+coords_human2+distance_s2+distance_so2+obj_shape
                         X = pd.DataFrame([row])
                         X2 =pd.DataFrame([row2])
 

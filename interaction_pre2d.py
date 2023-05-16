@@ -314,7 +314,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
 
                         nosex = round(wval*pose[mp_holistic.PoseLandmark.NOSE.value].x)
                         nosey = round(hval*pose[mp_holistic.PoseLandmark.NOSE.value].y)
-                        coords_person = [nosex, nosey]
+                        coords_human = [nosex, nosey]
 
                         # distance from previous frame pose landmark
                         for i4 in range (len(pose_row)):
@@ -322,7 +322,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
 
                         pose_row_pre=pose_row
 
-                        row = pose_row+coords_object+coords_person+distance_s+distance_so+shape_object
+                        row = pose_row+coords_object+coords_human+distance_s+distance_so+shape_object
                         row.insert(0,class_name)
 
                         with open('training_csv/bottle2d.csv',mode='a' ,newline='') as f:
