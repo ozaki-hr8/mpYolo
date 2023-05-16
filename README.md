@@ -66,11 +66,11 @@ training.py training_diff.py(別の検証データでの精度表示)
 
 **Action学習**
 
-action_init.py action_pre.py
+action_init.py action_pre.py(for Realsense) action_init2d.py action_pre2d.py(for 2D webcam)
 
 **Interaction学習**
 
-interaction_init.py interaction_pre.py(for Realsense) interaction_init.py interaction_pre.py(for 2D webcam)
+interaction_init.py interaction_pre.py(for Realsense) interaction_init2d.py interaction_pre2d.py(for 2D webcam)
 
 **2次元でのインタラクション認識**
 
