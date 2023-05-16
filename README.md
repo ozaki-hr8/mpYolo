@@ -41,16 +41,10 @@ detect_drawing.py
 
 **3次元での認識情報の環境地図反映**
 
-detect_drawing_rs.py dataset_rs.py
+detect_drawing_rs.py detect_drawing_rs_reverse.py(環境地図逆ver) detect_drawing_frontier(フロンティアver) dataset_rs.py 
 
 
 https://user-images.githubusercontent.com/69960076/180616514-b8f8d49d-bbd3-4b06-abbd-31b91561a0d5.mov
-
-
-
-**環境地図逆ver**
-
-detect_drawing_rs_reverse.py　dataset_rs.py
 
 **mpの認識情報及び物体とのインタラクション認識の検索，通知**
 
