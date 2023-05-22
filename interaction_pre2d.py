@@ -157,7 +157,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
     t0 = time.time()
 
     distance_s=[0 for i in range(132)]
-    pose_row_pre=[0 for i in range(132)]
+    coords_s_pre=[0 for i in range(132)]
     with mp_holistic.Holistic(min_detection_confidence=0.5, min_tracking_confidence=0.5) as holistic:
         for path, img, im0s, vid_cap in dataset:
             if onnx:
@@ -292,17 +292,17 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         hval = im0.shape[0]
                         wval = im0.shape[1]
 
-                        coords_object=list(np.array([x, y]).flatten())
-                        shape_object=list(np.array([w, h]).flatten())
+                        coords_obj=list(np.array([x, y]).flatten())
+                        shape_obj=list(np.array([w, h]).flatten())
                         pose = results.pose_landmarks.landmark
                         # pose coords related by nose coords
-                        # pose_row = list(np.array([[landmark.x, landmark.y, dataset.depth_frame.get_distance(round(wval*landmark.x), round(hval*landmark.y)), landmark.visibility] for landmark in pose]).flatten())
-                        pose_row = list(np.array([[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in pose]).flatten())
+                        # coords_s = list(np.array([[landmark.x, landmark.y, dataset.depth_frame.get_distance(round(wval*landmark.x), round(hval*landmark.y)), landmark.visibility] for landmark in pose]).flatten())
+                        coords_s = list(np.array([[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in pose]).flatten())
                         for rpi in range (4,132):
                             rpj=0 if rpi%4==0 else 1 if rpi%4==1 else 2 if rpi%4==2 else 3
                             if rpj!=3:
-                                pose_row[rpi]=pose_row[rpj]-pose_row[rpi]
-                        pose_row[0]=pose_row[1]=pose_row[2]=0
+                                coords_s[rpi]=coords_s[rpj]-coords_s[rpi]
+                        coords_s[0]=coords_s[1]=coords_s[2]=0
 
                         # 3d distance of pose landmark and object central coords
                         distance_so= list()
@@ -314,15 +314,15 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
 
                         nosex = round(wval*pose[mp_holistic.PoseLandmark.NOSE.value].x)
                         nosey = round(hval*pose[mp_holistic.PoseLandmark.NOSE.value].y)
-                        coords_person = [nosex, nosey]
+                        coords_human = [nosex, nosey]
 
                         # distance from previous frame pose landmark
-                        for i4 in range (len(pose_row)):
-                            distance_s[i4]=pose_row[i4]-pose_row_pre[i4]
+                        for i4 in range (len(coords_s)):
+                            distance_s[i4]=coords_s[i4]-coords_s_pre[i4]
 
-                        pose_row_pre=pose_row
+                        coords_s_pre=coords_s
 
-                        row = pose_row+coords_object+coords_person+distance_s+distance_so+shape_object
+                        row = coords_s+coords_human+coords_obj+shape_obj+distance_so+distance_s
                         row.insert(0,class_name)
 
                         with open('training_csv/bottle2d.csv',mode='a' ,newline='') as f:

@@ -8,9 +8,6 @@ mp_holistic =  mp.solutions.holistic
 
 cap = cv2.VideoCapture(0)
 
-obj_info = ['objx','objy']
-obj_shape= ['objw','objh']
-# obj_info = ['objx','objy','objw','objh']
 with mp_holistic.Holistic(min_detection_confidence=0.5, min_tracking_confidence=0.5) as holistic:
     while cap.isOpened():
         ret, frame = cap.read()
@@ -26,24 +23,19 @@ with mp_holistic.Holistic(min_detection_confidence=0.5, min_tracking_confidence=
         if cv2.waitKey(10) & 0xFF == ord('q'):
             num_coords = len(results.pose_landmarks.landmark)
             
-
             landmarks = ['class']
             for val in range(1, num_coords+1):
-                landmarks += ['x{}'.format(val), 'y{}'.format(val), 'z{}'.format(val), 'v{}'.format(val)]
-
-            landmarks+=obj_info
-
+                landmarks += ['skeleton_x{}'.format(val), 'skeleton_y{}'.format(val), 'skeleton_z{}'.format(val), 'skeleton_v{}'.format(val)]
             
+            landmarks+=['human_x','human_y']
+            landmarks+=['obj_x','obj_y']
+            landmarks+=['obj_w','obj_h']
             
-            landmarks+=['personx','persony']
             for val in range(1, num_coords+1):
-                landmarks += ['pose_series_x{}'.format(val), 'pose_series_y{}'.format(val), 'pose_series_z{}'.format(val), 'pose_series_v{}'.format(val)]
-            
-            
+                landmarks += ['distance_so{}'.format(val)]
 
             for val in range(1, num_coords+1):
-                landmarks += ['distance_po{}'.format(val)]
-            landmarks+=obj_shape
+                landmarks += ['distance_s_x{}'.format(val), 'distance_s_y{}'.format(val), 'distance_s_z{}'.format(val), 'distance_s_v{}'.format(val)]
 
             with open('training_csv/bottle_2d.csv',mode='w' ,newline='') as f:
                 csv_writer =csv.writer(f, delimiter=',',quotechar='"',quoting=csv.QUOTE_MINIMAL)
