@@ -8,7 +8,8 @@ mp_holistic =  mp.solutions.holistic
 
 cap = cv2.VideoCapture(4)
 
-obj_info = ['objx','objy','objw','objh','objz']
+coords_obj = ['objx','objy','objz']
+shape_obj= ['objw','objh']
 # obj_info = ['objx','objy','objw','objh']
 with mp_holistic.Holistic(min_detection_confidence=0.5, min_tracking_confidence=0.5) as holistic:
     while cap.isOpened():
@@ -28,8 +29,8 @@ with mp_holistic.Holistic(min_detection_confidence=0.5, min_tracking_confidence=
             landmarks = ['class']
             for val in range(1, num_coords+1):
                 landmarks += ['x{}'.format(val), 'y{}'.format(val), 'z{}'.format(val), 'v{}'.format(val)]
-            landmarks+=['personz']
-            landmarks+=obj_info
+            landmarks+=['personx', 'persony', 'personz']
+            landmarks+=coords_obj+shape_obj
 
             for val in range(1, num_coords+1):
                 landmarks += ['distance_po{}'.format(val)]

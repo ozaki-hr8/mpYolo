@@ -55,8 +55,8 @@ def predict_interaction(x_var, y_var, w_var, h_var, model_var, results, wval, hv
     interaction_class = "None"
     interaction_prob = (0,0,0)
 
-    obj_row=list(np.array([x_var, y_var]).flatten())
-    obj_shape=list(np.array([w_var, h_var]).flatten())
+    coords_obj=list(np.array([x_var, y_var]).flatten())
+    shape_obj=list(np.array([w_var, h_var]).flatten())
     pose = results.pose_landmarks.landmark
     pose_row = list(np.array([[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in pose]).flatten())
     for rpi in range (4,132):
@@ -70,13 +70,13 @@ def predict_interaction(x_var, y_var, w_var, h_var, model_var, results, wval, hv
         distance_so.append(np.linalg.norm(pose_2d-object_2d))
     nosex = round(wval*pose[mp_holistic.PoseLandmark.NOSE.value].x)
     nosey = round(hval*pose[mp_holistic.PoseLandmark.NOSE.value].y)
-    coords_person = [nosex, nosey]
+    coords_human = [nosex, nosey]
 
     # distance from previous frame pose landmark
     for i4 in range (len(pose_row)):
         distance_s[i4]=pose_row[i4]-pose_row_pre[i4]
     pose_row[0]=pose_row[1]=pose_row[2]=0
-    row = pose_row+obj_row+coords_person+distance_s+distance_so+obj_shape
+    row = pose_row+coords_obj+coords_human+distance_s+distance_so+shape_obj
     X = pd.DataFrame([row])
 
     interaction_class= model_var.predict(X)[0]
@@ -95,13 +95,13 @@ def predict_action(model_var, results, wval, hval, pose_row_pre, distance_s, act
             pose_row[rpi]=pose_row[rpj]-pose_row[rpi]
     nosex = round(wval*pose[mp_holistic.PoseLandmark.NOSE.value].x)
     nosey = round(hval*pose[mp_holistic.PoseLandmark.NOSE.value].y)
-    coords_person = [nosex, nosey]
+    coords_human = [nosex, nosey]
 
     # distance from previous frame pose landmark
     for i4 in range (len(pose_row)):
         distance_s[i4]=pose_row[i4]-pose_row_pre[i4]
     pose_row[0]=pose_row[1]=pose_row[2]=0
-    row = pose_row +coords_person+ distance_s
+    row = pose_row +coords_human+ distance_s
     X = pd.DataFrame([row])
 
     action_class = model_var.predict(X)[0]

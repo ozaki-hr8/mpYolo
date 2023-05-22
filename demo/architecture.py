@@ -316,13 +316,13 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                             distance_so.append(np.linalg.norm(pose_2d-object_2d))
                         nosex = round(wval*pose[mp_holistic.PoseLandmark.NOSE.value].x)
                         nosey = round(hval*pose[mp_holistic.PoseLandmark.NOSE.value].y)
-                        coords_person = [nosex, nosey]
+                        coords_human = [nosex, nosey]
 
                         # distance from previous frame pose landmark
                         for i4 in range (len(pose_row)):
                             distance_s[i4]=pose_row[i4]-pose_row_pre[i4]
                         pose_row[0]=pose_row[1]=pose_row[2]=0
-                        row = pose_row+obj_row+coords_person+distance_s+distance_so+obj_shape
+                        row = pose_row+obj_row+coords_human+distance_s+distance_so+obj_shape
                         # row2 = pose_row+obj_row2+objdist2
                         # row4 = pose_row+obj_row4+objdist4
                         X = pd.DataFrame([row])

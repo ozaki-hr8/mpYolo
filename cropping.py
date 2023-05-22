@@ -31,9 +31,6 @@ from utils.plots import colors, plot_one_box
 from utils.torch_utils import select_device, load_classifier, time_sync
 import pickle
 
-with open('pkl/action_2d.pkl', 'rb') as f:
-    modelAction = pickle.load(f)
-
 mp_drawing = mp.solutions.drawing_utils
 mp_holistic =  mp.solutions.holistic
 
