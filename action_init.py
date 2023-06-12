@@ -27,12 +27,12 @@ with mp_holistic.Holistic(min_detection_confidence=0.5, min_tracking_confidence=
 
             landmarks = ['class']
             for val in range(1, num_coords+1):
-                landmarks += ['x{}'.format(val), 'y{}'.format(val), 'z{}'.format(val), 'v{}'.format(val)]
+                landmarks += ['skeleton_x{}'.format(val), 'skeleton_y{}'.format(val), 'skeleton_z{}'.format(val), 'skeleton_v{}'.format(val)]
 
-            landmarks+=['personx','persony','personz']
+            landmarks+=['human_x','human_y','human_z']
 
             for val in range(1, num_coords+1):
-                landmarks += ['pose_series_x{}'.format(val), 'pose_series_y{}'.format(val), 'pose_series_z{}'.format(val), 'pose_series_v{}'.format(val)]
+                landmarks += ['distance_s_x{}'.format(val), 'distance_s_y{}'.format(val), 'distance_s_z{}'.format(val), 'distance_s_v{}'.format(val)]
 
             with open('training_csv/action_3d.csv',mode='w' ,newline='') as f:
                 csv_writer =csv.writer(f, delimiter=',',quotechar='"',quoting=csv.QUOTE_MINIMAL)

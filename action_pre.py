@@ -142,7 +142,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
     t0 = time.time()
 
     distance_s=[0 for i in range(132)]
-    pose_row_pre=[0 for i in range(132)]
+    coords_s_pre=[0 for i in range(132)]
     with mp_holistic.Holistic(min_detection_confidence=0.5, min_tracking_confidence=0.5) as holistic:
         for path, depth, distance, depth_scale, img, im0s, vid_cap in dataset:
             if onnx:
@@ -246,25 +246,25 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                         hval = im0.shape[0]
                         wval = im0.shape[1]
                         pose = results.pose_landmarks.landmark
-                        pose_row = list(np.array([[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in pose]).flatten())
+                        coords_s = list(np.array([[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in pose]).flatten())
                         for rpi in range (4,132):
                             rpj=0 if rpi%4==0 else 1 if rpi%4==1 else 2 if rpi%4==2 else 3
                             if rpj!=3:
-                                pose_row[rpi]=pose_row[rpj]-pose_row[rpi]
-                        pose_row[0]=pose_row[1]=pose_row[2]=0
+                                coords_s[rpi]=coords_s[rpj]-coords_s[rpi]
+                        coords_s[0]=coords_s[1]=coords_s[2]=0
 
                         # distance from previous frame pose landmark
-                        for i4 in range (len(pose_row)):
-                            distance_s[i4]=pose_row[i4]-pose_row_pre[i4]
+                        for i4 in range (len(coords_s)):
+                            distance_s[i4]=coords_s[i4]-coords_s_pre[i4]
 
                         nosex = round(wval*pose[mp_holistic.PoseLandmark.NOSE.value].x)
                         nosey = round(hval*pose[mp_holistic.PoseLandmark.NOSE.value].y)
                         nosez = round(dataset.depth_frame.get_distance(nosex, nosey)*100)
                         coords_human = [nosex, nosey, nosez]
 
-                        pose_row_pre=pose_row
+                        coords_s_pre=coords_s
 
-                        row = pose_row+coords_human+distance_s
+                        row = coords_s+coords_human+distance_s
                         row.insert(0,class_name)
 
                         with open('training_csv/action_3d.csv',mode='a' ,newline='') as f:
