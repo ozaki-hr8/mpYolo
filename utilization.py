@@ -397,6 +397,7 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     
 
                     # Display Class
+                    im0 = cv2.copyMakeBorder(im0, 260, 0, 0, 0, cv2.BORDER_CONSTANT, value=[245, 117, 16])
                     cv2.putText(im0, 'Interaction'
                                 , (155,22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
                     cv2.putText(im0, body_language_class_all
