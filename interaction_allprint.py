@@ -28,26 +28,92 @@ from utils.torch_utils import select_device, load_classifier, time_sync
 #hrcode
 import mediapipe as mp
 import numpy as np
+import os
+
+import csv
 import pickle
 import pandas as pd
 
-mp_drawing = mp.solutions.drawing_utils
-mp_holistic =  mp.solutions.holistic
-
 import math
+
+with open('pkl/action_2d.pkl', 'rb') as f0:
+    model_action = pickle.load(f0)
+with open('pkl/cellphone_2d.pkl', 'rb') as f1:
+    model_cellphone = pickle.load(f1)
+with open('pkl/bottle_2d.pkl', 'rb') as f2:
+    model_bottle = pickle.load(f2)
+with open('pkl/book_2d.pkl', 'rb') as f3:
+    model_book = pickle.load(f3)
+with open('pkl/keyboard_2d.pkl', 'rb') as f4:
+    model_keyboard = pickle.load(f4)
 
 def get_distance(x1, y1, x2, y2):
     d = math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2)
     return d
 
-with open('pkl/book_2d.pkl', 'rb') as f:
-    model2 = pickle.load(f)
-with open('pkl/cellphone_2d.pkl', 'rb') as f2:
-    model3 = pickle.load(f2)
-with open('pkl/keyboard_2d.pkl', 'rb') as f3:
-    model4 = pickle.load(f3)
-with open('pkl/bottle_2d.pkl', 'rb') as f4:
-    model5 = pickle.load(f4)
+def predict_interaction(x_var, y_var, w_var, h_var, model_var, results, wval, hval, coords_s_pre, distance_s, interaction_class_out, interaction_prob_out):
+    interaction_class = "None"
+    interaction_prob = (0,0,0)
+
+    pose = results.pose_landmarks.landmark
+    coords_s = list(np.array([[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in pose]).flatten())
+    coords_obj=list(np.array([x_var, y_var]).flatten())
+    shape_obj=list(np.array([w_var, h_var]).flatten())
+    
+    for rpi in range (4,132):
+        rpj=0 if rpi%4==0 else 1 if rpi%4==1 else 2 if rpi%4==2 else 3
+        if rpj!=3:
+            coords_s[rpi]=coords_s[rpj]-coords_s[rpi]
+    distance_so= list()
+    for landmark in pose:
+        pose_2d=np.array([landmark.x,landmark.y])
+        object_2d=np.array([float(x_var+w_var/2), float(y_var+h_var/2)])
+        distance_so.append(np.linalg.norm(pose_2d-object_2d))
+    nosex = round(wval*pose[mp_holistic.PoseLandmark.NOSE.value].x)
+    nosey = round(hval*pose[mp_holistic.PoseLandmark.NOSE.value].y)
+    coords_human = [nosex, nosey]
+
+    # distance from previous frame pose landmark
+    for i4 in range (len(coords_s)):
+        distance_s[i4]=coords_s[i4]-coords_s_pre[i4]
+    coords_s[0]=coords_s[1]=coords_s[2]=0
+    row = coords_s+coords_human+coords_obj+shape_obj+distance_so+distance_s
+    X = pd.DataFrame([row])
+
+    interaction_class= model_var.predict(X)[0]
+    interaction_prob = model_var.predict_proba(X)[0]
+    if(interaction_class!="None"):
+        interaction_class_out.append(model_var.predict(X)[0])
+        interaction_prob_out.append(round(interaction_prob[np.argmax(interaction_prob)],2))
+
+def predict_action(model_var, results, wval, hval, coords_s_pre, distance_s, action_class, action_prob):
+
+    pose = results.pose_landmarks.landmark
+    coords_s = list(np.array([[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in pose]).flatten())
+    for rpi in range (4,132):
+        rpj=0 if rpi%4==0 else 1 if rpi%4==1 else 2 if rpi%4==2 else 3
+        if rpj!=3:
+            coords_s[rpi]=coords_s[rpj]-coords_s[rpi]
+
+    # distance from previous frame pose landmark
+    for i4 in range (len(coords_s)):
+        distance_s[i4]=coords_s[i4]-coords_s_pre[i4]
+    coords_s[0]=coords_s[1]=coords_s[2]=0
+
+    nosex = round(wval*pose[mp_holistic.PoseLandmark.NOSE.value].x)
+    nosey = round(hval*pose[mp_holistic.PoseLandmark.NOSE.value].y)
+    coords_human = [nosex, nosey]
+
+    row = coords_s + coords_human + distance_s
+    X = pd.DataFrame([row])
+
+    action_class = model_var.predict(X)[0]
+    action_prob = model_var.predict_proba(X)[0]
+    action_prob = round(action_prob[np.argmax(action_prob)],2)
+    return action_class, action_prob
+
+mp_drawing = mp.solutions.drawing_utils
+mp_holistic =  mp.solutions.holistic
 #hrcode
 
 @torch.no_grad()
@@ -147,6 +213,8 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
     if pt and device.type != 'cpu':
         model(torch.zeros(1, 3, *imgsz).to(device).type_as(next(model.parameters())))  # run once
     t0 = time.time()
+    distance_s=[0 for i in range(132)]
+    coords_s_pre=[0 for i in range(132)]
     with mp_holistic.Holistic(min_detection_confidence=0.5, min_tracking_confidence=0.5) as holistic:
         for path, img, im0s, vid_cap in dataset:
             if onnx:
@@ -232,10 +300,14 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                             rst = ('%g ' * len(line)).rstrip() % line + '\n'
                             rstlist = rst.split()
                             obj = rstlist[0]
-                            # print(rstlist)
                             hval = im0.shape[0]
                             wval = im0.shape[1]
-                            if obj == '67': #cell phone
+                            if obj == '0': 
+                                x0 = float(xyxy[0]) / wval
+                                y0 = float(xyxy[1]) / hval
+                                w0 = float(xyxy[2] - xyxy[0]) / wval
+                                h0 = float(xyxy[3] - xyxy[1]) / hval
+                            if obj == '67': #cell phone      
                                 x = float(xyxy[0]) / wval
                                 y = float(xyxy[1]) / hval
                                 w = float(xyxy[2] - xyxy[0]) / wval
@@ -268,18 +340,11 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                 print(f'{s}Done. ({t2 - t1:.3f}s)')
 
                 # Stream results
-
                 #hrcode
-                body_language_class = "None"
-                body_language_class2 = "None"
-                body_language_class3 = "None"
-                body_language_class4 = "None"
-                body_language_prob = (0,0,0)
-                body_language_prob2 = (0,0,0)
-                body_language_prob3 = (0,0,0)
-                body_language_prob4 = (0,0,0)
-
                 if view_img:
+                    action_class, action_prob, interaction_class_out, interaction_prob_out, body_language_class_all, body_language_prob_all= "None",  0.0, [], [], "None", 0.0
+                    hval = im0.shape[0]
+                    wval = im0.shape[1]
                     imm0 = cv2.copyMakeBorder(im0, 150, 0, 0, 0, cv2.BORDER_CONSTANT, value=[245, 117, 16])
                     im0 = cv2.copyMakeBorder(im0, 600, 0, 0, 0, cv2.BORDER_CONSTANT, value=[245, 117, 16])
 
@@ -288,65 +353,20 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     im0 = cv2.cvtColor(im0, cv2.COLOR_RGB2BGR)
                     mp_drawing.draw_landmarks(im0,results.pose_landmarks, mp_holistic.POSE_CONNECTIONS,
                                             mp_drawing.DrawingSpec(color=(245,117,66),thickness=2,circle_radius=4),
-                                            mp_drawing.DrawingSpec(color=(245,66,230),thickness=2,circle_radius=2))
+                                            mp_drawing.DrawingSpec(color=(245,66,230),thickness=2,circle_radius=2)
+                                            )
                     try:
-                        obj_row=list(np.array([x, y, w, h]).flatten())
-                        obj_row2=list(np.array([x2, y2, w2, h2]).flatten())
-                        obj_row3=list(np.array([x3, y3, w3, h3]).flatten())
-                        obj_row4=list(np.array([x4, y4, w4, h4]).flatten())
-                        pose = results.pose_landmarks.landmark
-                        index_finger_tipx = pose[mp_holistic.PoseLandmark.RIGHT_INDEX.value].x
-                        index_finger_tipy = pose[mp_holistic.PoseLandmark.RIGHT_INDEX.value].y
-                        pose_row = list(np.array([[landmark.x, landmark.y, landmark.z, landmark.visibility] for landmark in pose]).flatten())
-                        for rpi in range (4,132):
-                            rpj=0 if rpi%4==0 else 1 if rpi%4==1 else 2 if rpi%4==2 else 3
-                            if rpj!=3:
-                                pose_row[rpi]=pose_row[rpj]-pose_row[rpi]
-                        pose_row[0]=pose_row[1]=pose_row[2]=0
-                        dr = get_distance(index_finger_tipx, index_finger_tipy,float(x+w/2), float(y+h/2))
-                        dl = get_distance(index_finger_tipx, index_finger_tipy, float(x+w/2), float(y+h/2))
-                        dr2 = get_distance(index_finger_tipx, index_finger_tipy,float(x2+w2/2), float(y2+h2/2))
-                        dl2 = get_distance(index_finger_tipx, index_finger_tipy, float(x2+w2/2), float(y2+h2/2))
-                        dr3 = get_distance(index_finger_tipx, index_finger_tipy,float(x3+w3/2), float(y3+h3/2))
-                        dl3 = get_distance(index_finger_tipx, index_finger_tipy,float(x3+w3/2), float(y3+h3/2))
-                        dr4 = get_distance(index_finger_tipx, index_finger_tipy, float(x4+w4/2), float(y4+h4/2))
-                        dl4 = get_distance(index_finger_tipx, index_finger_tipy, float(x4+w4/2), float(y4+h4/2))
-                        objdist=list(np.array([dr, dl]).flatten())
-                        objdist2=list(np.array([dr2, dl2]).flatten())
-                        objdist3=list(np.array([dr3, dl3]).flatten())
-                        objdist4=list(np.array([dr4, dl4]).flatten())
-
-                        row = pose_row+obj_row+objdist
-                        row2 = pose_row+obj_row2+objdist2
-                        row3 = pose_row+obj_row3+objdist3
-                        row4 = pose_row+obj_row4+objdist4
-
-                        X = pd.DataFrame([row])
-                        X2 = pd.DataFrame([row2])
-                        X3 = pd.DataFrame([row3])
-                        X4 = pd.DataFrame([row4])
-
-                        body_language_class = model3.predict(X)[0]
-                        body_language_prob = model3.predict_proba(X)[0]
-
-                        body_language_class2 = model2.predict(X2)[0]
-                        body_language_prob2 = model2.predict_proba(X2)[0]
-
-                        body_language_class3 = model4.predict(X3)[0]
-                        body_language_prob3 = model4.predict_proba(X3)[0]
-
-                        body_language_class4 = model5.predict(X4)[0]
-                        body_language_prob4 = model5.predict_proba(X4)[0]
-
-                        print(body_language_class, body_language_prob)
-                        print(body_language_class2, body_language_prob2)
+                        action_class, action_prob = predict_action(model_action,results, wval,hval,coords_s_pre, distance_s, action_class, action_prob)
+                        predict_interaction(x,y,w,h,model_cellphone,results, wval,hval,coords_s_pre, distance_s, interaction_class_out, interaction_prob_out)
+                        predict_interaction(x2,y2,w2,h2,model_book,results, wval,hval,coords_s_pre, distance_s, interaction_class_out, interaction_prob_out)
+                        predict_interaction(x3,y3,w3,h3,model_keyboard,results, wval,hval,coords_s_pre, distance_s, interaction_class_out, interaction_prob_out)
+                        predict_interaction(x4,y4,w4,h4,model_bottle,results, wval,hval,coords_s_pre, distance_s, interaction_class_out, interaction_prob_out)
+                        if(interaction_class_out):
+                            body_language_prob_all=max(interaction_prob_out)
+                            body_language_class_all=interaction_class_out[interaction_prob_out.index(max(interaction_prob_out))]
                     except:
                         pass
 
-                    proh=round(body_language_prob[np.argmax(body_language_prob)],2)
-                    proh2=round(body_language_prob2[np.argmax(body_language_prob2)],2)
-                    proh3=round(body_language_prob3[np.argmax(body_language_prob3)],2)
-                    proh4=round(body_language_prob4[np.argmax(body_language_prob4)],2)
 
                     heightSetting=50
                     # Display Class
@@ -359,30 +379,30 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                                 , (15,22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
                     cv2.putText(im0, '[cellphone]'
                                 , (155,30+heightSetting), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
-                    cv2.putText(im0, body_language_class
+                    cv2.putText(im0, interaction_class_out[0]
                                 , (150,90+heightSetting), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 3, cv2.LINE_AA)
-                    cv2.putText(im0, str(round(body_language_prob[np.argmax(body_language_prob)],2))
+                    cv2.putText(im0, str(round(interaction_prob_out[0],2))
                                 , (10,90+heightSetting), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 3, cv2.LINE_AA)
 
                     cv2.putText(im0, '[book]'
                                 , (155,140+heightSetting), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
-                    cv2.putText(im0, body_language_class2
+                    cv2.putText(im0, interaction_class_out[1]
                                 , (150,200+heightSetting), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 3, cv2.LINE_AA)
-                    cv2.putText(im0, str(round(body_language_prob2[np.argmax(body_language_prob2)],2))
+                    cv2.putText(im0, str(round(interaction_prob_out[1],2))
                                 , (10,200+heightSetting), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 3, cv2.LINE_AA)
 
                     cv2.putText(im0, '[keyboard]'
                                 , (155,250+heightSetting), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
-                    cv2.putText(im0, body_language_class3
+                    cv2.putText(im0, interaction_class_out[2]
                                 , (150,310+heightSetting), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 3, cv2.LINE_AA)
-                    cv2.putText(im0, str(round(body_language_prob3[np.argmax(body_language_prob3)],2))
+                    cv2.putText(im0, str(round(interaction_prob_out[2],2))
                                 , (10,310+heightSetting), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 3, cv2.LINE_AA)
 
                     cv2.putText(im0, '[bottle]'
                                 , (155,360+heightSetting), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
-                    cv2.putText(im0, body_language_class4
+                    cv2.putText(im0, interaction_class_out[3]
                                 , (150,420+heightSetting), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 3, cv2.LINE_AA)
-                    cv2.putText(im0, str(round(body_language_prob4[np.argmax(body_language_prob4)],2))
+                    cv2.putText(im0, str(round(interaction_prob_out[3],2))
                                 , (10,420+heightSetting), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 3, cv2.LINE_AA)
 
                     cv2.putText(imm0, 'Interaction'
@@ -391,12 +411,10 @@ def run(weights='yolov5s.pt',  # model.pt path(s)
                     cv2.putText(imm0, 'Probability'
                                 , (15,22), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (20, 20, 20), 2, cv2.LINE_AA)
 
-                    if((proh3>0.5)and(body_language_class3!="None")):
-                        cv2.putText(imm0, body_language_class3
-                                    , (150,90), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 3, cv2.LINE_AA)
-
-                        cv2.putText(imm0, str(round(body_language_prob3[np.argmax(body_language_prob3)],2))
-                                    , (10,90), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 3, cv2.LINE_AA)
+                    cv2.putText(imm0, body_language_class_all
+                            , (150,90), cv2.FONT_HERSHEY_SIMPLEX, 1.5, (255, 255, 255), 3, cv2.LINE_AA)
+                    cv2.putText(imm0, str(body_language_prob_all)
+                                , (10,90), cv2.FONT_HERSHEY_SIMPLEX, 1.7, (255, 255, 255), 3, cv2.LINE_AA)
 
                     cv2.imshow('mpYolo', im0)
                     cv2.imshow('mpYolo2', imm0)
