@@ -1,6 +1,24 @@
 # mpYolo
 Method of using mediapipe in conjunction with yolov5 on RealSense D435 / Some application for intelligent Space
 
+
+**Requirements**
+
+conda install pip (sudo apt install python3-pip)
+
+pip install -r requirements.txt
+
+pip3 install mediapipe
+
+pip3 install scikit-learn==1.1.1
+
+pip3 install pyrealsense2
+
+**実行**
+
+python3 server.py --source 0 --save-txt
+python3 clients.py --source 0 --save-txt
+
 【ソースファイル詳細】
 
 **物体認識結果の検索、通知**
